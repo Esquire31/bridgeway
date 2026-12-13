@@ -1,0 +1,58 @@
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .menu-toggle { display: inline-block; }
+  .section__head { grid-template-columns: 1fr; }
+  .section__head .lead { justify-self: start; }
+  .standards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-row { grid-template-columns: 60px minmax(0, 1fr); }
+  .service-row__body { grid-column: 2; }
+  .service-row__more { display: none; }
+  .std-row { grid-template-columns: 110px minmax(0, 1fr); }
+  .std-row p { grid-column: 2; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-aside { position: static; }
+  .commit-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .split__media { aspect-ratio: 1 / 1; }
+  .standards { grid-template-columns: 1fr; }
+  .values { grid-template-columns: 1fr; }
+  .footer__top { grid-template-columns: 1fr; }
+  .footer__links { justify-self: stretch; min-width: 0; }
+  .cta-band { grid-template-columns: 1fr; }
+  .page-hero__foot { grid-template-columns: 1fr; }
+  .page-hero__foot .lead { justify-self: start; }
+  .choices { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .std-row { grid-template-columns: 1fr; gap: 12px; }
+  .std-row p { grid-column: auto; }
+  .std-row::before { margin: 0 -14px; }
+}
+
+@media (max-width: 560px) {
+  .header { padding-left: 16px; }
+  .header__cta { display: none; }
+  .hero__actions .btn { width: 100%; justify-content: space-between; }
+  .hero__scroll { display: none; }
+  .form-actions { flex-direction: column-reverse; align-items: stretch; }
+  .form-actions .btn { justify-content: center; }
+  .footer__base { flex-direction: column; }
+  .service-row { grid-template-columns: 1fr; }
+  .service-row__body { grid-column: auto; }
+  .service-row__num { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__track { animation: none; }
+  .hero__contours { animation: none; }
+}

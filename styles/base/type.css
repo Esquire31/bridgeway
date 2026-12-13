@@ -1,0 +1,48 @@
+/* ---------- Type ---------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 350;
+  letter-spacing: 0.012em;
+  word-spacing: 0.14em;
+  line-height: 0.98;
+  margin: 0;
+  color: var(--blue);
+}
+.display em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--blue-bright);
+}
+
+.h1 { font-size: clamp(3.1rem, 8.4vw, 8.6rem); }
+.h2 { font-size: clamp(2.5rem, 5.6vw, 5.6rem); }
+.h3 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); line-height: 1.08; }
+
+.lead {
+  font-size: clamp(1.1rem, 1vw + 0.7rem, 1.4rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px; height: 1px; background: currentColor;
+}
+
+/* Line masks: each line slides up from its own clip */
+.line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.line > .inner { display: inline-block; will-change: transform; }

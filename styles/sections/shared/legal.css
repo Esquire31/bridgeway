@@ -1,0 +1,14 @@
+/* Legal pages: privacy, terms and cookies. */
+.legal { max-width: 740px; display: grid; gap: 48px; }
+.legal__updated { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+.legal__section { display: grid; gap: 14px; }
+.legal h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+  margin: 0;
+}
+.legal p, .legal li { margin: 0; color: var(--ink-soft); line-height: 1.7; font-size: 1.02rem; }
+.legal ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.legal__meta { display: grid; gap: 6px; }

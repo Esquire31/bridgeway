@@ -1,0 +1,29 @@
+/* CTA band */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: var(--sand);
+  padding: clamp(56px, 8vw, 120px) clamp(28px, 6vw, 110px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: end;
+  isolation: isolate;
+}
+.cta-band .display { max-width: 14ch; }
+.cta-band__orb {
+  position: absolute;
+  right: -10%; top: -40%;
+  width: 60%; aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--taupe-hi), var(--taupe) 70%);
+  z-index: -1;
+  will-change: transform;
+}
+.cta-band__orb--2 {
+  right: 34%; left: auto; top: auto; bottom: -58%;
+  width: 26%;
+  background: radial-gradient(circle at 35% 35%, var(--moss-soft), var(--moss) 70%);
+  opacity: 0.8;
+}

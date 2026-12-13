@@ -3,13 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap, reduceMotion } from "@/lib/gsap";
-import { TransitionLink } from "./TransitionLink";
-
-const LINKS = [
-  { href: "/services", label: "Services" },
-  { href: "/standards", label: "Standards" },
-  { href: "/company", label: "Company" },
-];
+import { TransitionLink } from "@/components/motion/TransitionLink";
+import { NAV_LINKS as LINKS } from "@/content/navigation";
 
 const CLOSED = "inset(0 0 100% 0 round 0 0 40px 40px)";
 const OPEN = "inset(0 0 0% 0 round 0 0 0px 0px)";

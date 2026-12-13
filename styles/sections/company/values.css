@@ -1,0 +1,20 @@
+/* Values (company) */
+.values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.value {
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  min-height: 320px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+}
+.value:nth-child(2) { background: var(--sand); }
+.value:nth-child(3) { background: var(--night); color: var(--cream); border-color: var(--night); }
+.value:nth-child(3) p { color: color-mix(in srgb, var(--cream) 72%, transparent); }
+.value:nth-child(4) { background: var(--deep); color: var(--paper); border-color: var(--deep); }
+.value:nth-child(4) p { color: color-mix(in srgb, var(--paper) 86%, transparent); }
+.value:nth-child(3) .mono { color: var(--taupe); }
+.value:nth-child(4) .mono { color: color-mix(in srgb, var(--paper) 80%, transparent); }
+.value h3 { font-family: var(--font-display); font-weight: 350; font-size: clamp(2rem, 3vw, 2.9rem); letter-spacing: -0.02em; line-height: 1; margin: 0; }
+.value p { margin: 0; color: var(--ink-soft); max-width: 36ch; }
+.value .mono { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink-soft); }

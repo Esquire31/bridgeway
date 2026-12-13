@@ -1,0 +1,12 @@
+/* Pointer-following glow, site-wide (PointerGlow). Sits under the page content. */
+.pointer-glow {
+  position: fixed;
+  left: 0; top: 0;
+  width: 720px; height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--blue-bright) 26%, transparent), color-mix(in srgb, var(--blue-bright) 9%, transparent) 45%, transparent 70%);
+  pointer-events: none;
+  filter: blur(6px);
+  z-index: 0;
+}

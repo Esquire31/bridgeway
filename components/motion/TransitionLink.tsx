@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ComponentProps, type MouseEvent } from "react";
 import { gsap, reduceMotion } from "@/lib/gsap";
-import { useNavigate } from "./TransitionProvider";
+import { useNavigate } from "@/components/motion/TransitionProvider";
 
 const TITLES: Record<string, string> = {
   "/": "Home",

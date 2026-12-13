@@ -1,0 +1,76 @@
+/* ---------- Buttons ---------- */
+
+.btn {
+  --bg-btn: var(--blue);
+  --fg-btn: var(--paper);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px;
+  border-radius: var(--pill);
+  background: var(--bg-btn);
+  color: var(--fg-btn);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: -0.005em;
+  border: 1px solid transparent;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--ease) 0.25s, border-color 0.5s var(--ease);
+  will-change: transform;
+}
+.btn::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--paper);
+  transform: translateY(101%);
+  border-radius: inherit;
+  transition: transform 0.6s var(--ease);
+  z-index: -1;
+}
+.btn:hover::before,
+.btn:focus-visible::before { transform: translateY(0); }
+.btn:not(.btn--ghost):not(.btn--light):hover,
+.btn:not(.btn--ghost):not(.btn--light):focus-visible { background: var(--paper); }
+.btn:not(.btn--ghost):not(.btn--light)::before { display: none; }
+.btn:hover { color: var(--blue); border-color: var(--blue); }
+.btn__arrow {
+  display: inline-grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: currentColor;
+  transition: transform 0.6s var(--ease);
+  overflow: hidden;
+}
+.btn__arrow svg { width: 13px; height: 13px; color: var(--bg-btn); transition: transform 0.6s var(--ease); }
+.btn:hover .btn__arrow { transform: rotate(-45deg); }
+.btn--ghost {
+  --bg-btn: transparent;
+  --fg-btn: var(--blue);
+  border-color: var(--line);
+}
+.btn--ghost::before { background: var(--blue); }
+.btn--ghost:hover { color: var(--paper); border-color: var(--blue); }
+.btn--light {
+  --bg-btn: var(--paper);
+  --fg-btn: var(--ink);
+}
+.btn--light::before { background: var(--ink); }
+.btn--light:hover { color: var(--paper); border-color: var(--paper); }
+.btn--light .btn__arrow { background: var(--ink); }
+.btn--light .btn__arrow svg { color: var(--paper); }
+
+.link-u {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+}
+.link-u::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 0.6s var(--ease);
+}
+.link-u:hover::after { transform: scaleX(1); transform-origin: left; }

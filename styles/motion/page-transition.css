@@ -1,0 +1,37 @@
+/* ---------- Page transition curtain ---------- */
+
+.pt { display: none; background: var(--ink); }
+.js .pt {
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  position: fixed; inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pt__panel { position: absolute; inset: 0; }
+.pt__panel--a { background: var(--sand); }
+.pt__panel--b { background: var(--ink); }
+.pt__label {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 10vw, 10rem);
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  font-variation-settings: "SOFT" 100;
+}
+.pt__label em { font-style: normal; color: var(--taupe); }
+.pt__sub {
+  position: absolute;
+  bottom: 40px; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 60%, transparent);
+  margin: 0;
+}

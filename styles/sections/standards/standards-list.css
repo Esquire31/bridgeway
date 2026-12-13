@@ -1,0 +1,35 @@
+/* Standards list (standards page) */
+.std-list { border-top: 1px solid var(--line); }
+.std-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+  padding: clamp(24px, 2.8vw, 36px) 0;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+}
+.std-row::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: var(--paper);
+  transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.8s var(--ease);
+  z-index: -1;
+  border-radius: 24px;
+  margin: 0 -24px;
+}
+.std-row:hover::before { transform: scaleY(1); transform-origin: top; }
+.std-row__code { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); padding-left: 0; transition: padding 0.7s var(--ease); }
+.std-row:hover .std-row__code { padding-left: 14px; }
+.std-row h2 {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 0;
+}
+.std-row p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }

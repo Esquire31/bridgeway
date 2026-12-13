@@ -1,0 +1,5 @@
+/* ---------- Reveal helpers ---------- */
+
+.js [data-reveal] { opacity: 0; transform: translateY(36px); }
+.js [data-reveal-fade] { opacity: 0; }
+.js .hero [data-hero] { opacity: 0; }

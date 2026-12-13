@@ -1,0 +1,18 @@
+/* ---------- Custom cursor ---------- */
+
+/* A ring with a trail of dots. Difference blending keeps it visible on both the light and dark grounds. */
+.cursor {
+  position: fixed; inset: 0; z-index: 90;
+  pointer-events: none; opacity: 0; transition: opacity 0.25s;
+  mix-blend-mode: difference;
+}
+.cursor__ring, .cursor__dot {
+  position: fixed; left: 0; top: 0; border-radius: 50%;
+  background: #fff; will-change: transform;
+}
+.cursor__ring {
+  width: 34px; height: 34px; background: transparent;
+  border: 1.5px solid #fff;
+}
+.cursor__dot { width: 9px; height: 9px; }
+html.has-cursor *:not(input):not(textarea):not(select) { cursor: none !important; }

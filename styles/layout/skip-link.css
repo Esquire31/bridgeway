@@ -1,0 +1,13 @@
+/* Skip link: hidden until it takes keyboard focus. */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  transition: top 0.3s ease;
+}
+.skip-link:focus-visible { top: 16px; }

@@ -1,0 +1,62 @@
+/* Scroll progress rail: fixed along the foot of the viewport. The dot travels with the page; stations mark sections. */
+section[id] { scroll-margin-top: 72px; }
+.rail {
+  --rail-gutter: clamp(20px, 4vw, 56px);
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  height: clamp(96px, 16vh, 128px);
+  pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 40%, transparent);
+}
+.rail__track {
+  position: absolute; left: var(--rail-gutter); right: var(--rail-gutter);
+  bottom: clamp(40px, 6vh, 56px); height: 0;
+}
+.rail__rail, .rail__fill {
+  position: absolute; left: 0; right: 0; top: 0; margin-top: -1px; height: 2px;
+  transform-origin: left center;
+}
+.rail__rail { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.rail__fill { background: var(--blue-bright); transform: scaleX(0); }
+.rail__dot {
+  position: absolute; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 50%; background: var(--blue-bright);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue-bright) 20%, transparent);
+  pointer-events: none;
+}
+.rail__station {
+  --x: -50%;
+  position: absolute; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  border-radius: 50%;
+}
+.rail__station::before {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: var(--paper);
+  transition: transform 0.4s var(--ease), background-color 0.3s, border-color 0.3s;
+}
+.rail__station:hover::before,
+.rail__station:focus-visible::before { transform: scale(1.3); }
+.rail__station[aria-current="location"]::before {
+  background: var(--ink); transform: scale(1.15);
+}
+.rail__station:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
+.rail__station.is-first { --x: 0; }
+.rail__station.is-last { --x: 0; }
+.rail__label {
+  position: absolute; bottom: calc(100% + 4px); left: 50%;
+  transform: translate(var(--x), 6px);
+  white-space: nowrap;
+  font-size: 0.82rem; letter-spacing: 0.02em; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px;
+  opacity: 0; transition: opacity 0.25s, transform 0.35s var(--ease);
+  pointer-events: none;
+}
+.rail__station.is-last .rail__label { left: auto; right: 0; }
+.rail__station.is-first .rail__label { left: 0; }
+.rail__station:hover .rail__label,
+.rail__station:focus-visible .rail__label,
+.rail__station[aria-current="location"] .rail__label {
+  opacity: 1; transform: translate(var(--x), 0);
+}

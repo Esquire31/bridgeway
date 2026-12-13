@@ -1,11 +1,8 @@
-import { TransitionLink } from "./TransitionLink";
+import { TransitionLink } from "@/components/motion/TransitionLink";
+import { CONTACT_LINK, NAV_LINKS } from "@/content/navigation";
+import { pad2 } from "@/lib/format";
 
-const LINKS = [
-  { href: "/services", label: "Services" },
-  { href: "/standards", label: "Standards" },
-  { href: "/company", label: "Company" },
-  { href: "/contact", label: "Contact" },
-];
+const LINKS = [...NAV_LINKS, CONTACT_LINK];
 
 const WORDMARK = "Bridgeway";
 
@@ -22,7 +19,7 @@ export function SiteFooter() {
             {LINKS.map((l, i) => (
               <li key={l.href}>
                 <TransitionLink href={l.href}>
-                  {l.label} <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  {l.label} <span aria-hidden="true">{pad2(i + 1)}</span>
                 </TransitionLink>
               </li>
             ))}

@@ -1,0 +1,16 @@
+/* ---------- Inner page heroes ---------- */
+
+.page-hero {
+  padding: clamp(160px, 20vh, 220px) 0 clamp(60px, 8vw, 110px);
+  position: relative;
+}
+.page-hero .eyebrow { margin-bottom: 30px; }
+.page-hero h1 { max-width: 12ch; }
+.page-hero__foot {
+  margin-top: clamp(40px, 6vw, 70px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+}
+.page-hero__foot .lead { justify-self: start; }

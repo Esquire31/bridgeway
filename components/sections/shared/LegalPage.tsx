@@ -1,36 +1,13 @@
-import type { ReactNode } from "react";
-
-export type LegalSection = {
-  title: string;
-  body: (string | string[])[];
-};
+import type { LegalDoc } from "@/content/legal/types";
+import { PageHero } from "./PageHero";
 
 /* Shared layout for the privacy, terms and cookie pages. A string is a paragraph; an array is a list. */
-export function LegalPage({
-  title,
-  intro,
-  updated,
-  sections,
-  draft = false,
-}: {
-  title: string;
-  intro: ReactNode;
-  updated: string;
-  sections: LegalSection[];
-  draft?: boolean;
-}) {
+export function LegalPage({ title, intro, updated, sections, draft = false }: LegalDoc) {
   return (
     <>
-      <section className="page-hero">
-        <div className="wrap">
-          <h1 className="display h1">
-            <span className="line"><span className="inner">{title}</span></span>
-          </h1>
-          <div className="page-hero__foot">
-            <p className="lead" data-hero>{intro}</p>
-          </div>
-        </div>
-      </section>
+      <PageHero title={[title]}>
+        <p className="lead" data-hero>{intro}</p>
+      </PageHero>
 
       <section className="section--tight" style={{ paddingTop: 0 }} aria-label={title}>
         <div className="wrap">

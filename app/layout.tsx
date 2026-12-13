@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Anton, Inter_Tight } from "next/font/google";
-import { CursorTrail } from "@/components/site/CursorTrail";
-import { PointerGlow } from "@/components/site/PointerGlow";
-import { PageMotion } from "@/components/site/PageMotion";
-import { PaletteToggle } from "@/components/site/PaletteToggle";
-import { SiteFooter } from "@/components/site/SiteFooter";
-import { SiteHeader } from "@/components/site/SiteHeader";
-import { TransitionProvider } from "@/components/site/TransitionProvider";
+import { CursorTrail } from "@/components/effects/CursorTrail";
+import { PointerGlow } from "@/components/effects/PointerGlow";
+import { PageMotion } from "@/components/motion/PageMotion";
+import { PaletteToggle } from "@/components/effects/PaletteToggle";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { TransitionProvider } from "@/components/motion/TransitionProvider";
 import "./globals.css";
 
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--f-display", display: "swap" });

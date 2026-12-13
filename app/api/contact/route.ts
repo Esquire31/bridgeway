@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
+import { EMAIL } from "@/lib/enquiry";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX = 2000;
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
