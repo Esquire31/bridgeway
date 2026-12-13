@@ -1,0 +1,87 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { gsap, reduceMotion } from "@/lib/gsap";
+
+type Navigate = (href: string, label: string) => void;
+
+const TransitionContext = createContext<Navigate>(() => {});
+
+export function useNavigate() {
+  return useContext(TransitionContext);
+}
+
+/* Page transition: a two-panel curtain covers the page on the way out and lifts on the way in. */
+export function TransitionProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const curtain = useRef<HTMLDivElement>(null);
+  const panelA = useRef<HTMLDivElement>(null);
+  const panelB = useRef<HTMLDivElement>(null);
+  const label = useRef<HTMLParagraphElement>(null);
+  const sub = useRef<HTMLParagraphElement>(null);
+  const busy = useRef(false);
+
+  // Lift the curtain every time a page is shown (first load, after a link, or on back and forward).
+  useEffect(() => {
+    const el = curtain.current;
+    if (!el) return;
+    if (reduceMotion()) {
+      el.style.display = "none";
+      return;
+    }
+    const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
+    tl.set([panelA.current, panelB.current], { yPercent: 0 })
+      .to(label.current, { yPercent: -30, opacity: 0, duration: 0.6, ease: "power3.in" }, 0.25)
+      .to(sub.current, { opacity: 0, duration: 0.3 }, 0.2)
+      .to(panelB.current, { yPercent: -100, duration: 1.05 }, 0.35)
+      .to(panelA.current, { yPercent: -100, duration: 1.15 }, 0.5)
+      .set(el, { display: "none" });
+    return () => {
+      tl.kill();
+    };
+  }, [pathname]);
+
+  const navigate = useCallback<Navigate>(
+    (href, title) => {
+      const el = curtain.current;
+      if (busy.current || reduceMotion() || !el) {
+        router.push(href);
+        return;
+      }
+      busy.current = true;
+      if (label.current) label.current.textContent = title;
+      el.style.display = "grid";
+      gsap
+        .timeline({
+          onComplete: () => {
+            busy.current = false;
+            router.push(href);
+          },
+        })
+        .fromTo(panelA.current, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut" })
+        .fromTo(panelB.current, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut" }, "-=0.5")
+        .fromTo(label.current, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, "-=0.35")
+        .fromTo(sub.current, { opacity: 0 }, { opacity: 1, duration: 0.5 }, "-=0.4")
+        .to({}, { duration: 0.35 });
+    },
+    [router],
+  );
+
+  return (
+    <TransitionContext.Provider value={navigate}>
+      <div className="pt" ref={curtain} aria-hidden="true">
+        <div className="pt__panel pt__panel--a" ref={panelA} />
+        <div className="pt__panel pt__panel--b" ref={panelB} />
+        <p className="pt__label" ref={label}>
+          Bridgeway
+        </p>
+        <p className="pt__sub" ref={sub}>
+          Loading the path
+        </p>
+      </div>
+      {children}
+    </TransitionContext.Provider>
+  );
+}

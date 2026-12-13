@@ -1,0 +1,8 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.next-start.log
+.env*.local
+# installed agent skills, restored from skills-lock.json
+.agents/
+.claude/skills/

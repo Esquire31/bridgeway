@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import { Anton, Inter_Tight } from "next/font/google";
+import { CursorTrail } from "@/components/site/CursorTrail";
+import { PointerGlow } from "@/components/site/PointerGlow";
+import { PageMotion } from "@/components/site/PageMotion";
+import { PaletteToggle } from "@/components/site/PaletteToggle";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { TransitionProvider } from "@/components/site/TransitionProvider";
+import "./globals.css";
+
+const display = Anton({ subsets: ["latin"], weight: "400", variable: "--f-display", display: "swap" });
+const body = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-body", display: "swap" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://bridgeway.example"),
+  title: { default: "Bridgeway | ISO certification preparation", template: "%s | Bridgeway" },
+  description:
+    "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints. Bridgeway does not certify; accredited certification bodies issue certificates.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <body>
+        {/* Marks the page as scripted before first paint, so hidden-before-animate states apply only with JavaScript. */}
+        {/* Also applies the trial palette before first paint when the temporary toggle left it on. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');try{if(localStorage.getItem('bw-palette')==='trial')document.documentElement.dataset.palette='trial'}catch(e){}",
+          }}
+        />
+        <TransitionProvider>
+          <PageMotion />
+          <PointerGlow />
+          <CursorTrail />
+          <a className="skip-link" href="#main">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+          <PaletteToggle />
+        </TransitionProvider>
+      </body>
+    </html>
+  );
+}
