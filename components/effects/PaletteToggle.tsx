@@ -7,7 +7,7 @@ const KEY = "bw-palette";
 /* Ids match html[data-palette="…"] in styles/base/palettes.css; "" is the committed palette in tokens.css. */
 const PALETTES = [
   { id: "", label: "Bone & moss (current)" },
-  { id: "trial", label: "Navy & tangerine" },
+  { id: "tangerine", label: "Navy & tangerine" },
   { id: "signal", label: "Bone & signal" },
   { id: "signalground", label: "Signal & graphite" },
   { id: "slatemustard", label: "Slate & mustard" },
@@ -22,17 +22,13 @@ const PALETTES = [
   { id: "blueprint", label: "Blueprint & redline" },
   { id: "manila", label: "Manila & stamp red" },
   { id: "carbon", label: "Carbon copy" },
-  { id: "hivis", label: "Slate & hi-vis" },
   { id: "cobalt", label: "Cobalt & yellow" },
   { id: "forest", label: "Forest & coral" },
   { id: "terracotta", label: "Terracotta & teal" },
   { id: "ochre", label: "Ochre & plum" },
   { id: "lilac", label: "Lilac & pine" },
-  { id: "tomato", label: "Tomato & butter" },
   { id: "mint", label: "Mint & magenta" },
-  { id: "plum", label: "Plum & chartreuse" },
   { id: "sky", label: "Sky & rust" },
-  { id: "teal", label: "Teal & blush" },
   { id: "bubblegum", label: "Bubblegum & ultramarine" },
   { id: "chartreuse", label: "Chartreuse & violet" },
 ];

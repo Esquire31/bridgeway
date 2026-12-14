@@ -2,25 +2,6 @@
    is the committed palette in tokens.css. Each palette swaps the same tokens, so every section follows. Keep the chosen one in
    tokens.css, then remove this file, the picker and its layout mount. */
 
-/* Navy & tangerine: the earlier trial. */
-html[data-palette="trial"] {
-  --bg: #ffeed9;
-  --paper: #fff8ef;
-  --sand: #f5ddbd;
-  --taupe: #d9ae82;
-  --taupe-hi: #fff8ef;
-  --ink: #192a4a;
-  --ink-soft: #4d5870;
-  --night: #192a4a;
-  --cream: #ffeed9;
-  --moss: #f2842f;
-  --moss-soft: #f7b98a;
-  --deep: #192a4a;
-  --blue: #192a4a;
-  --blue-bright: #f2842f;
-  --line: color-mix(in srgb, var(--blue) 26%, transparent);
-}
-
 /* Cobalt: a strong blue ground with cream type and a yellow accent. Ink is the light text and paper the dark surface, so ink cards turn cream. */
 html[data-palette="cobalt"] {
   --bg: #2742c9;
@@ -55,6 +36,7 @@ html[data-palette="forest"] {
   --deep: #f0a57c;
   --blue: var(--ink);
   --blue-bright: var(--moss);
+  --label: #f3ad86; /* the coral one step lighter, so the small labels hold 4.5:1 on the hover panel too */
 }
 
 /* Terracotta: a burnt-orange ground with near-black type and a deep teal accent. */
@@ -111,24 +93,6 @@ html[data-palette="lilac"] {
   --blue-bright: var(--moss);
 }
 
-/* Tomato & butter: light type on the colour. */
-html[data-palette="tomato"] {
-  --bg: #b02c1b;
-  --paper: #310c08;
-  --sand: #902416;
-  --taupe: #ffe07a;
-  --taupe-hi: #46120b;
-  --ink: #fff1e2;
-  --ink-soft: #f3d3c4;
-  --night: #270a06;
-  --cream: #fff1e2;
-  --moss: #ffe07a;
-  --moss-soft: #a28147;
-  --deep: #ffe07a;
-  --blue: var(--ink);
-  --blue-bright: var(--moss);
-}
-
 /* Mint & magenta: dark type on the colour. */
 html[data-palette="mint"] {
   --bg: #a3dcbc;
@@ -147,24 +111,6 @@ html[data-palette="mint"] {
   --blue-bright: var(--moss);
 }
 
-/* Plum & chartreuse: light type on the colour. */
-html[data-palette="plum"] {
-  --bg: #4b1e3f;
-  --paper: #150812;
-  --sand: #3e1934;
-  --taupe: #d6ea5c;
-  --taupe-hi: #1e0c19;
-  --ink: #f7e7ef;
-  --ink-soft: #ddc9d5;
-  --night: #10070e;
-  --cream: #f7e7ef;
-  --moss: #d6ea5c;
-  --moss-soft: #7f843b;
-  --deep: #d6ea5c;
-  --blue: var(--ink);
-  --blue-bright: var(--moss);
-}
-
 /* Sky & rust: dark type on the colour. */
 html[data-palette="sky"] {
   --bg: #93c8ea;
@@ -179,24 +125,6 @@ html[data-palette="sky"] {
   --moss: #8f2f0e;
   --moss-soft: #b88879;
   --deep: #8f2f0e;
-  --blue: var(--ink);
-  --blue-bright: var(--moss);
-}
-
-/* Teal & blush: light type on the colour. */
-html[data-palette="teal"] {
-  --bg: #11524e;
-  --paper: #051716;
-  --sand: #0e4340;
-  --taupe: #ffb7c9;
-  --taupe-hi: #07211f;
-  --ink: #eef6ef;
-  --ink-soft: #cdddd7;
-  --night: #041211;
-  --cream: #eef6ef;
-  --moss: #ffb7c9;
-  --moss-soft: #8e6f78;
-  --deep: #ffb7c9;
   --blue: var(--ink);
   --blue-bright: var(--moss);
 }
@@ -305,24 +233,6 @@ html[data-palette="carbon"] {
   --moss: #a8164a;
   --moss-soft: #ce7c8e;
   --deep: #a8164a;
-  --blue: var(--ink);
-  --blue-bright: var(--moss);
-}
-
-/* Slate & hi-vis: blue-grey site slate with hi-vis yellow-green (the 45001 vest). */
-html[data-palette="hivis"] {
-  --bg: #4d5f6e;
-  --paper: #161b1f;
-  --sand: #3f4e5a;
-  --taupe: #d9f23e;
-  --taupe-hi: #1f262c;
-  --ink: #eef2f4;
-  --ink-soft: #d6dce0;
-  --night: #111518;
-  --cream: #eef2f4;
-  --moss: #d9f23e;
-  --moss-soft: #819130;
-  --deep: #d9f23e;
   --blue: var(--ink);
   --blue-bright: var(--moss);
 }
@@ -499,13 +409,18 @@ html[data-palette="signal"] {
   --blue-bright: #e8441a;
   --label: var(--ink-soft);
 }
-html[data-palette="signal"] :is(.deck__card--moss, .deck__card--moss .deck__body dt, .std-fan__row:nth-child(even) .std-fan__tile, .cta-band .display) { color: var(--ink); }
+html:is([data-palette="signal"], [data-palette="tangerine"]) :is(.deck__card--moss, .deck__card--moss .deck__body dt, .std-fan__row:nth-child(even) .std-fan__tile, .cta-band .display) { color: var(--ink); }
 html[data-palette="signal"] .cta-band .display em { color: var(--paper); }
+/* Cream on tangerine fails even for large type (2.5:1), so the tangerine palette's closing band is navy. */
+html[data-palette="tangerine"] .cta-band { background-color: var(--ink); }
+html[data-palette="tangerine"] .cta-band .display { color: var(--cream); }
+html[data-palette="tangerine"] .cta-band .display em { color: var(--moss); }
+html[data-palette="tangerine"] .cta-band .btn { --bg-btn: var(--cream); --fg-btn: var(--ink); }
 @media (min-width: 901px) {
-  html[data-palette="signal"] :is(.value:nth-child(4n + 2), .value:nth-child(4n + 3)) { color: var(--ink); }
+  html:is([data-palette="signal"], [data-palette="tangerine"]) :is(.value:nth-child(4n + 2), .value:nth-child(4n + 3)) { color: var(--ink); }
 }
 @media (max-width: 900px) {
-  html[data-palette="signal"] .value:nth-child(even) { color: var(--ink); }
+  html:is([data-palette="signal"], [data-palette="tangerine"]) .value:nth-child(even) { color: var(--ink); }
 }
 
 /* Signal ground: the same board's colours with Signal #ff4f1f as the page. Graphite type (5.6:1), Bone panels with graphite type
@@ -539,23 +454,30 @@ html[data-palette="signalground"] .deck__card--moss { --contour: color-mix(in sr
   html[data-palette="signalground"] .value:nth-child(even) { color: var(--ink); }
 }
 
-/* Light-type palettes: shadows and the standards rows' stacking shade are drawn in ink, which is light here; keep them dark. */
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) { color-scheme: dark; }
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) :is(.split__media .paper-card, .header.is-scrolled) { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+/* Navy & tangerine: the tangerine kept to surfaces (navy type on them, 5.5:1). Headline
+   accents and the hero flag use a deeper tangerine that holds 3:1 for large type; small labels use the soft navy. */
+html[data-palette="tangerine"] {
+  --bg: #ffeed9;
+  --paper: #fff8ef;
+  --sand: #f5ddbd;
+  --taupe: #f2842f;
+  --taupe-hi: #f5ddbd;
+  --ink: #192a4a;
+  --ink-soft: #4d5870;
+  --night: #192a4a;
+  --cream: #ffeed9;
+  --moss: #f2842f;
+  --moss-soft: #f7b98a;
+  --deep: #f2842f;
+  --blue: var(--ink);
+  --blue-bright: #c95a14;
+  --label: var(--ink-soft);
+}
 
-/* Trial palette only: the blue treatment. Remove with the toggle once a palette is chosen. */
-html[data-palette="trial"] .pt { background: transparent; }
-html[data-palette="trial"] .pt__panel--b { background: var(--blue); }
-html[data-palette="trial"] .header { background: color-mix(in srgb, var(--blue) 92%, transparent); color: var(--cream); }
-html[data-palette="trial"] .header.is-scrolled { box-shadow: 0 10px 40px -18px color-mix(in srgb, var(--blue) 55%, transparent); background: color-mix(in srgb, var(--blue) 97%, transparent); }
-html[data-palette="trial"] .brand__mark .dot { fill: var(--cream); }
-html[data-palette="trial"] .menu-toggle { color: var(--cream); border-color: color-mix(in srgb, var(--cream) 30%, transparent); }
-html[data-palette="trial"] .header__cta,
-html[data-palette="trial"] .cta-band .btn { --bg-btn: var(--cream); --fg-btn: var(--blue); }
-html[data-palette="trial"] .cta-band { background-color: var(--blue); color: var(--cream); }
-html[data-palette="trial"] .cta-band .display { color: var(--cream); }
-html[data-palette="trial"] .cta-band .display em { color: var(--taupe-hi); }
+/* Light-type palettes: shadows and the standards rows' stacking shade are drawn in ink, which is light here; keep them dark. */
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) { color-scheme: dark; }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) :is(.split__media .paper-card, .header.is-scrolled) { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
 
 /* TEMP palette picker. Remove with components/effects/PaletteToggle.tsx once the palette is decided. */
 .palette-toggle {
