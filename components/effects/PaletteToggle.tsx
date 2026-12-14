@@ -8,6 +8,8 @@ const KEY = "bw-palette";
 const PALETTES = [
   { id: "", label: "Bone & moss (current)" },
   { id: "trial", label: "Navy & tangerine" },
+  { id: "signal", label: "Bone & signal" },
+  { id: "signalground", label: "Signal & graphite" },
   { id: "slatemustard", label: "Slate & mustard" },
   { id: "slatemint", label: "Slate & mint" },
   { id: "slateblush", label: "Slate & blush" },

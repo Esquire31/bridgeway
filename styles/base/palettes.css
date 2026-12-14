@@ -479,6 +479,66 @@ html[data-palette="clolive"] {
   --blue-bright: var(--moss);
 }
 
+/* Bone & signal: Bone #efede6, Stone #d9d6cc, Signal #ff4f1f, Graphite #141416 (from the supplied board). Signal is too light
+   for text on bone (2.8:1), so it fills surfaces only: cards, tiles and the closing band, with graphite type on them. Headline
+   accents and the hero flag use a deeper signal that holds 3:1 for large type; small labels use the soft type colour. */
+html[data-palette="signal"] {
+  --bg: #efede6;
+  --paper: #f7f6f2;
+  --sand: #d9d6cc;
+  --taupe: #ff4f1f;
+  --taupe-hi: #d9d6cc;
+  --ink: #141416;
+  --ink-soft: #4a4945;
+  --night: #141416;
+  --cream: #efede6;
+  --moss: #ff4f1f;
+  --moss-soft: #ff8a66;
+  --deep: #ff4f1f;
+  --blue: var(--ink);
+  --blue-bright: #e8441a;
+  --label: var(--ink-soft);
+}
+html[data-palette="signal"] :is(.deck__card--moss, .deck__card--moss .deck__body dt, .std-fan__row:nth-child(even) .std-fan__tile, .cta-band .display) { color: var(--ink); }
+html[data-palette="signal"] .cta-band .display em { color: var(--paper); }
+@media (min-width: 901px) {
+  html[data-palette="signal"] :is(.value:nth-child(4n + 2), .value:nth-child(4n + 3)) { color: var(--ink); }
+}
+@media (max-width: 900px) {
+  html[data-palette="signal"] .value:nth-child(even) { color: var(--ink); }
+}
+
+/* Signal ground: the same board's colours with Signal #ff4f1f as the page. Graphite type (5.6:1), Bone panels with graphite type
+   where the other palettes use the accent, Stone for the hover panel. Bone is too light for text on Signal, so headline
+   accents stay graphite and the hero flag turns graphite with "visible" cut out in Signal. */
+html[data-palette="signalground"] {
+  --bg: #ff4f1f;
+  --paper: #f7f6f2;
+  --sand: #d9d6cc;
+  --taupe: #ff4f1f;
+  --taupe-hi: #d9d6cc;
+  --ink: #141416;
+  --ink-soft: #2c1a17;
+  --night: #141416;
+  --cream: #efede6;
+  --moss: #efede6;
+  --moss-soft: #ff8a66;
+  --deep: #efede6;
+  --blue: var(--ink);
+  --blue-bright: var(--ink);
+  --label: var(--ink-soft);
+  --line: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+html[data-palette="signalground"] :is(.deck__card--moss, .deck__card--moss .deck__body dt, .std-fan__row:nth-child(even) .std-fan__tile, .cta-band .display) { color: var(--ink); }
+html[data-palette="signalground"] .cta-band .display em { color: #e8441a; }
+html[data-palette="signalground"] .deck__card--moss { --contour: color-mix(in srgb, var(--ink) 10%, transparent); }
+@media (min-width: 901px) {
+  html[data-palette="signalground"] :is(.value:nth-child(4n + 2), .value:nth-child(4n + 3)) { color: var(--ink); }
+}
+@media (max-width: 900px) {
+  html[data-palette="signalground"] .value:nth-child(even) { color: var(--ink); }
+}
+
 /* Light-type palettes: shadows and the standards rows' stacking shade are drawn in ink, which is light here; keep them dark. */
 html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) { color-scheme: dark; }
 html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
