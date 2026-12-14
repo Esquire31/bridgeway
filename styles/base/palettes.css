@@ -327,10 +327,162 @@ html[data-palette="hivis"] {
   --blue-bright: var(--moss);
 }
 
+/* Slate & mustard: the slate ground with cream type and a mustard accent. */
+html[data-palette="slatemustard"] {
+  --bg: #4d5f6e;
+  --paper: #161b1f;
+  --sand: #3f4e5a;
+  --taupe: #f2c94c;
+  --taupe-hi: #1f262c;
+  --ink: #f4ede6;
+  --ink-soft: #dbd8d4;
+  --night: #111518;
+  --cream: #f4ede6;
+  --moss: #f2c94c;
+  --moss-soft: #8f7b38;
+  --deep: #f2c94c;
+  --label: #dbd8d4;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Slate & mint: the slate ground with cream type and a mint accent. */
+html[data-palette="slatemint"] {
+  --bg: #4d5f6e;
+  --paper: #161b1f;
+  --sand: #3f4e5a;
+  --taupe: #9ee6c4;
+  --taupe-hi: #1f262c;
+  --ink: #f4ede6;
+  --ink-soft: #dbd8d4;
+  --night: #111518;
+  --cream: #f4ede6;
+  --moss: #9ee6c4;
+  --moss-soft: #618b7a;
+  --deep: #9ee6c4;
+  --label: var(--moss);
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Slate & blush: the slate ground with cream type and a blush-pink accent. */
+html[data-palette="slateblush"] {
+  --bg: #4d5f6e;
+  --paper: #161b1f;
+  --sand: #3f4e5a;
+  --taupe: #f6b8c8;
+  --taupe-hi: #1f262c;
+  --ink: #f4ede6;
+  --ink-soft: #dbd8d4;
+  --night: #111518;
+  --cream: #f4ede6;
+  --moss: #f6b8c8;
+  --moss-soft: #91717c;
+  --deep: #f6b8c8;
+  --label: #dbd8d4;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Slate & lilac: the slate ground with cream type and a lilac accent. */
+html[data-palette="slatelilac"] {
+  --bg: #4d5f6e;
+  --paper: #161b1f;
+  --sand: #3f4e5a;
+  --taupe: #cbb9ff;
+  --taupe-hi: #1f262c;
+  --ink: #f4ede6;
+  --ink-soft: #dbd8d4;
+  --night: #111518;
+  --cream: #f4ede6;
+  --moss: #cbb9ff;
+  --moss-soft: #7a729a;
+  --deep: #cbb9ff;
+  --label: #dbd8d4;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Terracotta & navy: the terracotta ground with near-black type and a navy accent. */
+html[data-palette="clnavy"] {
+  --bg: #dc7a52;
+  --paper: #f8e4dc;
+  --sand: #e49778;
+  --taupe: #e6a286;
+  --taupe-hi: #efc3b1;
+  --ink: #1e120c;
+  --ink-soft: #3a2216;
+  --night: #1e120c;
+  --cream: #faebe5;
+  --moss: #1c2d63;
+  --moss-soft: #7f7f99;
+  --deep: #1c2d63;
+  --label: #3a2216;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Terracotta & forest: the terracotta ground with near-black type and a forest-green accent. */
+html[data-palette="clforest"] {
+  --bg: #dc7a52;
+  --paper: #f8e4dc;
+  --sand: #e49778;
+  --taupe: #e6a286;
+  --taupe-hi: #efc3b1;
+  --ink: #1e120c;
+  --ink-soft: #3a2216;
+  --night: #1e120c;
+  --cream: #faebe5;
+  --moss: #1d3f2c;
+  --moss-soft: #80897b;
+  --deep: #1d3f2c;
+  --label: #3a2216;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Terracotta & plum: the terracotta ground with near-black type and a plum accent. */
+html[data-palette="clplum"] {
+  --bg: #dc7a52;
+  --paper: #f8e4dc;
+  --sand: #e49778;
+  --taupe: #e6a286;
+  --taupe-hi: #efc3b1;
+  --ink: #1e120c;
+  --ink-soft: #3a2216;
+  --night: #1e120c;
+  --cream: #faebe5;
+  --moss: #4a1638;
+  --moss-soft: #987382;
+  --deep: #4a1638;
+  --label: var(--moss);
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+/* Terracotta & olive: the terracotta ground with near-black type and an olive accent. */
+html[data-palette="clolive"] {
+  --bg: #dc7a52;
+  --paper: #f8e4dc;
+  --sand: #e49778;
+  --taupe: #e6a286;
+  --taupe-hi: #efc3b1;
+  --ink: #1e120c;
+  --ink-soft: #3a2216;
+  --night: #1e120c;
+  --cream: #faebe5;
+  --moss: #3a3d0e;
+  --moss-soft: #90886b;
+  --deep: #3a3d0e;
+  --label: #3a2216;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
 /* Light-type palettes: shadows and the standards rows' stacking shade are drawn in ink, which is light here; keep them dark. */
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"]) { color-scheme: dark; }
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"]) :is(.split__media .paper-card, .header.is-scrolled) { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) { color-scheme: dark; }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="tomato"], [data-palette="plum"], [data-palette="teal"], [data-palette="blueprint"], [data-palette="hivis"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) :is(.split__media .paper-card, .header.is-scrolled) { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
 
 /* Trial palette only: the blue treatment. Remove with the toggle once a palette is chosen. */
 html[data-palette="trial"] .pt { background: transparent; }

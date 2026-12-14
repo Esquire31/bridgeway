@@ -22,7 +22,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: -0.02em;
-  color: var(--moss);
+  color: var(--label);
 }
 @media (hover: hover) and (pointer: fine) {
   .std-row::before { transition: clip-path 0.3s var(--ease); }

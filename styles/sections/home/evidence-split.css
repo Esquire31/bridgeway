@@ -26,7 +26,7 @@
   font-size: 0.95rem;
 }
 .paper-card__row:last-child { border-bottom: 0; }
-.paper-card__row span:last-child { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--moss); }
+.paper-card__row span:last-child { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--label); }
 .checklist { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 0; }
 .checklist li {
   display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: baseline;

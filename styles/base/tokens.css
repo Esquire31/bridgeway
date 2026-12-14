@@ -15,6 +15,8 @@
   --moss-soft: #9aa897;
   --deep: #4b5a4c;
   --error: #9b3b22;
+  /* Small accent labels (standard codes, tags). Follows the accent unless a palette needs a stronger colour at 0.75rem. */
+  --label: var(--moss);
 
   --r-xl: 40px;
   --r-lg: 28px;

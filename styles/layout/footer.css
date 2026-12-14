@@ -26,7 +26,7 @@
   margin: 0;
   max-width: 16ch;
 }
-.footer__lead em { color: var(--taupe); }
+.footer__lead em { font-style: normal; color: var(--taupe); }
 .footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; justify-self: end; min-width: min(360px, 100%); }
 .footer__links a {
   display: flex; justify-content: space-between; align-items: center; gap: 20px;
