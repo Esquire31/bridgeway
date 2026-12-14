@@ -123,7 +123,9 @@ export function PageMotion() {
         rows.forEach((row, i) => gsap.set(row, { zIndex: rows.length - i }));
         for (let g = 0; g < rows.length; g += FAN) {
           const group = rows.slice(g, g + FAN);
-          const tl = gsap.timeline({ scrollTrigger: { trigger: group[0], start: "top 80%", end: "top 10%", scrub: true, invalidateOnRefresh: true } });
+          // Once a group is fully open nothing overlaps, so its rows can drop their opaque background (see standards-stack.css).
+          const settle = (self: ScrollTrigger) => group.forEach((row) => row.toggleAttribute("data-fan-settled", self.progress === 1));
+          const tl = gsap.timeline({ scrollTrigger: { trigger: group[0], start: "top 80%", end: "top 10%", scrub: true, invalidateOnRefresh: true, onUpdate: settle, onRefresh: settle } });
           group.forEach((row, j) => {
             if (j === 0) return;
             tl.fromTo(row, { y: () => group[0].offsetTop - row.offsetTop, rotation: -5 * j, transformOrigin: "100% 0%" }, { y: 0, rotation: 0, duration: 1, ease: "power1.out" }, 0);
@@ -132,8 +134,8 @@ export function PageMotion() {
         }
       });
 
-      // The stack's title rolls up once: its text-shadow copy, one line above, scrolls out as the word scrolls in.
-      gsap.utils.toArray<HTMLElement>(".std-fan__title").forEach((title) => {
+      // One-word section titles roll up once: the text-shadow copy, one line above, scrolls out as the word scrolls in.
+      gsap.utils.toArray<HTMLElement>(".mega-title").forEach((title) => {
         gsap.from(title, { yPercent: 100, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", once: true } });
       });
 

@@ -8,8 +8,8 @@ import { STANDARDS, unsplashUrl } from "@/content/standards";
 export function StandardsStack() {
   return (
     <section className="std-fan" id="standards" aria-labelledby="std-fan-title">
-      <div className="std-fan__title-wrap">
-        <h2 className="std-fan__title" id="std-fan-title">Standards</h2>
+      <div className="mega-title-wrap">
+        <h2 className="mega-title" id="std-fan-title">Standards</h2>
       </div>
       <p className="lead std-fan__intro" data-reveal>
         Every standard follows the same path: assessment, design, build-out, internal audit, review and certification body support. Pick the standard your customer or regulator has asked for.

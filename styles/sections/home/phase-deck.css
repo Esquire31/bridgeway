@@ -1,54 +1,70 @@
-/* Process deck: the title stays pinned on the left while the phase cards arrive on the right, one after another. */
+/* Process deck, set in the standards stack's language: the same one-word title, the same edge insets (title and lead on the
+   edge, content at 3× it), square ink/moss panels with the standards tiles' contour lines, and the rows' type. The title and lead
+   stay pinned on the left while the phase cards arrive on the right, one after another. */
+/* The cards arrive shifted right and tilted, past the screen edge on phones; mobile browsers widen the page for that despite
+   body's overflow-x, which stretches the fixed header. clip (not hidden) cuts only the sides and keeps the sticky lead working. */
+.deck-section {
+  overflow-x: clip;
+  padding-bottom: 0; /* the standards section's top padding is the gap */
+}
 .deck-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(40px, 6vw, 120px);
   align-items: start;
+  padding: 0 calc(var(--edge) * 3) 0 var(--edge);
 }
-.deck__head {
-  position: sticky;
-  top: 132px;
-  display: flex; flex-direction: column; gap: 32px;
-}
-.deck__head .lead { max-width: 30ch; }
+.deck__head { position: sticky; top: 112px; container-type: inline-size; }
+/* The shared one-word title, sized to fill the pinned column ("PHASES" is ~2.55em wide) but never larger than STANDARDS. */
+.deck__head .mega-title-wrap { margin: 0; }
+.deck__head .mega-title { font-size: min(38cqi, clamp(4.6rem, 16vw, 16rem)); }
+.deck__head .lead { margin-top: clamp(24px, 3vw, 48px); }
 .deck { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vh, 32px); }
+
 .deck__card {
+  --contour: color-mix(in srgb, var(--paper) 12%, transparent);
   display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
-  padding: clamp(32px, 3.4vw, 52px);
-  border-radius: var(--r-xl);
+  padding: clamp(28px, 3vw, 44px);
   min-height: clamp(320px, 46vh, 440px);
+  background-image: repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, var(--contour) 22px 23px);
+  color: var(--paper);
   will-change: transform, opacity;
 }
-.deck__card--blue { background: var(--blue); color: var(--cream); }
-.deck__card--paper { background: var(--paper); color: var(--blue); border: 1px solid var(--line); }
-.deck__top { display: flex; flex-direction: column; gap: 18px; }
-.deck__num { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; opacity: 0.8; }
+.deck__card--ink { background-color: var(--ink); }
+.deck__card--moss { background-color: var(--moss); }
+
+.deck__top { display: flex; flex-direction: column; gap: 14px; }
+.deck__num { font-size: 0.875rem; line-height: 1; opacity: 0.75; }
 .deck__top h3 {
   font-family: var(--font-display);
-  font-weight: 350;
-  font-size: clamp(2.4rem, 4.6vw, 4.6rem);
-  line-height: 0.96;
-  letter-spacing: 0.01em;
-  word-spacing: 0.08em;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.2vw, 3.9rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 .deck__body { display: grid; gap: 22px; }
-.deck__body p { margin: 0; max-width: 46ch; font-size: clamp(1.05rem, 0.9vw + 0.5rem, 1.2rem); line-height: 1.5; }
-.deck__body dl { margin: 0; display: grid; gap: 16px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.deck__body p {
+  margin: 0;
+  max-width: 22em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.deck__body dl { margin: 0; display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .deck__body dt {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   margin-bottom: 4px;
-  opacity: 0.75;
+  color: var(--taupe-hi);
 }
-.deck__card--blue .deck__body dt { color: var(--taupe-hi); opacity: 1; }
 .deck__body dd { margin: 0; font-size: 0.98rem; }
 
 @media (max-width: 900px) {
-  .deck-layout { grid-template-columns: 1fr; gap: 48px; }
+  .deck-layout { grid-template-columns: 1fr; gap: 40px; padding: 0 var(--edge); }
   .deck__head { position: static; }
   .deck__card { min-height: 0; padding: 28px 24px; }
-  .deck__top h3 { font-size: clamp(2.2rem, 10vw, 3.4rem); }
 }

@@ -43,6 +43,24 @@
   width: 22px; height: 1px; background: currentColor;
 }
 
+/* One-word section title set across the page (standards, phases). PageMotion rolls it up once: its text-shadow is a
+   second copy one line above, clipped by the wrap, that scrolls out as the word scrolls in. */
+.mega-title-wrap {
+  position: relative;
+  overflow: hidden;
+  margin: 0 var(--edge);
+}
+.mega-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.6rem, 16vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 -0.9em 0 currentColor;
+}
+
 /* Line masks: each line slides up from its own clip */
 .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .line > .inner { display: inline-block; will-change: transform; }

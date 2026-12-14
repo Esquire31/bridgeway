@@ -29,4 +29,6 @@
   --font-mono: var(--f-body), system-ui, sans-serif;
 
   --wrap: calc(100% - clamp(40px, 7vw, 112px));
+  /* The edge inset of the full-bleed sections (standards rows, phases); their content sits at 3× this. */
+  --edge: clamp(16px, 1.6vw, 24px);
 }
