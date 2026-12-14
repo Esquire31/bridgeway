@@ -3,7 +3,7 @@
 /* Each file below holds one part of the site; the order is the cascade order, so keep it. */
 
 @import "../styles/base/tokens.css";
-@import "../styles/base/palette-trial.css";
+@import "../styles/base/palettes.css";
 @import "../styles/base/reset.css";
 @import "../styles/base/type.css";
 @import "../styles/ui/buttons.css";

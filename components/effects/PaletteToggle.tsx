@@ -4,29 +4,54 @@ import { useEffect, useState } from "react";
 
 const KEY = "bw-palette";
 
-/* TEMP: switches between the current palette and the trial palette. Remove this file, its layout mount and the palette CSS once decided. */
+/* Ids match html[data-palette="…"] in styles/base/palettes.css; "" is the committed palette in tokens.css. */
+const PALETTES = [
+  { id: "", label: "Bone & moss (current)" },
+  { id: "trial", label: "Navy & tangerine" },
+  { id: "topo", label: "Topo map" },
+  { id: "blueprint", label: "Blueprint & redline" },
+  { id: "manila", label: "Manila & stamp red" },
+  { id: "carbon", label: "Carbon copy" },
+  { id: "hivis", label: "Slate & hi-vis" },
+  { id: "cobalt", label: "Cobalt & yellow" },
+  { id: "forest", label: "Forest & coral" },
+  { id: "terracotta", label: "Terracotta & teal" },
+  { id: "ochre", label: "Ochre & plum" },
+  { id: "lilac", label: "Lilac & pine" },
+  { id: "tomato", label: "Tomato & butter" },
+  { id: "mint", label: "Mint & magenta" },
+  { id: "plum", label: "Plum & chartreuse" },
+  { id: "sky", label: "Sky & rust" },
+  { id: "teal", label: "Teal & blush" },
+  { id: "bubblegum", label: "Bubblegum & ultramarine" },
+  { id: "chartreuse", label: "Chartreuse & violet" },
+];
+
+/* TEMP: picks a palette to compare. Remove this file, its layout mount and styles/base/palettes.css once decided. */
 export function PaletteToggle() {
-  const [trial, setTrial] = useState(false);
+  const [palette, setPalette] = useState("");
 
   useEffect(() => {
-    setTrial(document.documentElement.dataset.palette === "trial");
+    setPalette(document.documentElement.dataset.palette ?? "");
   }, []);
 
-  const toggle = () => {
-    const next = !trial;
-    setTrial(next);
-    if (next) document.documentElement.dataset.palette = "trial";
+  const pick = (id: string) => {
+    setPalette(id);
+    if (id) document.documentElement.dataset.palette = id;
     else delete document.documentElement.dataset.palette;
     try {
-      localStorage.setItem(KEY, next ? "trial" : "neutral");
+      localStorage.setItem(KEY, id || "neutral");
     } catch {
-      // Storage can be blocked; the toggle still works for this page view.
+      // Storage can be blocked; the picker still works for this page view.
     }
   };
 
   return (
-    <button type="button" className="palette-toggle" onClick={toggle} aria-pressed={trial}>
-      Trial palette: {trial ? "on" : "off"}
-    </button>
+    <label className="palette-toggle">
+      Palette
+      <select value={palette} onChange={(e) => pick(e.target.value)}>
+        {PALETTES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+      </select>
+    </label>
   );
 }
