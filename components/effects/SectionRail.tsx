@@ -13,7 +13,6 @@ const SECTIONS = [
   { id: "contact-cta", label: "Get in touch" },
 ];
 const LAST = SECTIONS.length - 1;
-const HEADER_LINE = 72; // matches scroll-margin-top on sections
 
 /* A fixed scroll progress rail: the dot travels as the page scrolls, stations mark each section, and a station jumps to its section. */
 export function SectionRail() {
@@ -29,8 +28,8 @@ export function SectionRail() {
         const el = document.getElementById(id);
         return el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
       });
-      // A section counts as reached once its top passes the header line, where a station click lands it.
-      const anchor = window.scrollY + HEADER_LINE;
+      // A section counts as reached as soon as its top crosses the middle of the screen.
+      const anchor = window.scrollY + window.innerHeight / 2;
       let i = 0;
       tops.forEach((top, k) => { if (top <= anchor) i = k; });
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;

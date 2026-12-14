@@ -3,6 +3,7 @@ import { Anton, Inter_Tight } from "next/font/google";
 import { CursorTrail } from "@/components/effects/CursorTrail";
 import { PointerGlow } from "@/components/effects/PointerGlow";
 import { PageMotion } from "@/components/motion/PageMotion";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { PaletteToggle } from "@/components/effects/PaletteToggle";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <TransitionProvider>
+          <SmoothScroll />
           <PageMotion />
           <PointerGlow />
           <CursorTrail />

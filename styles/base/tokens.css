@@ -28,5 +28,5 @@
   --font-body: var(--f-body), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--f-body), system-ui, sans-serif;
 
-  --wrap: min(1320px, calc(100% - clamp(40px, 7vw, 112px)));
+  --wrap: calc(100% - clamp(40px, 7vw, 112px));
 }

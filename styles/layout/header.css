@@ -1,16 +1,15 @@
 /* ---------- Header ---------- */
 
+/* Full-width pill: menu left, name centred, CTA right. */
 .header {
   position: fixed;
-  top: 16px; left: 50%;
-  translate: -50% 0;
-  width: min(1240px, calc(100% - 32px));
+  top: 16px; left: 16px; right: 16px;
   z-index: 60;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 24px;
-  padding: 10px 10px 10px 22px;
+  padding: 10px;
   border-radius: var(--pill);
   background: color-mix(in srgb, var(--paper) 74%, transparent);
   backdrop-filter: blur(16px) saturate(1.2);
@@ -19,6 +18,9 @@
   transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .header.is-scrolled { box-shadow: 0 10px 40px -18px color-mix(in srgb, var(--ink) 35%, transparent); background: color-mix(in srgb, var(--paper) 90%, transparent); }
+.header .menu-toggle { justify-self: start; margin: 0; padding: 10px 18px; }
+.header .brand { justify-self: center; }
+.header__cta { justify-self: end; }
 
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
@@ -32,48 +34,32 @@
 .brand__mark .dot { fill: var(--moss); }
 .brand { min-height: 44px; }
 
-.nav { display: flex; gap: 6px; }
-.nav a {
-  position: relative;
-  padding: 9px 16px;
-  border-radius: var(--pill);
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  transition: color 0.4s var(--ease), background 0.4s var(--ease);
-}
-.nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.nav a[aria-current="page"] { color: var(--ink); background: var(--sand); }
-
 .header__cta { padding: 12px 20px; font-size: 0.92rem; }
 
+/* Menu toggle: two bars that cross into a close mark when the drawer is open. */
+/* Icon only: no pill, the two bars are the whole control. The label stays for screen readers. */
 .menu-toggle {
-  display: none;
-  border: 1px solid var(--line);
+  position: relative;
+  display: inline-flex; align-items: center;
+  border: 0;
   background: transparent;
-  border-radius: var(--pill);
-  padding: 10px 18px;
+  padding: 10px;
+  margin: -10px;
   cursor: pointer;
-  font-weight: 600;
-  font-size: 0.92rem;
+  color: var(--ink);
 }
-
-.mobile-menu {
-  position: fixed; inset: 0;
-  z-index: 55;
-  background: var(--paper);
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 120px 28px 40px;
-  gap: 8px;
-  visibility: hidden;
-  clip-path: inset(0 0 100% 0 round 0 0 40px 40px);
+.menu-toggle__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
-.mobile-menu a {
-  font-family: var(--font-display);
-  font-size: clamp(2.6rem, 11vw, 4rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
+.menu-toggle__bars { position: relative; width: 18px; height: 10px; }
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1.5px;
+  background: currentColor; border-radius: 1px;
+  transition: transform 0.5s var(--ease), top 0.5s var(--ease);
 }
-.mobile-menu.is-open { visibility: visible; }
+.menu-toggle__bars::before { top: 0; }
+.menu-toggle__bars::after { top: 100%; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::before { top: 50%; transform: rotate(45deg) translateY(-50%); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after { top: 50%; transform: rotate(-45deg) translateY(50%); }

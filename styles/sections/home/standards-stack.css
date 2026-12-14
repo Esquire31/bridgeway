@@ -1,0 +1,203 @@
+/* Standards stack: proportions follow the Graphic Hunters services list. */
+.std-fan {
+  --fan-gap: clamp(16px, 1.6vw, 24px);
+  position: relative;
+  padding-top: clamp(96px, 12vw, 220px);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+/* The title rolls up into place: its text-shadow is a second copy one line above, clipped by the wrap. */
+.std-fan__title-wrap {
+  position: relative;
+  overflow: hidden;
+  margin: 0 var(--fan-gap);
+}
+.std-fan__intro {
+  margin: clamp(24px, 3vw, 48px) var(--fan-gap) clamp(64px, 7vw, 120px);
+}
+.std-fan__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.6rem, 16vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 -0.9em 0 currentColor;
+}
+
+/* Clips the tilted rows to the list. */
+.std-fan__list {
+  position: relative;
+  display: flex; flex-direction: column;
+  list-style: none; margin: 0; padding: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+
+.std-fan__row {
+  position: relative;
+  background: var(--bg);
+}
+/* The hairline under each row is inset from the screen edges. */
+.std-fan__row::after {
+  content: "";
+  position: absolute; left: calc(var(--fan-gap) * 3); right: calc(var(--fan-gap) * 3); bottom: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.std-fan__link {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--fan-gap) calc(var(--fan-gap) * 3);
+  color: inherit;
+  text-decoration: none;
+}
+.std-fan__link:focus-visible { outline: 2px solid var(--moss); outline-offset: -4px; }
+.std-fan__link > :not(.std-fan__tile) { padding-top: var(--fan-gap); }
+
+.std-fan__nr {
+  flex: 0 0 5.5em;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.std-fan__name {
+  flex: 0 0 clamp(176px, 26vw, 360px);
+  padding-right: var(--fan-gap);
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.2vw, 3.9rem);
+  /* 0.8 on the reference, which only has one-word names; ours wrap to two lines. */
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+.std-fan__tags {
+  flex: 0 0 clamp(128px, 12vw, 180px);
+  display: flex; flex-direction: column;
+  padding-top: calc(var(--fan-gap) + 0.25em);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--moss);
+  white-space: nowrap;
+}
+.std-fan__copy { display: block; }
+.std-fan__text {
+  margin: 0;
+  max-width: 17em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* Stands in for the photograph: the code over contour lines, alternating ink and moss. */
+.std-fan__tile {
+  flex: 0 0 clamp(160px, 16vw, 258px);
+  margin-left: auto;
+  aspect-ratio: 4 / 3;
+  display: grid; place-items: center;
+  overflow: hidden;
+  background: var(--ink) repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, color-mix(in srgb, var(--paper) 12%, transparent) 22px 23px);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2vw, 2.2rem);
+  position: relative;
+  isolation: isolate;
+}
+.std-fan__row:nth-child(even) .std-fan__tile { background-color: var(--moss); }
+
+/* Hover, after the Kaleida services list: only on wide screens with a real pointer. */
+.std-fan__arrow, .std-fan__cta, .std-fan__photo { display: none; }
+@media (hover: hover) and (min-width: 1024px) {
+  .std-fan__link {
+    --k-ease: cubic-bezier(0.22, 0.31, 0, 1);
+    --k-alt: cubic-bezier(0.3, 0, 0.3, 1);
+    --k-in: cubic-bezier(0.69, 0, 0, 1);
+    --k-shift: clamp(16px, 2vw, 29px);
+    position: relative;
+    isolation: isolate;
+  }
+  /* A panel fades in behind the row. */
+  .std-fan__link::before {
+    content: "";
+    position: absolute; inset: 0 calc(var(--fan-gap) * 2);
+    z-index: -1;
+    background: var(--sand);
+    opacity: 0;
+    transition: opacity 0.6s var(--k-ease);
+  }
+  /* The number gives way to an arrow that slides in on its left. */
+  .std-fan__nr { display: flex; gap: 0.6em; translate: -1.6em 0; transition: translate 0.6s var(--k-ease); }
+  .std-fan__arrow { display: block; width: 1em; opacity: 0; translate: 2.4em 0; transition: translate 0.6s var(--k-ease), opacity 0.6s var(--k-ease); }
+  .std-fan__arrow svg { display: block; width: 100%; height: auto; }
+  /* Name and summary step right; the summary on a slightly different curve, so it trails. */
+  .std-fan__name { transition: translate 0.6s var(--k-ease); }
+  .std-fan__copy { transition: translate 0.6s var(--k-alt); }
+  /* A bar wipes up from its bottom edge under the summary. */
+  .std-fan__cta {
+    display: flex; justify-content: space-between; align-items: center;
+    width: min(100%, 17rem);
+    margin-top: 1.6rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.6s var(--k-in);
+  }
+  .std-fan__cta-arrow svg { display: block; width: 0.9rem; height: 0.9rem; }
+  /* The standard's photograph wipes down over the code from the tile's top edge, as the reference reveals its video. */
+  .std-fan__photo {
+    display: block;
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    clip-path: inset(0 0 100% 0);
+    scale: 1.12;
+    transition: clip-path 0.6s var(--k-in), scale 1.2s var(--k-ease);
+  }
+
+  .std-fan__link:is(:hover, :focus-visible)::before { opacity: 1; }
+  .std-fan__link:is(:hover, :focus-visible) .std-fan__nr { translate: 0 0; }
+  .std-fan__link:is(:hover, :focus-visible) .std-fan__arrow { opacity: 1; translate: 0 0; }
+  .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__name, .std-fan__copy) { translate: var(--k-shift) 0; }
+  .std-fan__link:is(:hover, :focus-visible) .std-fan__cta,
+  .std-fan__link:is(:hover, :focus-visible) .std-fan__photo { clip-path: inset(0); scale: 1; }
+}
+
+/* The shadow the row above casts while the rows are stacked; PageMotion fades it out as they fan open. */
+.std-fan__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(var(--ink), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 991px) {
+  .std-fan__link { padding-bottom: 10vh; }
+  .std-fan__nr { flex-basis: 4em; font-size: 0.7rem; }
+  .std-fan__text { max-width: 12em; padding-right: var(--fan-gap); }
+  .std-fan__tile { flex-basis: 10em; }
+}
+
+@media (max-width: 767px) {
+  .std-fan__link {
+    position: relative;
+    flex-direction: column;
+    min-height: 20em;
+    padding-bottom: var(--fan-gap);
+  }
+  .std-fan__nr { position: absolute; right: calc(var(--fan-gap) * 3); }
+  .std-fan__name { flex-basis: auto; }
+  .std-fan__text { max-width: none; padding-top: 2.5em; }
+  .std-fan__tags { order: 1; flex: none; flex-flow: row wrap; gap: 0.25em; margin-top: auto; padding-top: var(--fan-gap); }
+  .std-fan__tile { display: none; }
+}

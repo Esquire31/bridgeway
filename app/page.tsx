@@ -3,7 +3,7 @@ import { SectionRail } from "@/components/effects/SectionRail";
 import { EvidenceSplit } from "@/components/sections/home/EvidenceSplit";
 import { Hero } from "@/components/sections/home/Hero";
 import { PhaseDeck } from "@/components/sections/home/PhaseDeck";
-import { StandardsGrid } from "@/components/sections/home/StandardsGrid";
+import { StandardsStack } from "@/components/sections/home/StandardsStack";
 import { StandardsMarquee } from "@/components/sections/home/StandardsMarquee";
 import { WhyStatement } from "@/components/sections/home/WhyStatement";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
@@ -22,7 +22,7 @@ export default function HomePage() {
       <StandardsMarquee />
       <WhyStatement />
       <PhaseDeck />
-      <StandardsGrid />
+      <StandardsStack />
       <EvidenceSplit />
       <section className="section--tight" id="contact-cta" aria-labelledby="cta-title">
         <CtaBand id="cta-title" title={["Tell us the standard", <>and the <em>deadline.</em></>]} />

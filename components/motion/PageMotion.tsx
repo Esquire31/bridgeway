@@ -112,6 +112,30 @@ export function PageMotion() {
       });
       disposers.push(() => deckMm.revert());
 
+      // Fanned lists ([data-fan]), measured off the Graphic Hunters services list, which has four rows. Ours are cut into groups of
+      // four and each group plays that motion as it arrives: its rows start stacked under the group's first row (step j lifted j×100%
+      // of its height, tilted −5° per step about its top-right corner, its top shaded by the row above) and one scrubbed timeline per
+      // group fans them down into place together: transforms on power1.out (quadratic), shade on linear over the first 75%.
+      const FAN = 4;
+      gsap.utils.toArray<HTMLElement>("[data-fan]").forEach((list) => {
+        const rows = gsap.utils.toArray<HTMLElement>("[data-fan-row]", list);
+        rows.forEach((row, i) => gsap.set(row, { zIndex: rows.length - i }));
+        for (let g = 0; g < rows.length; g += FAN) {
+          const group = rows.slice(g, g + FAN);
+          const tl = gsap.timeline({ scrollTrigger: { trigger: group[0], start: "top 80%", end: "top 10%", scrub: true } });
+          group.forEach((row, j) => {
+            if (j === 0) return;
+            tl.fromTo(row, { yPercent: -100 * j, rotation: -5 * j, transformOrigin: "100% 0%" }, { yPercent: 0, rotation: 0, duration: 1, ease: "power1.out" }, 0);
+            tl.fromTo(row.querySelector("[data-fan-shade]"), { opacity: 0.15 * j }, { opacity: 0, duration: 0.75, ease: "none" }, 0);
+          });
+        }
+      });
+
+      // The stack's title rolls up once: its text-shadow copy, one line above, scrolls out as the word scrolls in.
+      gsap.utils.toArray<HTMLElement>(".std-fan__title").forEach((title) => {
+        gsap.from(title, { yPercent: 100, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", once: true } });
+      });
+
       // Service rows slide in with their heading.
       gsap.utils.toArray<HTMLElement>(".service-row").forEach((row, i) => {
         gsap.fromTo(row.querySelector("h2"), { x: -40, opacity: 0 }, {

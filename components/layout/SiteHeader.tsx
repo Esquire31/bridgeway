@@ -1,19 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { gsap, reduceMotion } from "@/lib/gsap";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
-import { NAV_LINKS as LINKS } from "@/content/navigation";
-
-const CLOSED = "inset(0 0 100% 0 round 0 0 40px 40px)";
-const OPEN = "inset(0 0 0% 0 round 0 0 0px 0px)";
+import { LayeredDrawer } from "@/components/layout/LayeredDrawer";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
-  const menu = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const el = header.current;
@@ -24,23 +20,28 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const toggle = (next: boolean) => {
-    setOpen(next);
-    const m = menu.current;
-    if (!m || reduceMotion()) return;
-    const links = m.querySelectorAll("a");
-    gsap.killTweensOf([m, links]);
-    if (next) {
-      gsap.fromTo(m, { clipPath: CLOSED }, { clipPath: OPEN, duration: 0.9, ease: "expo.inOut" });
-      gsap.fromTo(links, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.08, delay: 0.35, duration: 0.9 });
-    } else {
-      gsap.to(m, { clipPath: CLOSED, duration: 0.7, ease: "expo.inOut" });
-    }
-  };
+  // Keep the page still while the menu is open.
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  const close = useCallback(() => setOpen(false), []);
 
   return (
     <>
       <header className="header" ref={header}>
+        <button
+          ref={toggle}
+          className="menu-toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="menu-toggle__bars" aria-hidden="true" />
+          <span className="menu-toggle__label">{open ? "Close" : "Menu"}</span>
+        </button>
         <TransitionLink className="brand" href="/" label="Home">
           <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
             <path className="arc" d="M3 25 Q16 -1 29 25" />
@@ -48,35 +49,11 @@ export function SiteHeader() {
           </svg>
           Bridgeway
         </TransitionLink>
-        <nav className="nav" aria-label="Primary">
-          {LINKS.map((l) => (
-            <TransitionLink key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>
-              {l.label}
-            </TransitionLink>
-          ))}
-        </nav>
         <TransitionLink className="btn header__cta" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
           Start a conversation
         </TransitionLink>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => toggle(!open)}
-        >
-          <span>{open ? "Close" : "Menu"}</span>
-        </button>
       </header>
-      <nav className={open ? "mobile-menu is-open" : "mobile-menu"} id="mobile-menu" aria-label="Mobile" ref={menu}>
-        <TransitionLink href="/" label="Home" onClick={() => setOpen(false)}>Home</TransitionLink>
-        {LINKS.map((l) => (
-          <TransitionLink key={l.href} href={l.href} onClick={() => setOpen(false)}>
-            {l.label}
-          </TransitionLink>
-        ))}
-        <TransitionLink href="/contact" onClick={() => setOpen(false)}>Contact</TransitionLink>
-      </nav>
+      <LayeredDrawer open={open} pathname={pathname} onClose={close} />
     </>
   );
 }

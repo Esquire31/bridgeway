@@ -18,14 +18,11 @@ html[data-palette="trial"] {
 }
 
 /* Trial palette only: the blue treatment. Remove with the toggle once a palette is chosen. */
-html[data-palette="trial"] .pt { background: var(--blue); }
+html[data-palette="trial"] .pt { background: transparent; }
 html[data-palette="trial"] .pt__panel--b { background: var(--blue); }
 html[data-palette="trial"] .header { background: color-mix(in srgb, var(--blue) 92%, transparent); color: var(--cream); }
 html[data-palette="trial"] .header.is-scrolled { box-shadow: 0 10px 40px -18px color-mix(in srgb, var(--blue) 55%, transparent); background: color-mix(in srgb, var(--blue) 97%, transparent); }
 html[data-palette="trial"] .brand__mark .dot { fill: var(--cream); }
-html[data-palette="trial"] .nav a { color: color-mix(in srgb, var(--cream) 78%, transparent); }
-html[data-palette="trial"] .nav a:hover { color: var(--cream); background: color-mix(in srgb, var(--cream) 12%, transparent); }
-html[data-palette="trial"] .nav a[aria-current="page"] { color: var(--blue); background: var(--cream); }
 html[data-palette="trial"] .menu-toggle { color: var(--cream); border-color: color-mix(in srgb, var(--cream) 30%, transparent); }
 html[data-palette="trial"] .header__cta,
 html[data-palette="trial"] .cta-band .btn { --bg-btn: var(--cream); --fg-btn: var(--blue); }

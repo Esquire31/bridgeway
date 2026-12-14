@@ -5,7 +5,7 @@ section[id] { scroll-margin-top: 72px; }
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
   height: clamp(96px, 16vh, 128px);
   pointer-events: none;
-  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 92%, transparent) 40%, transparent);
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg) 40%, transparent) 20%, transparent 90%);
 }
 .rail__track {
   position: absolute; left: var(--rail-gutter); right: var(--rail-gutter);

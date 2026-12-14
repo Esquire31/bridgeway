@@ -1,0 +1,64 @@
+/* ---------- Layered drawer: three sheets drop from the top; the links sit on the front panel. ---------- */
+
+.drawer {
+  position: fixed; inset: 0;
+  z-index: 55;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+}
+.drawer.is-open { visibility: visible; pointer-events: auto; }
+
+.drawer__layer,
+.drawer__panel { position: absolute; inset: 0; }
+/* Each sheet stops a little higher than the one behind it, so the bands show along the foot. */
+.drawer__layer--back { background: var(--sand); }
+.drawer__layer--mid { inset: 0 0 6vh 0; background: var(--moss); }
+.drawer__panel { inset: 0 0 12vh 0; }
+
+.drawer__panel {
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: 40px;
+  padding: 120px var(--drawer-gutter, clamp(20px, 4vw, 56px)) 40px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.drawer__items { list-style: none; margin: 0; padding: 0; }
+.drawer__item { overflow: hidden; }
+
+.drawer__link {
+  display: block;
+  padding: 0.06em 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  transition: color 0.4s var(--ease);
+}
+.drawer__label { position: relative; display: inline-block; }
+/* The underline draws in from the left on hover and retracts to the right on leave. */
+.drawer__label::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0.02em;
+  height: 0.05em; background: currentColor;
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 0.6s var(--ease);
+}
+.drawer__link:hover .drawer__label::after,
+.drawer__link:focus-visible .drawer__label::after { transform: scaleX(1); transform-origin: left center; }
+.drawer__link:hover,
+.drawer__link:focus-visible { color: var(--taupe-hi); }
+.drawer__link[aria-current="page"] { color: var(--moss-soft); }
+.drawer__link:focus-visible { outline: 2px solid var(--taupe-hi); outline-offset: 4px; }
+
+.drawer__aside {
+  display: flex; justify-content: flex-end;
+}
+
+/* Keep the page still while the drawer is open; the body class is set by SiteHeader. */
+@media (max-width: 560px) {
+  .drawer__panel { padding-top: 104px; }
+  .drawer__aside { justify-content: stretch; }
+  .drawer__aside .btn { width: 100%; justify-content: space-between; }
+}

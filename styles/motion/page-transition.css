@@ -1,8 +1,9 @@
 /* ---------- Page transition curtain ---------- */
 
-.pt { display: none; background: var(--ink); }
+.pt { display: none; }
 .js .pt {
-  background: var(--ink);
+  /* Transparent, so the primary panel's ink visibly lifts off instead of merging into an ink ground. */
+  background: transparent;
   display: grid;
   place-items: center;
   position: fixed; inset: 0;
