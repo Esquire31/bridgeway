@@ -1,14 +1,28 @@
-import { Words } from "@/components/ui/Words";
+import { Chars } from "@/components/ui/Chars";
 
+const BEFORE = "Most certification projects stall at the handover, not at the audit. We run the work as a sequence you can see, so the ";
+const EM = "evidence";
+const AFTER = " is built while the business keeps running.";
+
+/* The one-word title like the other home sections, then the statement. Both hold still together while the statement
+   fills in letter by letter (see PageMotion). */
 export function WhyStatement() {
   return (
-    <section className="section" id="why" aria-label="Why the path matters">
-      <div className="wrap">
-        <p className="statement" style={{ marginTop: 32 }}>
-          <Words>Most certification projects stall at the handover, not at the audit. We run the work as a sequence you can see, so the </Words>
-          <em><Words>evidence</Words></em>
-          <Words> is built while the business keeps running.</Words>
-        </p>
+    <section className="section why" id="why" aria-labelledby="why-title">
+      <div className="why__track">
+        <div className="why__pin">
+          <div className="mega-title-wrap"><h2 className="mega-title" id="why-title">About us</h2></div>
+          <div className="wrap">
+            <p className="statement">
+              <span className="sr-only">{BEFORE + EM + AFTER}</span>
+              <span aria-hidden="true">
+                <Chars>{BEFORE}</Chars>
+                <em><Chars>{EM}</Chars></em>
+                <Chars>{AFTER}</Chars>
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

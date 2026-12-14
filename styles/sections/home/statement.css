@@ -1,14 +1,38 @@
-/* Statement with scrubbed words */
+/* "About us": the one-word title and the statement hold still together, centred below the header, for two and a half
+   screens of scrolling while the statement fills in letter by letter. Both sizes also follow the window height so the pair
+   fits on short screens. The hold applies only with JavaScript (.js), so without it, or with reduced motion, it is a plain
+   title and paragraph. */
+.js .why__track { height: 250svh; }
+.why__pin { display: grid; align-content: center; gap: clamp(32px, 4vw, 64px); }
+/* 96px clears the fixed header; 128px the section rail fixed along the bottom. */
+.js .why__pin { position: sticky; top: 0; height: 100svh; padding: 96px 0 128px; }
+.why .mega-title { font-size: min(clamp(4.6rem, 16vw, 16rem), 22svh); }
+
 .statement {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(2.1rem, 4.6vw, 4.8rem);
-  line-height: 1.3;
-  letter-spacing: 0.005em;
+  font-size: clamp(1.9rem, min(4.6vw, 5.5svh), 4.8rem); /* 5.5svh: the title and statement fit one screen together */
+  line-height: 1.2;
+  letter-spacing: 0.025em; /* room for an active letter to grow without touching its neighbours */
   word-spacing: 0.1em;
-  max-width: 19ch;
+  max-width: 24ch;
   margin: 0;
-  font-variation-settings: "SOFT" 80;
 }
-.statement .sw { opacity: 0.16; transition: none; }
-.statement em { font-style: normal; color: var(--blue-bright); }
+.statement .cw { white-space: nowrap; }
+/* Each letter: faded accent, then full accent (--a: 0 to 1), then ink (--k: 0 to 1). While it is active (--g, peaking
+   between the two) it grows to 1.12x, tilts by its own --r and thickens by a hairline outline, as in the reference. */
+.statement .ch {
+  --a: 1; --k: 1;
+  --g: calc(var(--a) - var(--k));
+  display: inline-block;
+  color: color-mix(in srgb, var(--end, var(--ink)) calc(var(--k) * 100%),
+    color-mix(in srgb, var(--moss) calc(45% + var(--a) * 55%), transparent));
+  transform: rotate(calc(var(--r, 0deg) * var(--g))) scale(calc(1 + 0.12 * var(--g)));
+  /* The outline fades with --g too: stacked at zero offset, even a zero-size outline would darken the faded letters. */
+  --o: calc(var(--g) * 0.0075em);
+  --oc: color-mix(in srgb, currentColor calc(var(--g) * 100%), transparent);
+  text-shadow: var(--o) var(--o) 0 var(--oc), calc(-1 * var(--o)) calc(-1 * var(--o)) 0 var(--oc),
+    var(--o) calc(-1 * var(--o)) 0 var(--oc), calc(-1 * var(--o)) var(--o) 0 var(--oc);
+}
+.js .statement .ch { --a: 0; --k: 0; }
+.statement em { font-style: normal; --end: var(--moss); }

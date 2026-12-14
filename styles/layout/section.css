@@ -1,6 +1,6 @@
 /* ---------- Sections ---------- */
 
-.section { position: relative; padding: clamp(110px, 16vw, 230px) 0; scroll-margin-top: 72px; }
+.section { position: relative; padding: var(--section-space) 0; scroll-margin-top: 72px; }
 .section--tight { padding: clamp(80px, 10vw, 150px) 0; }
 .section__head {
   display: grid;

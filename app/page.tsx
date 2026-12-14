@@ -24,7 +24,7 @@ export default function HomePage() {
       <PhaseDeck />
       <StandardsStack />
       <EvidenceSplit />
-      <section className="section--tight" id="contact-cta" aria-labelledby="cta-title">
+      <section className="section--tight" id="contact-cta" style={{ paddingTop: 0 }} aria-labelledby="cta-title">
         <CtaBand id="cta-title" title={["Tell us the standard", <>and the <em>deadline.</em></>]} />
       </section>
       <SectionRail />

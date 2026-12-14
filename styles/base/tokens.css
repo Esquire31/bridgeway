@@ -34,6 +34,8 @@
   --edge: clamp(16px, 1.6vw, 24px);
   --gutter: clamp(20px, 4.8vw, 72px);
   --wrap: calc(100% - 2 * var(--gutter));
+  /* The one gap between sections: the space above every section title, and below the last thing in a section. */
+  --section-space: clamp(180px, 26vw, 400px);
   /* The display size of an item's name: standards rows, phase cards, service and value names. */
   --fs-name: clamp(2.6rem, 4.2vw, 3.9rem);
 }

@@ -6,7 +6,7 @@ import { reduceMotion } from "@/lib/gsap";
 // One station per section of the home page, in page order.
 const SECTIONS = [
   { id: "top", label: "Start" },
-  { id: "why", label: "Why it matters" },
+  { id: "why", label: "About us" },
   { id: "phases", label: "Six phases" },
   { id: "standards", label: "Nine standards" },
   { id: "evidence", label: "Evidence" },

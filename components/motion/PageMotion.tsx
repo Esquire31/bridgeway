@@ -78,13 +78,19 @@ export function PageMotion() {
         });
       });
 
-      // Statement: each word fades in as the reader scrolls past it.
-      const statement = document.querySelector<HTMLElement>(".statement");
-      if (statement) {
-        gsap.to(statement.querySelectorAll(".sw"), {
-          opacity: 1, stagger: { each: 0.12 }, ease: "none",
-          scrollTrigger: { trigger: statement, start: "top 78%", end: "bottom 55%", scrub: true },
-        });
+      // "About us": while the statement holds still (statement.css), each letter turns full accent, then ink straight after,
+      // so a band about twelve letters wide (six rising, six settling) runs through the text, as in the reference. The
+      // empty tween holds the finished text before the statement scrolls on.
+      const track = document.querySelector<HTMLElement>(".why__track");
+      if (track) {
+        const chars = track.querySelectorAll(".ch");
+        gsap.timeline({
+          defaults: { ease: "sine.inOut", duration: 1 },
+          scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 0.6 },
+        })
+          .to(chars, { "--a": 1, stagger: 0.17 }, 0)
+          .to(chars, { "--k": 1, stagger: 0.17 }, 1)
+          .to({}, { duration: 4 });
       }
 
       // Process deck: each card comes up from the bottom right, tilted, and settles square as it reaches its place.

@@ -2,7 +2,7 @@
 .std-fan {
   --fan-gap: var(--edge);
   position: relative;
-  padding-top: clamp(96px, 12vw, 220px);
+  padding-top: var(--section-space);
   color: var(--ink);
   overflow: hidden;
 }
