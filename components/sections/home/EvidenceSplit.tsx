@@ -7,9 +7,6 @@ export function EvidenceSplit() {
     <section className="section" id="evidence" aria-labelledby="evidence-title">
       <div className="wrap split">
         <div className="split__media" data-fade-scale>
-          <span className="shape shape--1" data-speed="0.6" aria-hidden="true" />
-          <span className="shape shape--2" data-speed="-0.5" aria-hidden="true" />
-          <span className="shape shape--3" data-speed="0.9" aria-hidden="true" />
           <div className="paper-card" data-reveal>
             {EVIDENCE_ROWS.map(([label, value]) => (
               <div className="paper-card__row" key={label}><span>{label}</span><span>{value}</span></div>

@@ -2,6 +2,7 @@ import type { LegalDoc } from "./types";
 
 export const COOKIES: LegalDoc = {
   title: "Cookie policy",
+  word: "Cookies",
   updated: "13 December 2026",
   draft: true,
   intro: "A cookie is a small file a website can store on your device. This page says what this site stores, and why.",

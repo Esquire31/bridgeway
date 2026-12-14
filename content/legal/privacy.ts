@@ -2,6 +2,7 @@ import type { LegalDoc } from "./types";
 
 export const PRIVACY: LegalDoc = {
   title: "Privacy policy",
+  word: "Privacy",
   updated: "13 December 2026",
   draft: true,
   intro: "This notice explains what we collect when you start a conversation with us, why we use it, and what you can ask us to do with it.",

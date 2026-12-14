@@ -72,18 +72,9 @@ export function PageMotion() {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-fade-scale]").forEach((el) => {
-        gsap.fromTo(el, { opacity: 0, scale: 0.94, borderRadius: "60px" }, {
-          opacity: 1, scale: 1, borderRadius: "40px", duration: 1.6, ease: "expo.out",
+        gsap.fromTo(el, { opacity: 0, scale: 0.94 }, {
+          opacity: 1, scale: 1, duration: 1.6, ease: "expo.out",
           scrollTrigger: { trigger: el, start: "top 86%", once: true },
-        });
-      });
-
-      // Parallax: any element with data-speed drifts against the scroll.
-      gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
-        const s = parseFloat(el.dataset.speed ?? "1") || 1;
-        gsap.fromTo(el, { yPercent: -12 * s }, {
-          yPercent: 12 * s, ease: "none",
-          scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
         });
       });
 
@@ -144,14 +135,6 @@ export function PageMotion() {
         gsap.fromTo(row.querySelector("h2"), { x: -40, opacity: 0 }, {
           x: 0, opacity: 1, duration: 1.2, delay: 0.05 * i, ease: "expo.out",
           scrollTrigger: { trigger: row, start: "top 88%", once: true },
-        });
-      });
-
-      // CTA orbs grow while the band is on screen.
-      gsap.utils.toArray<HTMLElement>(".cta-band__orb").forEach((orb) => {
-        gsap.fromTo(orb, { scale: 0.8 }, {
-          scale: 1, ease: "none",
-          scrollTrigger: { trigger: orb.parentElement, start: "top bottom", end: "bottom top", scrub: 1 },
         });
       });
 

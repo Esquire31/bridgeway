@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <PageHero title={["This page is", <em>not on the path.</em>]}>
+    <PageHero word="404" title={["This page is", <em>not on the path.</em>]}>
       <p className="lead">The link may be old, or the page may have moved. Start again from the home page.</p>
       <TransitionLink className="btn" href="/" label="Home">
         Back to the home page

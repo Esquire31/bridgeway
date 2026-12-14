@@ -8,8 +8,6 @@ export function CtaBand({ id, title, label = "Start a conversation" }: { id?: st
   return (
     <div className="wrap">
       <div className="cta-band" data-fade-scale>
-        <span className="cta-band__orb" aria-hidden="true" />
-        <span className="cta-band__orb cta-band__orb--2" aria-hidden="true" />
         <div>
           <MaskedTitle id={id} lines={title} />
         </div>

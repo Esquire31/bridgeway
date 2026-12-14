@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 export default function StandardsPage() {
   return (
     <>
-      <PageHero title={["Nine standards,", <>one <em>sequence.</em></>]}>
+      <PageHero word="Standards" title={["Nine standards,", <>one <em>sequence.</em></>]}>
         <p className="lead" data-hero>
           Bridgeway works across the management system standards below. Each has its own clauses and its own evidence needs. The path stays the same.
         </p>
-        <p className="lead" data-hero style={{ justifySelf: "start" }}>
+        <p className="lead" data-hero>
           Not sure which standard applies? Tell us who is asking for certification and by when. We help you scope it before anything is committed.
         </p>
       </PageHero>

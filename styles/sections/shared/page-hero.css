@@ -1,16 +1,23 @@
 /* ---------- Inner page heroes ---------- */
-
+/* The one-word title (shared .mega-title) on the edge, then the sentence and lead on the gutter, like the home sections. */
 .page-hero {
-  padding: clamp(160px, 20vh, 220px) 0 clamp(60px, 8vw, 110px);
+  padding: clamp(120px, 16vh, 180px) 0 clamp(60px, 8vw, 110px);
   position: relative;
 }
-.page-hero .eyebrow { margin-bottom: 30px; }
-.page-hero h1 { max-width: 12ch; }
 .page-hero__foot {
-  margin-top: clamp(40px, 6vw, 70px);
+  margin-top: clamp(32px, 4vw, 64px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
-  align-items: end;
+  align-items: start;
 }
-.page-hero__foot .lead { justify-self: start; }
+.page-hero__title {
+  margin: 0; /* lines are set by hand in each page */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-name);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+.page-hero__title em { font-style: normal; color: var(--moss); }
+.page-hero__copy { display: grid; gap: 24px; }

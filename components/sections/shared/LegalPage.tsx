@@ -2,10 +2,10 @@ import type { LegalDoc } from "@/content/legal/types";
 import { PageHero } from "./PageHero";
 
 /* Shared layout for the privacy, terms and cookie pages. A string is a paragraph; an array is a list. */
-export function LegalPage({ title, intro, updated, sections, draft = false }: LegalDoc) {
+export function LegalPage({ title, word, intro, updated, sections, draft = false }: LegalDoc) {
   return (
     <>
-      <PageHero title={[title]}>
+      <PageHero word={word}>
         <p className="lead" data-hero>{intro}</p>
       </PageHero>
 

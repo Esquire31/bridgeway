@@ -2,6 +2,7 @@ import type { LegalDoc } from "./types";
 
 export const TERMS: LegalDoc = {
   title: "Terms of use",
+  word: "Terms",
   updated: "13 December 2026",
   draft: true,
   intro: "These terms apply to your use of this website. They do not form a contract for our services; that comes later, in writing, once we have agreed the scope.",

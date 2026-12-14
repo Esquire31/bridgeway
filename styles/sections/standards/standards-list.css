@@ -1,4 +1,4 @@
-/* Standards list (standards page) */
+/* Standards list (standards page), in the home standards rows' language. */
 .std-list { border-top: 1px solid var(--line); }
 .std-row {
   position: relative;
@@ -8,31 +8,34 @@
   align-items: center;
   padding: clamp(24px, 2.8vw, 36px) 0;
   border-bottom: 1px solid var(--line);
-  overflow: hidden;
   isolation: isolate;
 }
-/* The panel wipes up from the row's bottom edge and leaves the same way; clip-path keeps its corners round as it moves. */
+/* The panel wipes up from the row's bottom edge and leaves the same way, reaching out to the screen edge inset. */
 .std-row::before {
   content: "";
-  position: absolute; inset: 0;
-  background: var(--paper);
-  clip-path: inset(100% 0 0 0 round 24px);
+  position: absolute; inset: 0 calc(var(--edge) - var(--gutter));
+  background: var(--sand);
+  clip-path: inset(100% 0 0 0);
   z-index: -1;
-  margin: 0 -24px;
 }
-.std-row__code { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-soft); }
+.std-row__code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: -0.02em;
+  color: var(--moss);
+}
 @media (hover: hover) and (pointer: fine) {
   .std-row::before { transition: clip-path 0.3s var(--ease); }
   .std-row__code { transition: translate 0.3s var(--ease); }
-  .std-row:hover::before { clip-path: inset(0 round 24px); }
+  .std-row:hover::before { clip-path: inset(0); }
   .std-row:hover .std-row__code { translate: 14px 0; }
 }
 .std-row h2 {
   font-family: var(--font-display);
-  font-weight: 350;
-  font-size: clamp(2rem, 3.6vw, 3.4rem);
-  letter-spacing: -0.025em;
-  line-height: 1;
+  font-weight: 400;
+  font-size: var(--fs-name);
+  letter-spacing: -0.03em;
+  line-height: 0.88;
   margin: 0;
 }
-.std-row p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+.std-row p { margin: 0; font-size: 1.25rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }

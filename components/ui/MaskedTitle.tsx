@@ -7,7 +7,7 @@ export function MaskedTitle({
   className = `display ${Tag}`,
   id,
 }: {
-  as?: "h1" | "h2";
+  as?: "h1" | "h2" | "p";
   lines: ReactNode[];
   className?: string;
   id?: string;

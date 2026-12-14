@@ -1,29 +1,12 @@
-/* CTA band */
+/* CTA band: a square moss panel with the contour lines of the standards tiles and phase cards. */
 .cta-band {
   position: relative;
-  overflow: hidden;
-  border-radius: var(--r-xl);
-  background: var(--sand);
   padding: clamp(56px, 8vw, 120px) clamp(28px, 6vw, 110px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 40px;
   align-items: end;
-  isolation: isolate;
+  background: var(--moss) repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, color-mix(in srgb, var(--paper) 12%, transparent) 22px 23px);
 }
-.cta-band .display { max-width: 14ch; }
-.cta-band__orb {
-  position: absolute;
-  right: -10%; top: -40%;
-  width: 60%; aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--taupe-hi), var(--taupe) 70%);
-  z-index: -1;
-  will-change: transform;
-}
-.cta-band__orb--2 {
-  right: 34%; left: auto; top: auto; bottom: -58%;
-  width: 26%;
-  background: radial-gradient(circle at 35% 35%, var(--moss-soft), var(--moss) 70%);
-  opacity: 0.8;
-}
+.cta-band .display { max-width: 14ch; color: var(--paper); }
+.cta-band .display em { color: var(--taupe-hi); }

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function CompanyPage() {
   return (
     <>
-      <PageHero title={["A consultancy that", <>shows its <em>work.</em></>]}>
+      <PageHero word="Company" title={["A consultancy that", <>shows its <em>work.</em></>]}>
         <p className="lead" data-hero>
           Certification is an evidence-building project with a visible path. Our job is to make that path clear, to name who owns each step, and to hand the system back in working order.
         </p>

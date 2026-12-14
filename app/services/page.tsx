@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero title={["Six services,", <>one <em>path.</em></>]}>
+      <PageHero word="Services" title={["Six services,", <>one <em>path.</em></>]}>
         <p className="lead" data-hero>
           Support runs from gap assessment to the certification body audit. Start where you are; the remaining services follow the same phases, owners and checkpoints.
         </p>
-        <p className="lead" data-hero style={{ justifySelf: "start" }}>
+        <p className="lead" data-hero>
           Bridgeway prepares you for certification. Accredited certification bodies issue certificates.
         </p>
       </PageHero>

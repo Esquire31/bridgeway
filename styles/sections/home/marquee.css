@@ -27,7 +27,7 @@
 }
 .marquee__item i {
   font-style: normal;
-  width: 12px; height: 12px; border-radius: 50%;
+  width: 12px; height: 12px;
   background: var(--moss);
   display: inline-block;
 }
