@@ -113,19 +113,20 @@ export function PageMotion() {
       disposers.push(() => deckMm.revert());
 
       // Fanned lists ([data-fan]), measured off the Graphic Hunters services list, which has four rows. Ours are cut into groups of
-      // four and each group plays that motion as it arrives: its rows start stacked under the group's first row (step j lifted j×100%
-      // of its height, tilted −5° per step about its top-right corner, its top shaded by the row above) and one scrubbed timeline per
-      // group fans them down into place together: transforms on power1.out (quadratic), shade on linear over the first 75%.
+      // four and each group plays that motion as it arrives: its rows start stacked under the group's first row (lifted by their real
+      // distance to it, so rows of different heights still line up; tilted −5° per step about the top-right corner, top shaded by the
+      // row above) and one scrubbed timeline per group fans them down into place together: transforms on power1.out (quadratic),
+      // shade on linear over the first 75%. Distances are re-measured on resize.
       const FAN = 4;
       gsap.utils.toArray<HTMLElement>("[data-fan]").forEach((list) => {
         const rows = gsap.utils.toArray<HTMLElement>("[data-fan-row]", list);
         rows.forEach((row, i) => gsap.set(row, { zIndex: rows.length - i }));
         for (let g = 0; g < rows.length; g += FAN) {
           const group = rows.slice(g, g + FAN);
-          const tl = gsap.timeline({ scrollTrigger: { trigger: group[0], start: "top 80%", end: "top 10%", scrub: true } });
+          const tl = gsap.timeline({ scrollTrigger: { trigger: group[0], start: "top 80%", end: "top 10%", scrub: true, invalidateOnRefresh: true } });
           group.forEach((row, j) => {
             if (j === 0) return;
-            tl.fromTo(row, { yPercent: -100 * j, rotation: -5 * j, transformOrigin: "100% 0%" }, { yPercent: 0, rotation: 0, duration: 1, ease: "power1.out" }, 0);
+            tl.fromTo(row, { y: () => group[0].offsetTop - row.offsetTop, rotation: -5 * j, transformOrigin: "100% 0%" }, { y: 0, rotation: 0, duration: 1, ease: "power1.out" }, 0);
             tl.fromTo(row.querySelector("[data-fan-shade]"), { opacity: 0.15 * j }, { opacity: 0, duration: 0.75, ease: "none" }, 0);
           });
         }

@@ -112,14 +112,12 @@
 }
 .std-fan__row:nth-child(even) .std-fan__tile { background-color: var(--moss); }
 
-/* Hover, after the Kaleida services list: only on wide screens with a real pointer. */
+/* Hover, after the Kaleida services list, on the site's own --ease: only on wide screens with a mouse. */
 .std-fan__arrow, .std-fan__cta, .std-fan__photo { display: none; }
-@media (hover: hover) and (min-width: 1024px) {
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .std-fan__link {
-    --k-ease: cubic-bezier(0.22, 0.31, 0, 1);
-    --k-alt: cubic-bezier(0.3, 0, 0.3, 1);
-    --k-in: cubic-bezier(0.69, 0, 0, 1);
-    --k-shift: clamp(16px, 2vw, 29px);
+    --hover-t: 0.3s;
+    --hover-shift: clamp(16px, 2vw, 29px);
     position: relative;
     isolation: isolate;
   }
@@ -130,15 +128,15 @@
     z-index: -1;
     background: var(--sand);
     opacity: 0;
-    transition: opacity 0.6s var(--k-ease);
+    transition: opacity var(--hover-t) var(--ease);
   }
   /* The number gives way to an arrow that slides in on its left. */
-  .std-fan__nr { display: flex; gap: 0.6em; translate: -1.6em 0; transition: translate 0.6s var(--k-ease); }
-  .std-fan__arrow { display: block; width: 1em; opacity: 0; translate: 2.4em 0; transition: translate 0.6s var(--k-ease), opacity 0.6s var(--k-ease); }
+  .std-fan__nr { display: flex; gap: 0.6em; translate: -1.6em 0; transition: translate var(--hover-t) var(--ease); }
+  .std-fan__arrow { display: block; width: 1em; opacity: 0; translate: 2.4em 0; transition: translate var(--hover-t) var(--ease), opacity var(--hover-t) var(--ease); }
   .std-fan__arrow svg { display: block; width: 100%; height: auto; }
-  /* Name and summary step right; the summary on a slightly different curve, so it trails. */
-  .std-fan__name { transition: translate 0.6s var(--k-ease); }
-  .std-fan__copy { transition: translate 0.6s var(--k-alt); }
+  /* Name and summary step right; the summary 40ms behind, so it trails. */
+  .std-fan__name { transition: translate var(--hover-t) var(--ease); }
+  .std-fan__copy { transition: translate var(--hover-t) var(--ease) 40ms; }
   /* A bar wipes up from its bottom edge under the summary. */
   .std-fan__cta {
     display: flex; justify-content: space-between; align-items: center;
@@ -151,10 +149,10 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     clip-path: inset(100% 0 0 0);
-    transition: clip-path 0.6s var(--k-in);
+    transition: clip-path var(--hover-t) var(--ease);
   }
   .std-fan__cta-arrow svg { display: block; width: 0.9rem; height: 0.9rem; }
-  /* The standard's photograph wipes down over the code from the tile's top edge, as the reference reveals its video. */
+  /* The standard's photograph wipes down over the code from the tile's top edge; the slower settle is decoration. */
   .std-fan__photo {
     display: block;
     position: absolute; inset: 0;
@@ -162,15 +160,31 @@
     object-fit: cover;
     clip-path: inset(0 0 100% 0);
     scale: 1.12;
-    transition: clip-path 0.6s var(--k-in), scale 1.2s var(--k-ease);
+    transition: clip-path var(--hover-t) var(--ease), scale 0.7s var(--ease);
   }
 
   .std-fan__link:is(:hover, :focus-visible)::before { opacity: 1; }
   .std-fan__link:is(:hover, :focus-visible) .std-fan__nr { translate: 0 0; }
   .std-fan__link:is(:hover, :focus-visible) .std-fan__arrow { opacity: 1; translate: 0 0; }
-  .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__name, .std-fan__copy) { translate: var(--k-shift) 0; }
+  .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__name, .std-fan__copy) { translate: var(--hover-shift) 0; }
   .std-fan__link:is(:hover, :focus-visible) .std-fan__cta,
   .std-fan__link:is(:hover, :focus-visible) .std-fan__photo { clip-path: inset(0); scale: 1; }
+
+  /* Tabbing through nine rows should not play nine animations: keyboard focus shows the state at once. */
+  .std-fan__link:focus-visible,
+  .std-fan__link:focus-visible::before,
+  .std-fan__link:focus-visible * { transition-duration: 0s; transition-delay: 0s; }
+
+  /* Reduced motion: nothing moves; the panel and photo still fade, so the change is not abrupt.
+     !important beats the site-wide reduced-motion rule in responsive.css. */
+  @media (prefers-reduced-motion: reduce) {
+    .std-fan__nr, .std-fan__arrow,
+    .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__name, .std-fan__copy) { translate: none; }
+    .std-fan__photo { clip-path: none; scale: 1; opacity: 0; }
+    .std-fan__cta { clip-path: none; opacity: 0; }
+    .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__photo, .std-fan__cta) { opacity: 1; }
+    .std-fan__link::before, .std-fan__arrow, .std-fan__photo, .std-fan__cta { transition: opacity 0.2s var(--ease) !important; }
+  }
 }
 
 /* The shadow the row above casts while the rows are stacked; PageMotion fades it out as they fan open. */
