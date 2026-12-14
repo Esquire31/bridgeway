@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { INDUSTRIES } from "@/content/enquiry";
 import { EMAIL } from "@/lib/enquiry";
 
 const MAX = 2000;
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
   if (str(body.website)) return NextResponse.json({ ok: true });
 
   const standards = Array.isArray(body.standards) ? body.standards.filter((s): s is string => typeof s === "string") : [];
-  const required = ["company", "size", "role", "deadline", "readiness", "name"].map((k) => str(body[k]));
+  const required = ["company", "industry", "size", "role", "deadline", "readiness", "name"].map((k) => str(body[k]));
   const email = str(body.email);
   const valid =
     standards.length > 0 &&
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
   if (!valid) return NextResponse.json({ ok: false }, { status: 422 });
 
   // Log the shape of the enquiry only, never the personal fields.
-  console.info("[enquiry]", { standards: standards.length, size: str(body.size), deadline: str(body.deadline), readiness: str(body.readiness) });
+  console.info("[enquiry]", { standards: standards.length, industry: INDUSTRIES.includes(str(body.industry)) ? str(body.industry) : "Other", size: str(body.size), deadline: str(body.deadline), readiness: str(body.readiness) });
 
   return NextResponse.json({ ok: true });
 }

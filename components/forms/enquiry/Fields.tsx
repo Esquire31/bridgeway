@@ -21,11 +21,11 @@ export function TextField({ type = "text", autoComplete, ...field }: FieldProps 
   );
 }
 
-export function SelectField({ options, ...field }: FieldProps & { options: string[] }) {
+export function SelectField({ options, onChange, ...field }: FieldProps & { options: string[]; onChange?: (value: string) => void }) {
   return (
     <Field {...field}>
       <div className="select-wrap">
-        <select id={field.name} name={field.name} aria-invalid={!!field.error} defaultValue="">
+        <select id={field.name} name={field.name} aria-invalid={!!field.error} defaultValue="" onChange={(e) => onChange?.(e.target.value)}>
           <option value="">Select</option>
           {options.map((o) => (
             <option key={o}>{o}</option>

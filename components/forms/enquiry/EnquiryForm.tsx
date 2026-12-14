@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { DEADLINES, READINESS, ROLES, SIZES, STANDARD_CHOICES, STEPS } from "@/content/enquiry";
+import { DEADLINES, INDUSTRIES, READINESS, ROLES, SIZES, STANDARD_CHOICES, STEPS } from "@/content/enquiry";
 import { validateStep, type EnquiryErrors } from "@/lib/enquiry";
 import { EnquiryDone } from "./EnquiryDone";
 import { SelectField, TextField } from "./Fields";
@@ -12,6 +12,7 @@ import { StepsAside } from "./StepsAside";
 export function EnquiryForm() {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [industry, setIndustry] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const form = useRef<HTMLFormElement>(null);
   const moveFocus = useRef(false);
@@ -64,6 +65,7 @@ export function EnquiryForm() {
         body: JSON.stringify({
           standards: data.getAll("standard"),
           company: data.get("company"),
+          industry: industry === "Other" ? data.get("industryOther") : industry,
           size: data.get("size"),
           role: data.get("role"),
           deadline: data.get("deadline"),
@@ -133,9 +135,10 @@ export function EnquiryForm() {
             <p className="hint">Used to scope the work. We never share it.</p>
             <TextField name="company" label="Company name" autoComplete="organization" error={errors.company} />
             <div className="field-row">
+              <SelectField name="industry" label="Industry" options={INDUSTRIES} error={errors.industry} onChange={setIndustry} />
               <SelectField name="size" label="Company size" options={SIZES} error={errors.size} />
-              <SelectField name="role" label="Your role" options={ROLES} error={errors.role} />
             </div>
+            {industry === "Other" && <TextField name="industryOther" label="Your industry" autoComplete="off" error={errors.industryOther} />}
             <div className="form-actions">
               {back}
               {proceed}
@@ -154,7 +157,7 @@ export function EnquiryForm() {
           </fieldset>
 
           <fieldset className={stepClass(3)}>
-            <legend>How can we reach you?</legend>
+            <legend>Who should we reply to?</legend>
             <p className="hint">
               We use these details only to reply to this enquiry. Read our <TransitionLink href="/privacy">privacy policy</TransitionLink>.
             </p>
@@ -162,6 +165,7 @@ export function EnquiryForm() {
               <TextField name="name" label="Your name" autoComplete="name" error={errors.name} />
               <TextField name="email" label="Work email" type="email" autoComplete="email" error={errors.email} />
             </div>
+            <SelectField name="role" label="Your role" options={ROLES} error={errors.role} />
             <div className="field">
               <label htmlFor="message">
                 Anything we should know? <span style={{ fontWeight: 400, color: "var(--ink-soft)" }}>(optional)</span>

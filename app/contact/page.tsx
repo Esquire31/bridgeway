@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero word="Contact" title={["Start with a", <em>conversation.</em>]}>
+      <PageHero word="Contact" inline>
         <p className="lead" data-hero>
           Four short steps. Nothing here commits you to anything. We use your answers to understand the scope before we talk about the work.
         </p>

@@ -21,3 +21,11 @@
 }
 .page-hero__title em { font-style: normal; color: var(--moss); }
 .page-hero__copy { display: grid; gap: 24px; }
+/* No sentence: the lead sits beside the one-word title instead of under it. */
+.page-hero--inline { display: flex; align-items: flex-end; gap: 40px; padding-right: var(--gutter); }
+.page-hero--inline .mega-title-wrap { flex: none; }
+.page-hero--inline .page-hero__foot { flex: 1; width: auto; margin: 0; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .page-hero--inline { display: block; padding-right: 0; }
+  .page-hero--inline .page-hero__foot { width: var(--wrap); margin: clamp(32px, 4vw, 64px) auto 0; }
+}
