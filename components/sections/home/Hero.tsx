@@ -3,6 +3,19 @@ import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { MaskedTitle } from "@/components/ui/MaskedTitle";
 
+/* The flagged word. Every hero variant uses it: the moss flag draws in behind it once the title has landed. */
+export const VISIBLE = <em className="hero__mark">visible<span className="hero__mark-fill" aria-hidden="true" /></em>;
+
+export function HeroActions() {
+  return (
+    <div className="hero__actions" data-hero>
+      <TransitionLink className="btn" href="/contact">
+        Start a conversation <ArrowIcon />
+      </TransitionLink>
+    </div>
+  );
+}
+
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
@@ -12,22 +25,9 @@ export function Hero() {
           as="h1"
           className="display hero__title"
           id="hero-title"
-          lines={[
-            "Your certification,",
-            <>on a <em className="hero__mark">visible<span className="hero__mark-fill" aria-hidden="true" /></em> path.</>,
-          ]}
+          lines={["Your certification,", <>on a {VISIBLE} path.</>]}
         />
-        <div className="hero__actions" data-hero>
-          <TransitionLink className="btn" href="/contact">
-            Start a conversation <ArrowIcon />
-          </TransitionLink>
-          <TransitionLink className="btn btn--ghost" href="/services">
-            See the services
-          </TransitionLink>
-        </div>
-        <p className="hero__note" data-hero>
-          Bridgeway does not certify organisations. Accredited certification bodies issue certificates. We prepare you for their audit.
-        </p>
+        <HeroActions />
       </div>
       <div className="hero__scroll" data-hero aria-hidden="true"><span />Scroll the path</div>
     </section>

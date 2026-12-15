@@ -1,0 +1,159 @@
+/* ---------- TEMP: hero variants (components/sections/home/HeroVariants.tsx) ---------- */
+/* Shared: line 1 left, "visible" on a full-width moss band, "path." right; the route figure sits beside "path." and is
+   sized in em of that line (2.2em clears "path.", about 1.95em in Anton, plus a quarter-em gap). Bottom padding clears
+   the fixed progress rail. */
+.hero--path { align-items: flex-end; padding-bottom: clamp(124px, 18vh, 156px); }
+.hero--path .hero__inner { align-items: stretch; text-align: left; }
+.hero--path .hero__headline { position: relative; margin-bottom: clamp(56px, 8vh, 84px); }
+.hero--path .hero__title { font-size: min(5.6rem, 9cqi); margin: 0; }
+.hero--path .hero__title .line:nth-child(2) > .inner { display: block; font-size: min(30svh, 24cqi); line-height: 1; }
+.hero--path .hero__mark { display: block; padding: 0.04em 0 0; text-align: center; }
+.hero--path .hero__mark-fill { inset: 0; }
+.hero--path .hero__title .line:nth-child(3) { text-align: right; }
+.hero--path .hero__actions { justify-content: flex-start; }
+
+/* The route: a line, six stations (a ring, a pole, a small ink flag), the goal flag in moss, a name per station. */
+.hero__route {
+  position: absolute; left: 0; right: 2.2em; bottom: -0.6em;
+  height: 1.55em; margin: 0;
+  font-size: min(5.6rem, 9cqi);
+}
+.hero__route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; } /* the line starts on the text edge */
+.hero__route { --route-ink: var(--ink); --route-delay: 2.1s; --survey: 8s; }
+.hero__route-line { fill: none; stroke: var(--route-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+/* The plan: where the route is going, dotted, its dots marching toward the goal. */
+.hero__route-plan {
+  fill: none; stroke: var(--route-ink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 9;
+  vector-effect: non-scaling-stroke; opacity: 0.55;
+}
+.hero__route ol { list-style: none; margin: 0; padding: 0; }
+.hero__route li { position: absolute; width: 0; height: 0; }
+.hero__route li::before {
+  content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1.5px var(--ink);
+}
+.hero__flag { position: absolute; left: 0; bottom: 3px; width: 1.5px; height: 30px; background: var(--ink); transform-origin: bottom; }
+.hero__flag::after { content: ""; position: absolute; left: 1.5px; top: 0; width: 14px; height: 9px; background: var(--ink); }
+.hero__route li:last-child .hero__flag { height: 44px; }
+.hero__route li:last-child .hero__flag::after { width: 24px; height: 15px; background: var(--blue-bright); }
+.hero__station { position: absolute; width: 12ch; font-size: 0.8rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.hero__station b { display: none; }
+
+/* Entrance, after the band has drawn: the plan dots in, then the solid line surveys along it to the goal, holds, fades
+   and sets out again, for as long as the hero is on screen; each station pings as the line reaches it. The flags go up
+   in order and their names appear. Under reduced motion (no .js) the line simply sits drawn over the plan. */
+.js .hero__route-plan { opacity: 0; animation: plan-in 0.9s var(--ease) calc(var(--route-delay) - 0.5s) forwards, plan-flow 1.1s linear infinite; }
+.js .hero__route-line {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: route-survey var(--survey) linear var(--route-delay) infinite;
+}
+.hero__route li::after { /* the ping */
+  content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--route-ink); opacity: 0; pointer-events: none;
+}
+.js .hero__route li::after { animation: station-ping var(--survey) var(--ease) infinite; animation-delay: calc(var(--route-delay) + var(--survey) * 0.7 * var(--f)); }
+@keyframes plan-in { to { opacity: 0.55; } }
+@keyframes plan-flow { to { stroke-dashoffset: -18; } }
+@keyframes route-survey {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  86% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes station-ping {
+  0% { opacity: 0.9; scale: 0.4; }
+  9% { opacity: 0; scale: 1.6; }
+  100% { opacity: 0; scale: 1.6; }
+}
+.js .hero__flag { scale: 1 0; animation: flag-up 0.8s var(--ease) forwards; animation-delay: calc(2.5s + var(--i) * 0.24s); }
+.js .hero__station { opacity: 0; animation: tag-in 0.6s var(--ease) forwards; animation-delay: calc(2.8s + var(--i) * 0.24s); }
+@keyframes flag-up { to { scale: 1 1; } }
+@keyframes tag-in { to { opacity: 1; } }
+
+/* Ruler: a straight measured baseline with fine graduations; stations are ticks across it, numbered, names below. */
+.hero--ruler .hero__route::before {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(64 / 220 * 100% - 4px); height: 8px;
+  background: repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 24px);
+  opacity: 0.3;
+}
+.js .hero--ruler .hero__route::before { opacity: 0; animation: graduate 0.8s var(--ease) 3.6s forwards; }
+@keyframes graduate { to { opacity: 0.3; } }
+.hero--ruler .hero__route { right: 2.5em; } /* a wider gap before "path." so the last name clears it */
+.hero--ruler .hero__route li::before { display: none; }
+.hero--ruler .hero__flag { bottom: -9px; height: 18px; }
+.hero--ruler .hero__flag::after { display: none; }
+.hero--ruler .hero__route li:last-child .hero__flag { bottom: 3px; height: 28px; }
+.hero--ruler .hero__route li:last-child .hero__flag::after { display: block; }
+.hero--ruler .hero__station { top: 16px; left: 6px; }
+.hero--ruler .hero__route li:last-child .hero__station { width: 9ch; } /* stays clear of "path." */
+.hero--ruler .hero__station b {
+  display: block; margin-bottom: 2px;
+  font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* Banner: the route lives on the moss band, under "visible", drawn in the ground colour; "path." follows below. */
+.hero--banner .hero__title .line:nth-child(2) > .inner { font-size: min(24svh, 22cqi); }
+.hero--banner .hero__mark { padding-bottom: calc(min(5.6rem, 9cqi) * 1.4); }
+.hero--banner .hero__route { left: 0; right: 0; bottom: 1.04em; height: 1.4em; overflow: hidden; }
+.hero--banner .hero__route { --route-ink: var(--bg); --route-delay: 2.9s; }
+.hero--banner .hero__route li::before { background: var(--blue-bright); box-shadow: 0 0 0 1.5px var(--bg); }
+.hero--banner .hero__flag,
+.hero--banner .hero__flag::after,
+.hero--banner .hero__route li:last-child .hero__flag::after { background: var(--bg); }
+.hero--banner .hero__station { top: 12px; left: 0; translate: -50% 0; text-align: center; color: var(--bg); }
+.js .hero--banner .hero__flag { animation-delay: calc(3.3s + var(--i) * 0.24s); }
+.js .hero--banner .hero__station { animation-delay: calc(3.6s + var(--i) * 0.24s); }
+
+/* Terrain: the survey backdrop made live (TopoField), ink contours on bone. The route climbs across the upper map in ink,
+   names hung beside their flags, the goal in moss; the headline sits low on the left, where the map fades out under it.
+   Bottom padding clears the progress rail. */
+.hero.hero--terrain { align-items: stretch; padding-bottom: clamp(124px, 18vh, 156px); }
+.hero__topo { /* the map fades out under the headline, so the lines never fight the type */
+  position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block;
+  -webkit-mask: radial-gradient(70% 55% at 12% 88%, transparent 30%, #000 75%);
+  mask: radial-gradient(70% 55% at 12% 88%, transparent 30%, #000 75%);
+}
+.hero__stage { position: relative; z-index: 2; display: flex; align-items: flex-end; }
+.hero--terrain .hero__inner { width: 100%; align-items: flex-start; text-align: left; }
+.hero--terrain .hero__title { font-size: min(8.4rem, 11cqi); margin-bottom: clamp(26px, 4vh, 40px); }
+.hero--terrain .hero__actions { justify-content: flex-start; }
+
+.hero--terrain .hero__route { left: 0; right: 40px; top: 0; bottom: auto; height: 34%; pointer-events: none; }
+.hero--terrain .hero__station { left: 20px; bottom: 23px; width: 11ch; text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
+.hero--terrain .hero__route li:last-child .hero__station { left: auto; right: 28px; bottom: 30px; text-align: right; }
+
+/* The variant switch. Pressable, so pill controls in a hard-edged holder. */
+.hero-switch {
+  position: fixed; z-index: 55; right: var(--edge); top: 50%; translate: 0 -50%;
+  display: flex; flex-direction: column; gap: 2px; padding: 5px;
+  border: 1px solid var(--line); border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+  font-size: 0.78rem; font-weight: 600;
+}
+.hero-switch a { padding: 8px 14px; border-radius: var(--pill); color: var(--ink-soft); transition: color 0.3s var(--ease), background 0.3s var(--ease); }
+.hero-switch a:hover { color: var(--ink); background: var(--sand); }
+.hero-switch a[aria-current] { background: var(--ink); color: var(--paper); }
+
+/* Below 900px the stations are too close for names; the flags alone carry the route. */
+@media (max-width: 900px) {
+  .hero__station { display: none; }
+}
+@media (max-width: 700px) {
+  .hero__flag { height: 20px; }
+  .hero__flag::after,
+  .hero__route li:last-child .hero__flag::after { width: 11px; height: 7px; }
+  .hero__route li:last-child .hero__flag { height: 20px; }
+  .hero--ruler .hero__flag { bottom: -5px; height: 10px; }
+  .hero--ruler .hero__route li:last-child .hero__flag { bottom: 3px; height: 14px; }
+  .hero--path .hero__headline { margin-bottom: 44px; }
+  /* Headroom between the band and the flags beside "path." */
+  .hero--ruler .hero__title .line:nth-child(3) { padding-top: 0.3em; }
+  /* Phones: the switch sits under the header and scrolls away; the heroes move down to make room. */
+  .hero-switch { position: absolute; top: 84px; flex-direction: row; right: 50%; translate: 50% 0; }
+  .hero-switch a { padding: 7px 10px; }
+  .hero { padding-top: calc(clamp(118px, 14vh, 140px) + 44px); }
+  .hero--terrain .hero__title { font-size: 14.2cqi; }
+  .hero--terrain .hero__route { height: 30%; right: 0; }
+}

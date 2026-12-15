@@ -482,7 +482,7 @@ html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="bluepri
 /* TEMP palette picker. Remove with components/effects/PaletteToggle.tsx once the palette is decided. */
 .palette-toggle {
   display: flex; align-items: center; gap: 8px;
-  position: fixed; right: 16px; bottom: 16px; z-index: 150;
+  position: fixed; right: 16px; bottom: 112px; z-index: 150; /* above the progress rail */
   padding: 10px 16px;
   border-radius: var(--pill);
   border: 1px solid var(--line);
@@ -503,3 +503,6 @@ html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="bluepri
 .palette-toggle select option { background: var(--paper); color: var(--ink); }
 .palette-toggle:focus-within { outline: 2px solid var(--moss); outline-offset: 3px; }
 .palette-toggle select:focus-visible { outline: none; }
+@media (max-width: 700px) { /* phones: under the header (and the hero switch), scrolling away, clear of the hero action */
+  .palette-toggle { position: absolute; top: 136px; bottom: auto; right: 50%; translate: 50% 0; padding: 8px 14px; }
+}
