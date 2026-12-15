@@ -7,6 +7,11 @@ const KEY = "bw-palette";
 /* Ids match html[data-palette="…"] in styles/base/palettes.css; "" is the committed palette in tokens.css. */
 const PALETTES = [
   { id: "", label: "Bone & moss (current)" },
+  { id: "oxblood", label: "Oat & oxblood (new)" },
+  { id: "clay", label: "Sand, bottle green & clay (new)" },
+  { id: "stonecobalt", label: "Stone & cobalt (new)" },
+  { id: "graphitered", label: "Graphite & vermilion (new)" },
+  { id: "inklime", label: "Ink & lime (new)" },
   { id: "tangerine", label: "Navy & tangerine" },
   { id: "signal", label: "Bone & signal" },
   { id: "signalground", label: "Signal & graphite" },

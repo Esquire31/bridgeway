@@ -475,9 +475,93 @@ html[data-palette="tangerine"] {
 }
 
 /* Light-type palettes: shadows and the standards rows' stacking shade are drawn in ink, which is light here; keep them dark. */
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) { color-scheme: dark; }
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
-html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"]) :is(.split__media .paper-card, .header.is-scrolled) { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
+/* Round two, from Awwwards and Dribbble research: three light grounds where the ink or the band carries the colour,
+   two dark grounds with one loud accent. */
+html[data-palette="oxblood"] {
+  --bg: #ebe3d3;
+  --paper: #f8f4ec;
+  --sand: #e2d8c4;
+  --taupe: #d9ccb3;
+  --taupe-hi: #f1ebdf;
+  --ink: #1f1a17;
+  --ink-soft: #554a42;
+  --night: #1f1a17;
+  --cream: #f8f4ec;
+  --moss: #6e1f24;
+  --moss-soft: #b0787b;
+  --deep: #6e1f24;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+html[data-palette="clay"] {
+  --bg: #efe8da;
+  --paper: #faf7f0;
+  --sand: #e5dcc9;
+  --taupe: #dccfb7;
+  --taupe-hi: #f3eee3;
+  --ink: #12302a;
+  --ink-soft: #3f5a52;
+  --night: #12302a;
+  --cream: #faf7f0;
+  --moss: #a84b24;
+  --moss-soft: #d69a7d;
+  --deep: #a84b24;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+html[data-palette="stonecobalt"] {
+  --bg: #e7e5e0;
+  --paper: #f6f5f2;
+  --sand: #dcd9d2;
+  --taupe: #d0ccc3;
+  --taupe-hi: #efedea;
+  --ink: #0f1d3a;
+  --ink-soft: #44506a;
+  --night: #0f1d3a;
+  --cream: #f6f5f2;
+  --moss: #2346d6;
+  --moss-soft: #8c9de6;
+  --deep: #2346d6;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+html[data-palette="graphitered"] {
+  --bg: #1a1a19;
+  --paper: #0e0e0d;
+  --sand: #242423;
+  --taupe: #e2462a;
+  --taupe-hi: #3a130b;
+  --ink: #f1eee8;
+  --ink-soft: #b9b5ad;
+  --night: #0e0e0d;
+  --cream: #f1eee8;
+  --moss: #e2462a;
+  --moss-soft: #f08a73;
+  --deep: #e2462a;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+  --label: #ee6a4f; /* the red one step lighter, so small labels hold 4.5:1 */
+}
+html[data-palette="inklime"] {
+  --bg: #121a15;
+  --paper: #0a0f0c;
+  --sand: #19241d;
+  --taupe: #c6ee6a;
+  --taupe-hi: #26330f;
+  --ink: #eaf0e4;
+  --ink-soft: #b3c0b0;
+  --night: #0a0f0c;
+  --cream: #eaf0e4;
+  --moss: #c6ee6a;
+  --moss-soft: #dcf5a3;
+  --deep: #c6ee6a;
+  --blue: var(--ink);
+  --blue-bright: var(--moss);
+}
+
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"], [data-palette="graphitered"], [data-palette="inklime"]) { color-scheme: dark; }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"], [data-palette="graphitered"], [data-palette="inklime"]) .std-fan__shade { background: linear-gradient(#000, transparent); }
+html:is([data-palette="cobalt"], [data-palette="forest"], [data-palette="blueprint"], [data-palette="slatemustard"], [data-palette="slatemint"], [data-palette="slateblush"], [data-palette="slatelilac"], [data-palette="graphitered"], [data-palette="inklime"]) :is(.split__media .paper-card, .header.is-scrolled) { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
 
 /* TEMP palette picker. Remove with components/effects/PaletteToggle.tsx once the palette is decided. */
 .palette-toggle {
