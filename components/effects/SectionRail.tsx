@@ -7,8 +7,8 @@ import { reduceMotion } from "@/lib/gsap";
 const SECTIONS = [
   { id: "top", label: "Start" },
   { id: "why", label: "About us" },
-  { id: "phases", label: "Six phases" },
-  { id: "standards", label: "Nine standards" },
+  { id: "phases", label: "Phases" },
+  { id: "standards", label: "Standards" },
   { id: "evidence", label: "Evidence" },
   { id: "contact-cta", label: "Get in touch" },
 ];
