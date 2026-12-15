@@ -125,7 +125,7 @@
 
 /* The variant switch. Pressable, so pill controls in a hard-edged holder. */
 .hero-switch {
-  position: fixed; z-index: 55; right: var(--edge); top: 50%; translate: 0 -50%;
+  position: absolute; z-index: 55; right: var(--edge); top: 50svh; translate: 0 -50%; /* on the hero only, so it never covers a section */
   display: flex; flex-direction: column; gap: 2px; padding: 5px;
   border: 1px solid var(--line); border-radius: var(--r-md);
   background: color-mix(in srgb, var(--paper) 88%, transparent);

@@ -10,6 +10,7 @@ const SECTIONS = [
   { id: "phases", label: "Phases" },
   { id: "standards", label: "Standards" },
   { id: "evidence", label: "Evidence" },
+  { id: "faq", label: "Questions" },
   { id: "contact-cta", label: "Get in touch" },
 ];
 const LAST = SECTIONS.length - 1;
