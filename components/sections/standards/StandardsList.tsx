@@ -1,4 +1,5 @@
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { STANDARDS } from "@/content/standards";
 
 export function StandardsList() {
@@ -7,10 +8,13 @@ export function StandardsList() {
       <div className="wrap">
         <div className="std-list">
           {STANDARDS.map((s) => (
-            <TransitionLink className="std-row" href="/contact" key={s.code}>
+            <TransitionLink className="std-row" id={`iso-${s.id}`} href={`/contact?standard=${s.id}`} label="Contact" key={s.code}>
               <span className="std-row__code">{s.code}</span>
               <h2>{s.fullName}</h2>
-              <p>{s.description}</p>
+              <div className="std-row__body">
+                <p>{s.description}</p>
+                <span className="std-row__cta">Discuss {s.shortCode} <ArrowIcon className="text-link__arrow" /></span>
+              </div>
             </TransitionLink>
           ))}
         </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { EngagementRoute } from "@/components/sections/company/EngagementRoute";
+import { PeopleList } from "@/components/sections/company/PeopleList";
 import { ValuesGrid } from "@/components/sections/company/ValuesGrid";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
@@ -8,7 +10,7 @@ import { OWNERSHIP } from "@/content/company";
 export const metadata: Metadata = {
   title: "Company",
   description:
-    "How Bridgeway works: the path is the product, evidence over claims, one clear next step, and an honest account of our role in certification.",
+    "Who runs a Bridgeway engagement, what one looks like from gap assessment to the certification body audit, and what you can hold us to.",
 };
 
 export default function CompanyPage() {
@@ -19,6 +21,10 @@ export default function CompanyPage() {
           Certification is an evidence-building project with a visible path. Our job is to make that path clear, to name who owns each step, and to hand the system back in working order.
         </p>
       </PageHero>
+
+      <PeopleList />
+
+      <EngagementRoute />
 
       <ValuesGrid />
 

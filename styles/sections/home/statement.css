@@ -2,7 +2,8 @@
    screens of scrolling while the statement fills in letter by letter. Both sizes also follow the window height so the pair
    fits on short screens. The hold applies only with JavaScript (.js), so without it, or with reduced motion, it is a plain
    title and paragraph. */
-.js .why__track { height: 250svh; }
+.js .why__track { height: 350svh; } /* the held screen plus 250svh of scrolling */
+.js .why { padding-bottom: calc(var(--section-space) / 2); } /* the held screen already leaves room under the statement */
 /* max-content rows: the title wrap hides overflow, so an auto row could be squeezed to nothing and clip the title. "safe"
    keeps the title in view if the pair is ever taller than the screen. */
 .why__pin { display: grid; grid-template-rows: max-content max-content; align-content: safe center; gap: clamp(24px, 4svh, 64px); }
@@ -12,7 +13,7 @@
 
 .statement {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(1.25rem, min(max(4.6vw, 3.8svh), 5svh), 4.8rem); /* sized by width, capped by height so it fits beside the title */
   line-height: 1.2;
   letter-spacing: 0.025em; /* room for an active letter to grow without touching its neighbours */

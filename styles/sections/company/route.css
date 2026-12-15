@@ -1,0 +1,33 @@
+/* Engagement route (company): one bar per phase on a shared week ruler, like a surveyor's programme chart. */
+.route { --total: 34; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.route__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr) 7.5em;
+  gap: clamp(16px, 2.4vw, 36px);
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.route__phase { display: flex; align-items: baseline; gap: 14px; font-weight: 600; }
+.route__n { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); white-space: nowrap; }
+/* The ruler: one hairline per week. */
+.route__track {
+  position: relative;
+  height: 18px;
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / var(--total)));
+}
+.route__bar {
+  position: absolute; top: 0; bottom: 0;
+  left: calc((var(--s) - 1) / var(--total) * 100%);
+  width: calc((var(--e) - var(--s) + 1) / var(--total) * 100%);
+  min-width: 4px;
+  background: var(--ink);
+}
+.route__row:nth-child(even) .route__bar { background: var(--moss); }
+.route__weeks { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+.route__outcome { margin: clamp(28px, 3vw, 40px) 0 0 auto; max-width: 34ch; font-size: 1.25rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
+@media (max-width: 900px) {
+  .route__row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }
+  .route__track { grid-column: 1 / -1; grid-row: 2; }
+  .route__outcome { margin-left: 0; }
+}

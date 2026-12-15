@@ -18,7 +18,7 @@ export function Hero() {
           ]}
         />
         <div className="hero__actions" data-hero>
-          <TransitionLink className="btn btn--mag" href="/contact" magnetic>
+          <TransitionLink className="btn" href="/contact">
             Start a conversation <ArrowIcon />
           </TransitionLink>
           <TransitionLink className="btn btn--ghost" href="/services">

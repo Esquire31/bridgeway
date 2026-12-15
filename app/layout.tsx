@@ -25,11 +25,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
         {/* Marks the page as scripted before first paint, so hidden-before-animate states apply only with JavaScript. */}
-        {/* Also applies the palette picked in the temporary palette picker before first paint. */}
+        {/* Also applies the palette picked in the temporary palette picker before first paint, only while the picker is shown (?palettes). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');try{var p=localStorage.getItem('bw-palette');if(p&&p!=='neutral')document.documentElement.dataset.palette=p}catch(e){}",
+              "document.documentElement.classList.add('js');try{if(/[?&]palettes/.test(location.search)||sessionStorage.getItem('bw-palettes')==='1'){var p=localStorage.getItem('bw-palette');if(p&&p!=='neutral')document.documentElement.dataset.palette=p}}catch(e){}",
           }}
         />
         <TransitionProvider>

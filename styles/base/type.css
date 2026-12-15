@@ -2,16 +2,16 @@
 
 .display {
   font-family: var(--font-display);
-  font-weight: 350;
-  letter-spacing: 0.012em;
-  word-spacing: 0.14em;
+  font-weight: 400;
+  /* One tracking scale for Anton: -0.015em for headlines, -0.03em for item names, -0.04em for the one-word titles. */
+  letter-spacing: -0.015em;
   line-height: 0.98;
   margin: 0;
   color: var(--blue);
 }
 .display em {
   font-style: normal;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--blue-bright);
 }
 

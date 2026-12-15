@@ -25,7 +25,7 @@
 .page-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .page-hero__path {
   font: inherit; color: var(--ink); overflow-wrap: anywhere;
-  padding: 0.05em 0.4em; border-radius: 8px; background: color-mix(in srgb, var(--ink) 7%, transparent);
+  padding: 0.05em 0.4em; border-radius: var(--r-md); background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 .page-hero__ref { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
 .page-hero__ref code { font: inherit; color: var(--ink); }

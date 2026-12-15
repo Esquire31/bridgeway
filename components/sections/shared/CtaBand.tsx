@@ -11,7 +11,7 @@ export function CtaBand({ id, title, label = "Start a conversation" }: { id?: st
         <div>
           <MaskedTitle id={id} lines={title} />
         </div>
-        <TransitionLink className="btn btn--mag" href="/contact" magnetic>
+        <TransitionLink className="btn" href="/contact">
           {label} <ArrowIcon />
         </TransitionLink>
       </div>

@@ -18,9 +18,11 @@
   /* Small accent labels (standard codes, tags). Follows the accent unless a palette needs a stronger colour at 0.75rem. */
   --label: var(--moss);
 
-  --r-xl: 40px;
-  --r-lg: 28px;
-  --r-md: 18px;
+  /* Hard edges: every container (cards, panels, fields, the header bar, the footer) uses the 4px corner. The pill is kept
+     for one thing only, the controls you press: buttons and the header's page links. */
+  --r-xl: 4px;
+  --r-lg: 4px;
+  --r-md: 4px;
   --pill: 999px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);

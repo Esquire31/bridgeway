@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { INDUSTRIES } from "@/content/enquiry";
-import { EMAIL } from "@/lib/enquiry";
-
-const MAX = 2000;
+import { EMAIL, MAX_LENGTH as MAX } from "@/lib/enquiry";
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
@@ -16,7 +14,7 @@ export async function POST(req: Request) {
   }
 
   // Honeypot: real people never fill this field.
-  if (str(body.website)) return NextResponse.json({ ok: true });
+  if (str(body.trap)) return NextResponse.json({ ok: true });
 
   const standards = Array.isArray(body.standards) ? body.standards.filter((s): s is string => typeof s === "string") : [];
   const required = ["company", "industry", "size", "role", "deadline", "readiness", "name"].map((k) => str(body[k]));

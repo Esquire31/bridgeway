@@ -19,6 +19,16 @@ export function SectionRail() {
   const fillRef = useRef<HTMLSpanElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
+  const [away, setAway] = useState(false);
+
+  // Step aside once the footer comes up, so the rail never sits over the footer's links and wordmark.
+  useEffect(() => {
+    const footer = document.querySelector(".footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(([e]) => setAway(e.isIntersecting));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -61,7 +71,7 @@ export function SectionRail() {
   };
 
   return (
-    <nav className="rail" aria-label="Page sections">
+    <nav className={`rail${away ? " is-away" : ""}`} aria-label="Page sections" inert={away}>
       <div className="rail__track">
         <span className="rail__rail" />
         <span className="rail__fill" ref={fillRef} />

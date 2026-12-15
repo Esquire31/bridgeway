@@ -79,18 +79,20 @@ export function PageMotion() {
       });
 
       // "About us": while the statement holds still (statement.css), each letter turns full accent, then ink straight after,
-      // so a band about twelve letters wide (six rising, six settling) runs through the text, as in the reference. The
-      // empty tween holds the finished text before the statement scrolls on.
+      // so a band about twelve letters wide (six rising, six settling) runs through the text, as in the reference. The fill
+      // starts while the block is still rising into place ("top 40%": the first lines are on screen), so the text never
+      // sits faded and still. The short empty tween is a beat on the finished text before it scrolls on. Lenis already
+      // smooths the scroll, so the scrub lag stays small to keep the fill tied to the wheel.
       const track = document.querySelector<HTMLElement>(".why__track");
       if (track) {
         const chars = track.querySelectorAll(".ch");
         gsap.timeline({
           defaults: { ease: "sine.inOut", duration: 1 },
-          scrollTrigger: { trigger: track, start: "top top", end: "bottom bottom", scrub: 0.6 },
+          scrollTrigger: { trigger: track, start: "top 40%", end: "bottom bottom", scrub: 0.3 },
         })
           .to(chars, { "--a": 1, stagger: 0.17 }, 0)
           .to(chars, { "--k": 1, stagger: 0.17 }, 1)
-          .to({}, { duration: 4 });
+          .to({}, { duration: 1.5 });
       }
 
       // Process deck: each card comes up from the bottom right, tilted, and settles square as it reaches its place.

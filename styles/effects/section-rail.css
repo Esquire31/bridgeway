@@ -6,7 +6,9 @@ section[id] { scroll-margin-top: 72px; }
   height: clamp(96px, 16vh, 128px);
   pointer-events: none;
   background: linear-gradient(to top, color-mix(in srgb, var(--bg) 40%, transparent) 20%, transparent 90%);
+  transition: opacity 0.4s var(--ease), translate 0.4s var(--ease);
 }
+.rail.is-away { opacity: 0; translate: 0 24px; }
 .rail__track {
   position: absolute; left: var(--rail-gutter); right: var(--rail-gutter);
   bottom: clamp(40px, 6vh, 56px); height: 0;
@@ -48,7 +50,7 @@ section[id] { scroll-margin-top: 72px; }
   transform: translate(var(--x), 6px);
   white-space: nowrap;
   font-size: 0.82rem; letter-spacing: 0.02em; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md);
   padding: 6px 12px;
   opacity: 0; transition: opacity 0.25s, transform 0.35s var(--ease);
   pointer-events: none;
@@ -59,4 +61,11 @@ section[id] { scroll-margin-top: 72px; }
 .rail__station:focus-visible .rail__label,
 .rail__station[aria-current="location"] .rail__label {
   opacity: 1; transform: translate(var(--x), 0);
+}
+
+/* Phones: a bare progress line with its stations; no labels, and a shorter band so it covers less of the page. */
+@media (max-width: 560px) {
+  .rail { height: 56px; background: none; }
+  .rail__track { bottom: 24px; }
+  .rail__label { display: none; }
 }

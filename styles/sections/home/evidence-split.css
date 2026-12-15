@@ -15,6 +15,7 @@
 }
 .split__media .paper-card {
   position: absolute; left: 10%; right: 10%; bottom: 10%;
+  margin: 0;
   background: var(--paper);
   padding: 22px 24px;
   box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--ink) 60%, transparent);
@@ -26,7 +27,23 @@
   font-size: 0.95rem;
 }
 .paper-card__row:last-child { border-bottom: 0; }
-.paper-card__row span:last-child { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--label); }
+.paper-card dl { margin: 0; }
+.paper-card__row dt { color: var(--ink-soft); flex: none; }
+.paper-card__row dd { margin: 0; text-align: right; }
+.paper-card__row:last-child dd { color: var(--label); font-weight: 600; }
+/* The record's header: which register, and the line's reference. */
+.paper-card__head {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--label);
+}
+.split__caption {
+  position: absolute; top: 10%; left: 10%; right: 10%;
+  margin: 0;
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em;
+  color: var(--taupe-hi);
+}
 .checklist { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 0; }
 .checklist li {
   display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: baseline;

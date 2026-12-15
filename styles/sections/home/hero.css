@@ -23,8 +23,7 @@
 .hero__title {
   /* Sized to the widest line (about 7.9em), so the headline is always two lines. */
   font-size: min(13.5rem, 12.4cqi);
-  letter-spacing: 0.02em;
-  word-spacing: 0.16em;
+  letter-spacing: -0.015em;
   line-height: 1.04;
   margin: 0 0 clamp(28px, 4vh, 44px);
 }

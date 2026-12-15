@@ -5,7 +5,12 @@
   gap: clamp(40px, 6vw, 110px);
   align-items: start;
 }
-.contact-aside { position: sticky; top: 130px; display: grid; gap: 34px; }
+.contact-aside { position: sticky; top: 130px; display: grid; gap: 24px; }
+.contact-aside__note { margin: 0; max-width: 40ch; font-size: 0.95rem; color: var(--ink-soft); }
+.contact-aside__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+/* Phones only: the one-line step indicator that replaces the list. */
+.contact-aside__now { display: none; margin: 0; font-weight: 600; }
+.contact-aside__now span { margin-left: 10px; font-weight: 400; color: var(--ink-soft); }
 .contact-aside ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .contact-aside li {
   display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center;
@@ -38,54 +43,85 @@
   height: 4px; border-radius: 4px;
   background: var(--sand);
   overflow: hidden;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 .progress i {
   display: block; height: 100%; width: 25%;
   background: var(--ink);
-  transition: width 0.9s var(--ease);
+  transition: width 0.5s var(--ease);
 }
-.step { display: none; border: 0; padding: 0; margin: 0; min-width: 0; }
-.step.is-active { display: block; animation: stepIn 0.9s var(--ease) both; }
+/* Every step sits in the same grid cell, so the card is always as tall as the tallest step and never changes height
+   between steps. Hidden steps keep their space but are invisible, unfocusable and out of the accessibility tree.
+   The buttons sit at the foot of the card on every step. */
+.form-body { display: grid; }
+.step {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column;
+  visibility: hidden;
+  border: 0; padding: 0; margin: 0; min-width: 0;
+}
+.step.is-active { visibility: visible; animation: stepIn 0.35s var(--ease) both; }
 @keyframes stepIn {
-  from { opacity: 0; transform: translateX(28px); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
 }
-.step legend {
+.step > legend {
   font-family: var(--font-display);
-  font-weight: 350;
+  font-weight: 400;
   font-size: clamp(2rem, 3vw, 2.8rem);
   letter-spacing: -0.02em;
   line-height: 1.05;
   padding: 0;
   margin-bottom: 10px;
 }
-.step .hint { color: var(--ink-soft); margin: 0 0 28px; }
+.step > legend:focus { outline: none; }
+.step > legend:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.step .hint { color: var(--ink-soft); margin: 0 0 22px; }
 .step fieldset { border: 0; padding: 0; margin: 0; }
 
 .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+/* Step 1: the standards in families, each named first with its code underneath. */
+.choice-group + .choice-group { margin-top: 16px; }
+.choice-group__title { margin: 0 0 8px; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
+.choice-group .choices { gap: 8px; }
+.choice-group .choice > span { padding: 11px 14px; }
+.choice__text { display: grid; gap: 2px; line-height: 1.25; }
+.choice__text small { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); }
+.group-error { color: var(--error); font-size: 0.88rem; min-height: 1.2em; margin: 12px 0 0; }
+.form-failure { margin: 16px 0 0; color: var(--error); }
+.form-failure a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+/* Radio cards: round marks, one answer. */
+.radio-field { border: 0; padding: 0; min-width: 0; }
+.radio-field legend { padding: 0; margin-bottom: 8px; }
+.choice.choice--radio > span::after { border-radius: 50%; }
+.choice.choice--radio input:checked + span::after { -webkit-mask: none; mask: none; box-shadow: inset 0 0 0 4px var(--paper); }
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
-.choice span {
+.choice > span {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 16px 18px;
-  border-radius: 20px;
+  border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: var(--bg);
   cursor: pointer;
   font-weight: 500;
   transition: border-color 0.5s var(--ease), background 0.5s var(--ease), transform 0.6s var(--ease);
 }
-.choice span::after {
-  content: ""; width: 18px; height: 18px; border-radius: 5px; /* square: a checkbox, more than one can be chosen */
-  border: 1.5px solid var(--taupe);
+.choice > span::after {
+  content: ""; width: 18px; height: 18px; border-radius: 2px; /* square: a checkbox, more than one can be chosen */
+  border: 1.5px solid var(--ink-soft); /* 3:1 or more against the card, as an unticked control needs */
   flex: 0 0 auto;
-  display: grid; place-items: center;
-  color: var(--paper); font-size: 12px; line-height: 1; font-weight: 700;
   transition: background 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
-.choice:hover span { transform: translateY(-2px); border-color: var(--taupe); }
+.choice:hover > span { transform: translateY(-2px); border-color: var(--taupe); }
 .choice input:checked + span { border-color: var(--ink); background: var(--paper); }
-.choice input:checked + span::after { content: "\2713"; background: var(--ink); border-color: var(--ink); }
+/* Ticked: a filled square with the tick cut out of it, so the tick shows the card colour in every palette. */
+.choice input:checked + span::after {
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.4l2.9 2.9 6.1-6.6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background: var(--ink); border-color: var(--ink);
+  -webkit-mask: var(--tick) center / 100% no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: var(--tick) center / 100% no-repeat exclude, linear-gradient(#000 0 0);
+}
 .choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
 .choice { position: relative; display: block; }
 
@@ -97,13 +133,14 @@
 .field input, .field select, .field textarea {
   width: 100%;
   padding: 15px 18px;
-  border-radius: 18px;
+  border-radius: var(--r-md);
   border: 1px solid var(--line);
   background: var(--bg);
   transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
   appearance: none;
 }
 .field textarea { min-height: 120px; resize: vertical; }
+.field label .optional { font-weight: 400; color: var(--ink-soft); }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none;
   border-color: var(--ink);
@@ -121,7 +158,8 @@
 }
 .form-actions {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
-  margin-top: 36px;
+  margin-top: auto;
+  padding-top: 28px;
 }
 .form-actions .btn--ghost { border-color: var(--line); }
 .form-note { font-size: 0.86rem; color: var(--ink-soft); margin: 0; max-width: 34ch; }
@@ -132,6 +170,18 @@
   padding-top: 40px;
 }
 .form-done.is-active { display: block; animation: stepIn 0.9s var(--ease) both; }
+.form-done__title { font-size: clamp(2.4rem, 4.4vw, 4rem); outline: none; }
+.form-done__next { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); counter-reset: next; }
+.form-done__next li { display: grid; gap: 4px; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--line); position: relative; counter-increment: next; }
+.form-done__next li::before {
+  content: counter(next); position: absolute; left: 0; top: 16px;
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--label);
+}
+.form-done__next span { color: var(--ink-soft); }
+.form-done__sent { margin: 28px 0 12px; display: grid; gap: 8px; font-size: 0.92rem; }
+.form-done__sent div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; }
+.form-done__sent dt { color: var(--ink-soft); }
+.form-done__sent dd { margin: 0; overflow-wrap: anywhere; }
 .check {
   width: 84px; height: 84px; border-radius: 50%;
   background: var(--ink); color: var(--paper);

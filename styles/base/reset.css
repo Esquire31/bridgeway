@@ -2,7 +2,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+/* scroll-padding keeps focused fields and anchored sections clear of the fixed header. */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; scroll-padding-top: 112px; }
 
 body {
   margin: 0;

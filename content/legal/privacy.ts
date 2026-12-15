@@ -1,4 +1,5 @@
 import type { LegalDoc } from "./types";
+import { CONTACT_EMAIL } from "../navigation";
 
 export const PRIVACY: LegalDoc = {
   title: "Privacy policy",
@@ -10,7 +11,7 @@ export const PRIVACY: LegalDoc = {
     {
       title: "Who we are",
       body: [
-        "Bridgeway prepares organisations for ISO certification. We are the controller of the personal details described here. You can reach us at hello@bridgeway.example.",
+        `Bridgeway prepares organisations for ISO certification. We are the controller of the personal details described here. You can reach us at ${CONTACT_EMAIL}.`,
       ],
     },
     {
@@ -56,7 +57,7 @@ export const PRIVACY: LegalDoc = {
       title: "Your rights",
       body: [
         "You can ask us for a copy of the details we hold about you, ask us to correct them, ask us to delete them, or object to how we use them. You can also complain to the Information Commissioner's Office (ICO) at ico.org.uk.",
-        "To use any of these rights, email hello@bridgeway.example from the address you used on the form.",
+        `To use any of these rights, email ${CONTACT_EMAIL} from the address you used on the form.`,
       ],
     },
     {

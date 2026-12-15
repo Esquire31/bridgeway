@@ -53,7 +53,7 @@ export function SiteHeader() {
           Start a conversation
         </TransitionLink>
       </header>
-      <LayeredDrawer open={open} pathname={pathname} onClose={close} />
+      <LayeredDrawer open={open} pathname={pathname} onClose={close} toggle={toggle} />
     </>
   );
 }

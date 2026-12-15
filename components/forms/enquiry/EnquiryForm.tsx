@@ -3,35 +3,79 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { DEADLINES, INDUSTRIES, READINESS, ROLES, SIZES, STANDARD_CHOICES, STEPS } from "@/content/enquiry";
-import { validateStep, type EnquiryErrors } from "@/lib/enquiry";
+import { DEADLINES, INDUSTRIES, NOT_SURE, READINESS, ROLES, SIZES, STANDARD_GROUPS, STANDARD_LABEL, STEPS } from "@/content/enquiry";
+import { CONTACT_EMAIL } from "@/content/navigation";
+import { MAX_LENGTH, validateStep, type EnquiryErrors } from "@/lib/enquiry";
+import { reduceMotion } from "@/lib/gsap";
 import { EnquiryDone } from "./EnquiryDone";
-import { SelectField, TextField } from "./Fields";
+import { RadioField, SelectField, TextField } from "./Fields";
 import { StepsAside } from "./StepsAside";
+
+/* Answers survive a refresh for the life of the tab. Personal details (name, email, message) are never stored. */
+const SAVE_KEY = "bridgeway-enquiry";
+const NOT_SAVED = new Set(["name", "email", "message", "trap"]);
+
+type Failure = "invalid" | "unavailable";
 
 export function EnquiryForm() {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [industry, setIndustry] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | Failure>("idle");
+  const [summary, setSummary] = useState<[string, string][]>([]);
   const form = useRef<HTMLFormElement>(null);
   const moveFocus = useRef(false);
   const last = STEPS.length - 1;
 
-  // Focus the first field of a step only after the user moves between steps, never on page load.
+  // On load: restore this tab's saved answers, then tick a standard passed from the standards page (?standard=27001).
+  useEffect(() => {
+    const el = form.current;
+    if (!el) return;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) ?? "null") as { step: number; fields: [string, string][] } | null;
+      if (saved) {
+        for (const [name, value] of saved.fields) {
+          // Checkbox and radio groups come back as several entries under one name; tick the matching box.
+          const choice = el.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]:is([type=checkbox],[type=radio])`);
+          const control = el.elements.namedItem(name);
+          if (choice) choice.checked = true;
+          else if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) control.value = value;
+          if (name === "industry") setIndustry(value);
+        }
+        setStep(Math.min(saved.step, last));
+      }
+    } catch {
+      sessionStorage.removeItem(SAVE_KEY);
+    }
+    const wanted = new URLSearchParams(window.location.search).get("standard");
+    const box = [...el.querySelectorAll<HTMLInputElement>('input[name="standard"]')].find((b) => b.value === wanted);
+    if (box) box.checked = true;
+  }, [last]);
+
+  const save = (atStep = step) => {
+    if (!form.current) return;
+    const fields = [...new FormData(form.current)].filter(([k]) => !NOT_SAVED.has(k)).map(([k, v]) => [k, String(v)]);
+    sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: atStep, fields }));
+  };
+
+  // After a step change: bring the card's top into view below the fixed header, then move focus to the new question.
   useEffect(() => {
     if (!moveFocus.current) return;
     moveFocus.current = false;
-    form.current?.querySelector<HTMLElement>(".step.is-active input, .step.is-active select, .step.is-active textarea")?.focus({ preventScroll: true });
+    const card = form.current;
+    if (card && card.getBoundingClientRect().top < 96) card.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+    card?.querySelector<HTMLElement>(".step.is-active legend")?.focus({ preventScroll: true });
   }, [step]);
 
   const go = (next: number) => {
     moveFocus.current = true;
     setErrors({});
     setStep(next);
+    save(next);
   };
 
-  /* Checks the current step; returns true when it may move on. Focus goes to the first wrong field. */
+  /* Checks the current step; returns true when it may move on. Focus goes to the first wrong field; html's
+     scroll-padding keeps it clear of the fixed header. */
   const check = (): boolean => {
     if (!form.current) return false;
     const found = validateStep(step, new FormData(form.current));
@@ -57,6 +101,7 @@ export function EnquiryForm() {
     }
     if (!check() || !form.current) return;
     const data = new FormData(form.current);
+    const industryValue = industry === "Other" ? String(data.get("industryOther") ?? "") : industry;
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", {
@@ -65,7 +110,7 @@ export function EnquiryForm() {
         body: JSON.stringify({
           standards: data.getAll("standard"),
           company: data.get("company"),
-          industry: industry === "Other" ? data.get("industryOther") : industry,
+          industry: industryValue,
           size: data.get("size"),
           role: data.get("role"),
           deadline: data.get("deadline"),
@@ -73,25 +118,54 @@ export function EnquiryForm() {
           name: data.get("name"),
           email: data.get("email"),
           message: data.get("message"),
-          website: data.get("website"), // honeypot: hidden from people
+          trap: data.get("trap"), // honeypot: hidden from people
         }),
       });
-      setStatus(res.ok ? "done" : "error");
+      if (!res.ok) {
+        setStatus(res.status === 422 || res.status === 400 ? "invalid" : "unavailable");
+        return;
+      }
+      setSummary([
+        ["Standards", data.getAll("standard").map((v) => STANDARD_LABEL(String(v))).join(", ")],
+        ["Company", `${data.get("company")}, ${industryValue}, ${data.get("size")}`],
+        ["Deadline", String(data.get("deadline"))],
+        ["Reply to", String(data.get("email"))],
+      ]);
+      sessionStorage.removeItem(SAVE_KEY);
+      setStatus("done");
     } catch {
-      setStatus("error");
+      setStatus("unavailable");
     }
+  };
+
+  /* The enquiry as plain text for an email, when the form cannot send. Contact details stay in the visitor's own mail app. */
+  const mailto = () => {
+    const data = form.current ? new FormData(form.current) : new FormData();
+    const body = [
+      `Standards: ${data.getAll("standard").map((v) => STANDARD_LABEL(String(v))).join(", ")}`,
+      `Company: ${data.get("company") ?? ""}`,
+      `Deadline: ${data.get("deadline") ?? ""}`,
+      `Readiness: ${data.get("readiness") ?? ""}`,
+      `${data.get("message") ?? ""}`,
+    ].join("\n");
+    return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Certification enquiry")}&body=${encodeURIComponent(body)}`;
   };
 
   if (status === "done") {
     return (
       <>
         <StepsAside step={step} done />
-        <EnquiryDone />
+        <EnquiryDone summary={summary} />
       </>
     );
   }
 
+  // Step 1's error, attached to every box, so it is read with whichever box has focus.
+  const standardError = errors.standard ? { "aria-invalid": true, "aria-describedby": "standard-error" } : {};
   const stepClass = (i: number) => `step${step === i ? " is-active" : ""}`;
+  const legend = (i: number, text: string) => (
+    <legend tabIndex={-1}><span className="sr-only">Step {i + 1} of {STEPS.length}: </span>{text}</legend>
+  );
   const back = (
     <button type="button" className="btn btn--ghost" onClick={() => go(step - 1)}>Back</button>
   );
@@ -104,26 +178,35 @@ export function EnquiryForm() {
   return (
     <>
       <StepsAside step={step} done={false} />
-      <form className="form-card" id="enquiry" noValidate aria-label="Enquiry form" ref={form} onSubmit={submit}>
+      <form className="form-card" id="enquiry" noValidate aria-label="Enquiry form" ref={form} onSubmit={submit} onChange={() => save()}>
         <div className="progress" aria-hidden="true">
           <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
         </div>
 
         <div className="form-body">
           <fieldset className={stepClass(0)}>
-            <legend>Which standards are in scope?</legend>
+            {legend(0, "Which standards are in scope?")}
             <p className="hint">Choose everything you need. You can change this later.</p>
-            <div className="choices">
-              {STANDARD_CHOICES.map((s) => (
-                <label className="choice" key={s.value}>
-                  <input type="checkbox" name="standard" value={s.value} />
-                  <span>{s.label}</span>
-                </label>
-              ))}
+            {STANDARD_GROUPS.map((g) => (
+              <div className="choice-group" key={g.title}>
+                <p className="choice-group__title">{g.title}</p>
+                <div className="choices">
+                  {g.choices.map((s) => (
+                    <label className="choice" key={s.value}>
+                      <input type="checkbox" name="standard" value={s.value} {...standardError} />
+                      <span><span className="choice__text">{s.label}<small>{s.code}</small></span></span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div className="choices choice-group">
+              <label className="choice">
+                <input type="checkbox" name="standard" value={NOT_SURE.value} {...standardError} />
+                <span><span className="choice__text">{NOT_SURE.label}<small>{NOT_SURE.code}</small></span></span>
+              </label>
             </div>
-            <p className="error group-error" aria-live="polite" style={{ color: "var(--error)", fontSize: ".88rem", minHeight: "1.2em", margin: "12px 0 0" }}>
-              {errors.standard ?? ""}
-            </p>
+            <p className="error group-error" id="standard-error">{errors.standard ?? ""}</p>
             <div className="form-actions">
               <span />
               {proceed}
@@ -131,7 +214,7 @@ export function EnquiryForm() {
           </fieldset>
 
           <fieldset className={stepClass(1)}>
-            <legend>Tell us about your company.</legend>
+            {legend(1, "Tell us about your company.")}
             <p className="hint">Used to scope the work. We never share it.</p>
             <TextField name="company" label="Company name" autoComplete="organization" error={errors.company} />
             <div className="field-row">
@@ -146,10 +229,10 @@ export function EnquiryForm() {
           </fieldset>
 
           <fieldset className={stepClass(2)}>
-            <legend>Where are you, and when is the deadline?</legend>
+            {legend(2, "Where are you, and when is the deadline?")}
             <p className="hint">A rough answer is fine. We will test it in the conversation.</p>
-            <SelectField name="deadline" label="When do you need certification?" options={DEADLINES} error={errors.deadline} />
-            <SelectField name="readiness" label="Where do you stand today?" options={READINESS} error={errors.readiness} />
+            <RadioField name="deadline" label="When do you need certification?" options={DEADLINES} error={errors.deadline} />
+            <RadioField name="readiness" label="Where do you stand today?" options={READINESS} error={errors.readiness} />
             <div className="form-actions">
               {back}
               {proceed}
@@ -157,7 +240,7 @@ export function EnquiryForm() {
           </fieldset>
 
           <fieldset className={stepClass(3)}>
-            <legend>Who should we reply to?</legend>
+            {legend(3, "Who should we reply to?")}
             <p className="hint">
               We use these details only to reply to this enquiry. Read our <TransitionLink href="/privacy">privacy policy</TransitionLink>.
             </p>
@@ -168,26 +251,32 @@ export function EnquiryForm() {
             <SelectField name="role" label="Your role" options={ROLES} error={errors.role} />
             <div className="field">
               <label htmlFor="message">
-                Anything we should know? <span style={{ fontWeight: 400, color: "var(--ink-soft)" }}>(optional)</span>
+                Anything we should know? <span className="optional">(optional)</span>
               </label>
-              <textarea id="message" name="message" rows={4} />
+              <textarea id="message" name="message" rows={4} maxLength={MAX_LENGTH} />
             </div>
             {/* Honeypot: real people never see or fill this field. */}
             <div aria-hidden="true" style={{ position: "absolute", left: "-10000px" }}>
-              <label htmlFor="website">Website</label>
-              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              <label htmlFor="trap">Leave this empty</label>
+              <input id="trap" name="trap" type="text" tabIndex={-1} autoComplete="off" />
             </div>
+            {status === "invalid" && (
+              <p className="error form-failure" role="alert">
+                Some answers did not come through as expected. Go back through the steps, check each answer and send again.
+              </p>
+            )}
+            {status === "unavailable" && (
+              <p className="error form-failure" role="alert">
+                The enquiry could not be sent just now. Your answers are still here: try again in a minute, or{" "}
+                <a href={mailto()}>email it to {CONTACT_EMAIL}</a> instead.
+              </p>
+            )}
             <div className="form-actions">
               {back}
               <button type="submit" className="btn" disabled={status === "sending"}>
                 {status === "sending" ? "Sending" : "Send enquiry"} <ArrowIcon />
               </button>
             </div>
-            {status === "error" && (
-              <p className="error" role="alert" style={{ marginTop: 12 }}>
-                The enquiry did not send. Check your details and try again.
-              </p>
-            )}
           </fieldset>
         </div>
       </form>

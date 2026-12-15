@@ -12,12 +12,14 @@ export const COOKIES: LegalDoc = {
       body: [
         "This site does not set cookies for analytics, advertising or tracking, and it does not show third-party advertising.",
         "The fonts used on the site are served from our own server, so your browser does not contact a font provider when you visit.",
+        "The photographs on the home page's standards list are loaded from Unsplash (images.unsplash.com), which receives your IP address and browser details as part of each request.",
       ],
     },
     {
       title: "Enquiry form",
       body: [
         "Submitting the enquiry form sends your details to us to reply to your enquiry. It does not place a cookie on your device.",
+        "While you fill in the form, your answers about the standards, your company and your deadline are kept in your browser's session storage, so they survive a page refresh. Your name, email and message are never stored this way. The answers are deleted when you send the form or close the tab.",
       ],
     },
     {

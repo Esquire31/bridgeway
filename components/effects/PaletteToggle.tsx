@@ -33,12 +33,20 @@ const PALETTES = [
   { id: "chartreuse", label: "Chartreuse & violet" },
 ];
 
-/* TEMP: picks a palette to compare. Remove this file, its layout mount and styles/base/palettes.css once decided. */
+/* TEMP: picks a palette to compare. Remove this file, its layout mount and styles/base/palettes.css once decided.
+   Hidden from visitors: add ?palettes to any address to show it; it then stays for the rest of the tab. */
 export function PaletteToggle() {
   const [palette, setPalette] = useState("");
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     setPalette(document.documentElement.dataset.palette ?? "");
+    try {
+      if (new URLSearchParams(window.location.search).has("palettes")) sessionStorage.setItem("bw-palettes", "1");
+      setShown(sessionStorage.getItem("bw-palettes") === "1");
+    } catch {
+      setShown(new URLSearchParams(window.location.search).has("palettes"));
+    }
   }, []);
 
   const pick = (id: string) => {
@@ -51,6 +59,8 @@ export function PaletteToggle() {
       // Storage can be blocked; the picker still works for this page view.
     }
   };
+
+  if (!shown) return null;
 
   return (
     <label className="palette-toggle">

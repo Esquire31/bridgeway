@@ -6,7 +6,7 @@
   .service-row { grid-template-columns: 60px minmax(0, 1fr); }
   .service-row__body { grid-column: 2; }
   .std-row { grid-template-columns: 110px minmax(0, 1fr); }
-  .std-row p { grid-column: 2; }
+  .std-row__body { grid-column: 2; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-aside { position: static; }
   .commit-row { grid-template-columns: 1fr; }
@@ -20,10 +20,16 @@
   .footer__links { justify-self: stretch; min-width: 0; }
   .cta-band { grid-template-columns: 1fr; }
   .page-hero__foot { grid-template-columns: 1fr; }
-  .choices { grid-template-columns: 1fr; }
+  .contact-aside ol { display: none; }
+  .contact-aside__now { display: block; }
+  /* The notes move below the form, so the first question sits right under the step line. */
+  .contact-grid { gap: 20px; }
+  .contact-aside { display: contents; }
+  .contact-grid .form-card { order: 1; }
+  .contact-aside__note { order: 2; }
   .field-row { grid-template-columns: 1fr; }
   .std-row { grid-template-columns: 1fr; gap: 12px; }
-  .std-row p { grid-column: auto; }
+  .std-row__body { grid-column: auto; }
 }
 
 @media (max-width: 560px) {
@@ -31,8 +37,22 @@
   .header__cta { display: none; }
   .hero__actions .btn { width: 100%; justify-content: space-between; }
   .hero__scroll { display: none; }
-  .form-actions { flex-direction: column-reverse; align-items: stretch; }
-  .form-actions .btn { justify-content: center; }
+  /* Enquiry form, compact for phones: a tighter card, a smaller question, Back and Continue side by side, and the
+     standards as one-line rows (name, code, box) in a single column. */
+  .form-card { padding: 20px 18px; }
+  .progress { margin-bottom: 22px; }
+  .step > legend { font-size: 1.75rem; }
+  .step .hint { margin-bottom: 16px; font-size: 0.95rem; }
+  .form-actions { padding-top: 20px; }
+  .form-actions .btn { flex: 1; justify-content: center; padding: 14px 18px; }
+  .form-actions .btn--ghost { flex: 0 0 auto; }
+  .form-actions > span:empty { display: none; }
+  .choice > span { padding: 12px 14px; }
+  .choice-group .choices { grid-template-columns: 1fr; gap: 6px; }
+  .choice-group .choice > span { padding: 10px 12px; }
+  .choice-group + .choice-group { margin-top: 12px; }
+  .choice-group__title { margin-bottom: 6px; }
+  .choice__text { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; flex: 1; }
   .footer__base { flex-direction: column; }
   .service-row { grid-template-columns: 1fr; }
   .service-row__body { grid-column: auto; }

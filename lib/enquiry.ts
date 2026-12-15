@@ -1,5 +1,7 @@
 /* Enquiry validation shared by the form (browser) and /api/contact (server). */
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/* The longest answer accepted; the fields stop typing at it and the server rejects anything longer. */
+export const MAX_LENGTH = 2000;
 
 export type EnquiryErrors = Partial<Record<"standard" | "company" | "industry" | "industryOther" | "size" | "role" | "deadline" | "readiness" | "name" | "email", string>>;
 

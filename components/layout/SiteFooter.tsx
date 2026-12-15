@@ -1,8 +1,8 @@
 import { TransitionLink } from "@/components/motion/TransitionLink";
-import { CONTACT_LINK, NAV_LINKS } from "@/content/navigation";
+import { CONTACT_EMAIL, CONTACT_LINK, NAV_LINKS } from "@/content/navigation";
 import { pad2 } from "@/lib/format";
 
-const LINKS = [...NAV_LINKS, CONTACT_LINK];
+const LINKS = [{ href: "/", label: "Home" }, ...NAV_LINKS, CONTACT_LINK];
 
 const WORDMARK = "Bridgeway";
 
@@ -12,9 +12,12 @@ export function SiteFooter() {
       <div className="footer__orbit" aria-hidden="true" />
       <div className="wrap">
         <div className="footer__top">
-          <p className="footer__lead" id="footer-title" data-foot>
-            Ready to see your <em>path</em> to certification?
-          </p>
+          <div data-foot>
+            <p className="footer__lead" id="footer-title">
+              Questions about your <em>path</em>? Write to us.
+            </p>
+            <a className="footer__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </div>
           <ul className="footer__links">
             {LINKS.map((l, i) => (
               <li key={l.href}>

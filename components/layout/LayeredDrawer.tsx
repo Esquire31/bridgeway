@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { gsap, reduceMotion } from "@/lib/gsap";
 import { NAV_LINKS, CONTACT_LINK } from "@/content/navigation";
 import { TransitionLink } from "@/components/motion/TransitionLink";
@@ -12,10 +12,12 @@ type Props = {
   open: boolean;
   pathname: string;
   onClose: () => void;
+  /** The menu button: focus returns to it on close, and Tab cycles between it and the menu while open. */
+  toggle: RefObject<HTMLButtonElement | null>;
 };
 
 /* A full-screen menu that drops in as three stacked layers: a back sheet, a middle sheet, then the panel with the links. */
-export function LayeredDrawer({ open, pathname, onClose }: Props) {
+export function LayeredDrawer({ open, pathname, onClose, toggle }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLDivElement>(null);
   const mid = useRef<HTMLDivElement>(null);
@@ -65,19 +67,34 @@ export function LayeredDrawer({ open, pathname, onClose }: Props) {
     }
   }, [open]);
 
-  // Escape closes the menu, and keyboard focus moves to the first link when it opens.
+  // While open: focus starts on the first link, Escape closes, and Tab stays within the menu and its button.
+  // On close, focus goes back to the menu button.
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const first = root.current?.querySelector<HTMLAnchorElement>("a");
     first?.focus({ preventScroll: true });
+    const button = toggle.current;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeRef.current();
+      if (e.key !== "Tab" || !root.current) return;
+      const stops = [button, ...root.current.querySelectorAll<HTMLElement>("a, button")].filter(
+        (n): n is HTMLElement => !!n && n.offsetParent !== null,
+      );
+      const i = stops.indexOf(document.activeElement as HTMLElement);
+      const nextStop = stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length];
+      if (nextStop) {
+        e.preventDefault();
+        nextStop.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      button?.focus({ preventScroll: true });
+    };
+  }, [open, toggle]);
 
   return (
     <div className="drawer" id="site-menu" ref={root} inert={!open}>
@@ -102,7 +119,7 @@ export function LayeredDrawer({ open, pathname, onClose }: Props) {
           </ul>
         </nav>
         <div className="drawer__aside">
-          <TransitionLink className="btn" href="/contact" onClick={onClose}>
+          <TransitionLink className="btn btn--light" href="/contact" onClick={onClose}>
             Start a conversation <ArrowIcon />
           </TransitionLink>
         </div>

@@ -5,7 +5,6 @@
   background: var(--night);
   color: var(--cream);
   padding: clamp(90px, 12vw, 170px) 0 0;
-  margin-top: clamp(80px, 10vw, 150px);
   border-radius: var(--r-xl) var(--r-xl) 0 0;
   overflow: hidden;
   isolation: isolate;
@@ -19,7 +18,7 @@
 }
 .footer__lead {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(2rem, 3.6vw, 3.4rem);
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -27,12 +26,21 @@
   max-width: 16ch;
 }
 .footer__lead em { font-style: normal; color: var(--taupe); }
+.footer__email {
+  overflow-wrap: anywhere;
+  display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem); font-weight: 500;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, var(--cream) 40%, transparent);
+  transition: text-decoration-color 0.3s var(--ease);
+}
+.footer__email:hover { text-decoration-color: var(--cream); }
 .footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; justify-self: end; min-width: min(360px, 100%); }
 .footer__links a {
   display: flex; justify-content: space-between; align-items: center; gap: 20px;
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 2.8rem);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.02em;
   padding: 10px 0;
   border-bottom: 1px solid color-mix(in srgb, var(--cream) 14%, transparent);
@@ -50,7 +58,7 @@
 
 .footer__word {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(3.4rem, 20vw, 32rem);
   line-height: 1;
   letter-spacing: 0.035em;

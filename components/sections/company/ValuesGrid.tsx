@@ -8,7 +8,7 @@ export function ValuesGrid() {
       <div className="wrap">
         <div className="section__head">
           <div>
-            <MaskedTitle id="values-title" lines={["Four things", <>we <em>hold</em> ourselves to.</>]} />
+            <MaskedTitle id="values-title" lines={["What you can", <><em>hold</em> us to.</>]} />
           </div>
         </div>
         <div className="values" data-stagger>

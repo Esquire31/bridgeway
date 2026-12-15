@@ -22,14 +22,37 @@
   max-width: 24em;
   font-size: 1.25rem;
   font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.service-row__tags {
-  display: flex; flex-wrap: wrap; gap: 0.25em 1.25em;
-  list-style: none; padding: 0; margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  line-height: 1.35;
   letter-spacing: -0.02em;
+}
+.service-row__head { display: grid; gap: 22px; align-content: start; }
+.service-row__kept {
+  margin: 0 0 8px;
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: -0.02em;
   color: var(--label);
 }
+.service-row__deliverables { list-style: none; margin: 0 0 12px; padding: 0; border-top: 1px solid var(--line); }
+.service-row__deliverables li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+
+/* The service's place on the path: seven stops (six phases, then after certification), its own filled in. */
+.svc-route { display: grid; gap: 10px; }
+.svc-route__stops {
+  position: relative;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none; margin: 0; padding: 0;
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--ink-soft);
+  max-width: 420px;
+}
+/* The line the stops sit on. */
+.svc-route__stops::before {
+  content: ""; position: absolute; left: 5px; right: calc(100% / 7 - 6px); top: 5px; height: 1px;
+  background: var(--line);
+}
+.svc-route__stops li { position: relative; display: grid; gap: 8px; justify-items: start; }
+.svc-route__stops li::before {
+  content: ""; width: 11px; height: 11px;
+  border: 1px solid var(--ink-soft); background: var(--bg);
+}
+.svc-route__stops li.is-on { color: var(--ink); font-weight: 600; }
+.svc-route__stops li.is-on::before { background: var(--moss); border-color: var(--moss); }
+.svc-route__label { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
