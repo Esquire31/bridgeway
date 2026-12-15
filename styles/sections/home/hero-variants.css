@@ -79,11 +79,11 @@
 .js .hero--ruler .hero__route::before { opacity: 0; animation: graduate 0.8s var(--ease) 3.6s forwards; }
 @keyframes graduate { to { opacity: 0.3; } }
 .hero--ruler .hero__route { right: 2.5em; } /* a wider gap before "path." so the last name clears it */
-.hero--ruler .hero__route li::before { display: none; }
-.hero--ruler .hero__flag { bottom: -9px; height: 18px; }
-.hero--ruler .hero__flag::after { display: none; }
-.hero--ruler .hero__route li:last-child .hero__flag { bottom: 3px; height: 28px; }
-.hero--ruler .hero__route li:last-child .hero__flag::after { display: block; }
+/* Each station: a short graduation below the line and a survey flag above it; the goal flag stands taller, in moss.
+   Flags are shorter than elsewhere so they clear the band. */
+.hero--ruler .hero__route li::before { left: -0.75px; top: 0; width: 1.5px; height: 9px; border-radius: 0; background: var(--ink); box-shadow: none; }
+.hero--ruler .hero__flag { bottom: 0; height: 22px; }
+.hero--ruler .hero__route li:last-child .hero__flag { height: 28px; }
 .hero--ruler .hero__station { top: 16px; left: 6px; }
 .hero--ruler .hero__route li:last-child .hero__station { width: 9ch; } /* stays clear of "path." */
 .hero--ruler .hero__station b {
@@ -145,8 +145,9 @@
   .hero__flag::after,
   .hero__route li:last-child .hero__flag::after { width: 11px; height: 7px; }
   .hero__route li:last-child .hero__flag { height: 20px; }
-  .hero--ruler .hero__flag { bottom: -5px; height: 10px; }
-  .hero--ruler .hero__route li:last-child .hero__flag { bottom: 3px; height: 14px; }
+  .hero--ruler .hero__flag { height: 13px; }
+  .hero--ruler .hero__route li:last-child .hero__flag { height: 15px; }
+  .hero--ruler .hero__route li::before { height: 6px; }
   .hero--path .hero__headline { margin-bottom: 44px; }
   /* Headroom between the band and the flags beside "path." */
   .hero--ruler .hero__title .line:nth-child(3) { padding-top: 0.3em; }
