@@ -146,6 +146,23 @@ export function PageMotion() {
         });
       });
 
+      // FAQ, as a chat: the question bubbles pop up from their tail corners one after another, then Bridgeway types the
+      // first reply (faq.css: .is-typing holds it back, .is-typing-dots shows the dots, removing both lets it arrive).
+      const faq = document.querySelector<HTMLElement>(".faq");
+      if (faq) {
+        faq.classList.add("is-typing");
+        const done = () => faq.classList.remove("is-typing", "is-typing-dots");
+        disposers.push(done);
+        const chat = gsap.timeline({ scrollTrigger: { trigger: faq, start: "top 78%", once: true } })
+          .fromTo(faq.querySelectorAll(".faq__q"), { opacity: 0, y: 34, scale: 0.9, transformOrigin: "0% 100%" }, {
+            opacity: 1, y: 0, scale: 1, duration: 1, stagger: 0.07, ease: "expo.out", clearProps: "transform,opacity",
+          })
+          .call(() => faq.classList.add("is-typing-dots"), [], 0.45)
+          .call(done, [], 1.5);
+        const asker = faq.querySelector(".is-open .faq__q-wrap .faq__avatar");
+        if (asker) chat.fromTo(asker, { scale: 0 }, { scale: 1, duration: 0.8, ease: "back.out(2)", clearProps: "transform" }, 0.1);
+      }
+
       // Footer: the wordmark fades in place, so the name never moves.
       const word = document.querySelector<HTMLElement>(".footer__word");
       if (word) {

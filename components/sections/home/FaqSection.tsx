@@ -94,6 +94,10 @@ export function FaqSection() {
                         <span className="faq__from" aria-hidden="true">Bridgeway</span>
                         <p>{item.a}</p>
                       </div>
+                      {i === 0 && (
+                        // The first reply "types" once as the section enters (PageMotion); idle otherwise.
+                        <span className="faq__typing" aria-hidden="true"><i /><i /><i /></span>
+                      )}
                       <span className="faq__avatar faq__avatar--us" aria-hidden="true">
                         <svg viewBox="0 0 32 32"><path d="M3 25 Q16 -1 29 25" /><circle cx="16" cy="14" r="3.4" /></svg>
                       </span>
