@@ -13,14 +13,30 @@ import { PHASES } from "@/content/phases";
    way; the solid line keeps surveying along it, and each station pings as the line reaches it (--f: its share of the
    way, close enough since the line runs mostly level). Decorative: the labels repeat PHASES,
    which the phases section sets out in full. */
-function RouteFigure({ ys, from, to }: { ys: number[]; from: number; to: number }) {
+function RouteFigure({ ys, from, to }: { ys: number[]; from: number; to?: number }) {
   const stations = PHASES.map((p, i) => ({ n: p.n.slice(-2), title: p.title, x: 120 + i * 240, y: ys[i] }));
-  const pts = [{ x: -40, y: from }, ...stations, { x: 1440, y: to }];
+  // Without `to` the route ends at the goal flag; with it, it runs on to the right edge (Ruler and Banner's baseline).
+  const pts = [{ x: -40, y: from }, ...stations, ...(to === undefined ? [] : [{ x: 1440, y: to }])];
   let d = `M${pts[0].x} ${pts[0].y}`;
+  const lengths = [0]; // the path's length up to each point, to time each station's ping to the line reaching it
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2;
-    d += `C${p1.x + (p2.x - p0.x) / 6} ${p1.y + (p2.y - p0.y) / 6} ${p2.x - (p3.x - p1.x) / 6} ${p2.y - (p3.y - p1.y) / 6} ${p2.x} ${p2.y}`;
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
+    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
+    d += `C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p2.x} ${p2.y}`;
+    let len = 0, prev = p1;
+    for (let k = 1; k <= 24; k++) { // the cubic, sampled
+      const t = k / 24, u = 1 - t;
+      const q = {
+        x: u * u * u * p1.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p2.x,
+        y: u * u * u * p1.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p2.y,
+      };
+      len += Math.hypot(q.x - prev.x, q.y - prev.y);
+      prev = q;
+    }
+    lengths.push(lengths[i] + len);
   }
+  const total = lengths[lengths.length - 1];
   return (
     <figure className="hero__route" data-hero aria-hidden="true">
       <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
@@ -29,7 +45,7 @@ function RouteFigure({ ys, from, to }: { ys: number[]; from: number; to: number 
       </svg>
       <ol>
         {stations.map((s, i) => (
-          <li key={s.title} style={{ left: `${(s.x / 1440) * 100}%`, top: `${(s.y / 220) * 100}%`, "--i": i, "--f": ((s.x + 40) / 1480).toFixed(3) } as React.CSSProperties}>
+          <li key={s.title} style={{ left: `${(s.x / 1440) * 100}%`, top: `${(s.y / 220) * 100}%`, "--i": i, "--f": (lengths[i + 1] / total).toFixed(3) } as React.CSSProperties}>
             <span className="hero__flag" />
             <span className="hero__station"><b>{s.n}</b> {s.title}</span>
           </li>
@@ -44,7 +60,7 @@ const STRAIGHT = Array(6).fill(64);
 /* Ruler and Banner: line 1, "visible" on a full-width moss band, "path." right, with the route placed by the stylesheet.
    Ruler: a straight measured baseline into "path.", numbered ticks, names below, one moss flag at the goal.
    Banner: the route drawn on the moss band itself, under "visible", in the ground colour; "path." follows below. */
-function PathHero({ id, route }: { id: string; route: { ys: number[]; from: number; to: number } }) {
+function PathHero({ id, route }: { id: string; route: { ys: number[]; from: number; to?: number } }) {
   return (
     <section className={`hero hero--path hero--${id}`} id="top" aria-labelledby="hero-title">
       <HeroBackdrop />
@@ -66,7 +82,7 @@ function HeroTerrain() {
     <section className="hero hero--terrain" id="top" aria-labelledby="hero-title">
       <TopoField />
       <div className="wrap hero__stage">
-        <RouteFigure ys={[176, 132, 150, 96, 104, 46]} from={204} to={14} />
+        <RouteFigure ys={[176, 132, 150, 96, 104, 46]} from={204} />
         <div className="hero__inner">
           <MaskedTitle as="h1" className="display hero__title" id="hero-title" lines={["Your certification,", <>on a {VISIBLE} path.</>]} />
           <HeroActions />
