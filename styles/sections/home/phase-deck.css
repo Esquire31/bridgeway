@@ -1,12 +1,10 @@
 /* Process deck, set in the standards stack's language: the same one-word title, the same insets (title and lead on --edge,
    content on --gutter), square ink/moss panels with the standards tiles' contour lines, and the rows' type. The title and lead
-   stay pinned on the left while the phase cards arrive on the right, one after another. */
+   stay pinned on the left while the phase cards arrive on the right, one after another. CommitSection reuses it for the
+   company and standards pages' short lists. */
 /* The cards arrive shifted right and tilted, past the screen edge on phones; mobile browsers widen the page for that despite
    body's overflow-x, which stretches the fixed header. clip (not hidden) cuts only the sides and keeps the sticky lead working. */
-.deck-section {
-  overflow-x: clip;
-  padding-bottom: 0; /* the standards section's top padding is the gap */
-}
+.deck-section { overflow-x: clip; }
 .deck-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -15,9 +13,10 @@
   padding: 0 var(--gutter) 0 var(--edge);
 }
 .deck__head { position: sticky; top: 112px; container-type: inline-size; }
-/* The shared one-word title, sized to fill the pinned column ("PHASES" is ~2.55em wide) but never larger than STANDARDS. */
+/* The shared one-word title, sized to fill the pinned column (about 0.43em a letter: "PHASES" is ~2.55em wide) but never
+   larger than STANDARDS. --chars: the word's length, set by CommitSection; PHASES is 6. */
 .deck__head .mega-title-wrap { margin: 0; }
-.deck__head .mega-title { font-size: min(38cqi, clamp(4.6rem, 16vw, 16rem)); }
+.deck__head .mega-title { font-size: min(calc(230cqi / var(--chars, 6)), clamp(4.6rem, 16vw, 16rem)); }
 .deck__head .lead { margin-top: clamp(24px, 3vw, 48px); }
 .deck { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vh, 32px); }
 

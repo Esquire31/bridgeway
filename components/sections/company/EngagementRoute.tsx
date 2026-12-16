@@ -1,22 +1,20 @@
 import type { CSSProperties } from "react";
-import { MaskedTitle } from "@/components/ui/MaskedTitle";
+import { MegaHead } from "@/components/sections/shared/MegaHead";
 import { ENGAGEMENT } from "@/content/company";
 import { PHASES } from "@/content/phases";
 
 const weeks = ([a, b]: [number, number]) => (a === b ? `Week ${a}` : `Weeks ${a}–${b}`);
 
-/* One engagement drawn as a route plan: each phase is a bar on a shared week ruler, ending at the certification body's audit. */
+/* One engagement drawn as a route plan: each phase is a bar on a shared week ruler, ending at the certification body's audit.
+   Headed like the home page's standards: the one-word title across the page, the brief under it. */
 export function EngagementRoute() {
   const { client, ask, totalWeeks, outcome } = ENGAGEMENT;
   return (
     <section className="section" aria-labelledby="route-title">
+      <MegaHead id="route-title" word="Timeline">
+        {client}. {ask}
+      </MegaHead>
       <div className="wrap">
-        <div className="section__head">
-          <MaskedTitle id="route-title" lines={["One engagement,", <>end to <em>end.</em></>]} />
-          <p className="lead" data-reveal>
-            {client}. {ask}
-          </p>
-        </div>
         <ol className="route" data-stagger style={{ "--total": totalWeeks } as CSSProperties}>
           {PHASES.map((p, i) => {
             const [s, e] = ENGAGEMENT.weeks[i];

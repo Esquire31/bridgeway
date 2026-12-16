@@ -53,16 +53,20 @@
 .drawer__link:focus-visible { outline: 2px solid var(--taupe-hi); outline-offset: 4px; }
 
 .drawer__aside {
-  display: flex; justify-content: flex-end;
+  display: flex; justify-content: space-between; align-items: end; gap: 20px;
 }
+.drawer__contact { display: flex; flex-wrap: wrap; gap: 0 28px; font-style: normal; color: color-mix(in srgb, var(--paper) 75%, transparent); }
+.drawer__contact a { display: inline-flex; align-items: center; min-height: 44px; transition: color 0.4s var(--ease); }
+.drawer__contact a:hover,
+.drawer__contact a:focus-visible { color: var(--paper); }
 /* The header (above the drawer) shows its own "Start a conversation" above 560px; see responsive.css. Show this one only when it is hidden. */
 @media (width > 560px) {
-  .drawer__aside { display: none; }
+  .drawer__aside .btn { display: none; }
 }
 
 /* Keep the page still while the drawer is open; the body class is set by SiteHeader. */
 @media (max-width: 560px) {
   .drawer__panel { padding-top: 104px; }
-  .drawer__aside { justify-content: stretch; }
+  .drawer__aside { flex-direction: column; align-items: stretch; }
   .drawer__aside .btn { width: 100%; justify-content: space-between; }
 }

@@ -10,7 +10,7 @@ import { FAQS } from "@/content/home";
    question is the visitor's bubble, with a profile avatar on the left; its answer is Bridgeway's reply, an ink bubble on the
    right signed with the logo mark. One answer is open at a time, the first by default. The visitor's avatar shows on the open
    question only, as a chat shows one avatar per turn. */
-export function FaqSection() {
+export function FaqSection({ items = FAQS }: { items?: { q: string; a: string }[] }) {
   const [open, setOpen] = useState(0);
   // The answer still folding shut. Closed answers are hidden="until-found" (Ctrl+F finds and opens them), but that drops
   // their height at once, so it waits until the fold ends.
@@ -55,7 +55,7 @@ export function FaqSection() {
         </div>
 
         <ul className="faq" role="list">
-          {FAQS.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = open === i;
             const qId = `${base}-q${i}`;
             const aId = `${base}-a${i}`;

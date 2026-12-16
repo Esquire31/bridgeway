@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import { gsap, reduceMotion } from "@/lib/gsap";
-import { NAV_LINKS, CONTACT_LINK } from "@/content/navigation";
+import { NAV_LINKS, CONTACT_LINK, CONTACT_EMAIL, CONTACT_PHONE, PHONE_HREF } from "@/content/navigation";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 
@@ -119,6 +119,10 @@ export function LayeredDrawer({ open, pathname, onClose, toggle }: Props) {
           </ul>
         </nav>
         <div className="drawer__aside">
+          <address className="drawer__contact">
+            <a href={PHONE_HREF}>{CONTACT_PHONE}</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </address>
           <TransitionLink className="btn btn--light" href="/contact" onClick={onClose}>
             Start a conversation <ArrowIcon />
           </TransitionLink>

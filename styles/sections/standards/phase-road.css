@@ -1,0 +1,76 @@
+/* Six phases as a winding road (components/sections/standards/PhaseRoad.tsx). The road is one SVG stretched over the list; the
+   rows share its height equally, so each flag (--k: its stop's share across) lands on the road mid-row. Three strokes: the plan
+   in sand (where the road goes), the moss paint that PageMotion lays down as you scroll, and a dashed paper lane line on top.
+   Each card stands on its flag's side, between the screen edge and the bend, so the road leads the eye to it. Flags and cards
+   hide until the paint first reaches their stop (.is-reached), then stay; with no .js (reduced motion) all of it simply
+   shows. */
+.phase-road { --road: clamp(56px, 7vw, 110px); --pole: 76px; position: relative; }
+.phase-road__map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.phase-road__map path { fill: none; vector-effect: non-scaling-stroke; }
+.phase-road__plan { stroke: var(--sand); stroke-width: var(--road); }
+.phase-road__paint { stroke: var(--moss); stroke-width: var(--road); }
+.phase-road__lane { stroke: var(--paper); stroke-width: 2; stroke-dasharray: 12 16; opacity: 0.8; }
+.js .phase-road__paint { stroke-dasharray: 1 1; stroke-dashoffset: 1; } /* one dash the road's length: offset 1 is unpainted */
+
+.phase-road__stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(var(--n), 1fr); }
+.phase-road__stop { position: relative; display: flex; align-items: center; min-height: clamp(360px, 58vh, 560px); }
+
+/* The flag: a 0×0 anchor on the road; a ring where it stands, a pole, a swallowtail pennant with the phase number. */
+.phase-road__flag { position: absolute; left: calc(var(--k) * 100%); top: 50%; z-index: 1; transition: transform 0.7s cubic-bezier(0.34, 1.3, 0.5, 1); } /* a slight spring, as a flag set upright */
+.phase-road__flag::before {
+  content: ""; position: absolute; left: -8px; top: -8px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2px var(--ink);
+}
+.phase-road__flag::after { content: ""; position: absolute; left: -1px; bottom: 0; width: 2px; height: var(--pole); background: var(--ink); }
+.phase-road__flag span {
+  position: absolute; left: 1px; top: calc(-1 * var(--pole)); padding: 7px 20px 7px 10px;
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; line-height: 1;
+  background: var(--ink); color: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%);
+}
+.phase-road__stop:last-child .phase-road__flag { --pole: 108px; } /* the audit: the goal stands tallest */
+/* Left-hand stops: the pennant flies left, toward its card. */
+.phase-road__stop:nth-child(odd) .phase-road__flag span {
+  left: auto; right: 1px; padding: 7px 10px 7px 20px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 22% 50%);
+}
+
+.phase-road__card {
+  position: relative; z-index: 2;
+  /* Its edge stays clear of the bend (35% / 65% across, lib/road.ts) by half the road and a gap; the outer side gives way. */
+  --clear: calc(65% + var(--road) / 2 + 32px);
+  width: min(440px, calc(35% - var(--road) / 2 - 32px - var(--gutter)));
+  margin: 0 var(--clear) 0 auto;
+  padding: clamp(24px, 2.4vw, 36px);
+  background: var(--paper); border-radius: var(--r-md);
+  box-shadow: 0 1px 0 var(--line), 0 24px 48px -32px color-mix(in srgb, var(--ink) 40%, transparent);
+  transition: opacity 0.5s var(--ease) 0.1s, transform 0.9s var(--ease) 0.1s; /* settles like every reveal: no overshoot */
+}
+.phase-road__stop:nth-child(even) .phase-road__card { margin: 0 0 0 var(--clear); } /* flag on the right, card too */
+.phase-road__num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--label); }
+.phase-road__card h3 {
+  margin: 12px 0 14px;
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 3vw, 3.4rem); line-height: 0.92; letter-spacing: -0.03em;
+}
+.phase-road__card p { margin: 0; font-size: 1.05rem; line-height: 1.45; color: var(--ink-soft); }
+
+.js .phase-road__stop:not(.is-reached) .phase-road__flag { transform: scale(0); }
+.js .phase-road__stop:not(.is-reached) .phase-road__card { opacity: 0; transform: translateY(48px) scale(0.94); }
+
+/* Phones and tablets (too narrow for a card beside each bend): the road narrows to a rail down the left edge and every card,
+   and every pennant, stands to its right. */
+@media (max-width: 1100px) {
+  .phase-road { --road: 18px; --pole: 48px; --rail: 56px; }
+  .phase-road__map { left: var(--gutter); width: var(--rail); }
+  .phase-road__lane { display: none; }
+  .phase-road__stop { min-height: 0; padding: 40px 0; }
+  .phase-road__flag { left: calc(var(--gutter) + var(--k) * var(--rail)); }
+  .phase-road__flag span,
+  .phase-road__stop:nth-child(odd) .phase-road__flag span {
+    left: 1px; right: auto; padding: 5px 14px 5px 7px; font-size: 0.7rem;
+    clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%);
+  }
+  .phase-road__stop:last-child .phase-road__flag { --pole: 64px; }
+  .phase-road__card,
+  .phase-road__stop:nth-child(even) .phase-road__card { width: auto; margin: 0 var(--gutter) 0 calc(var(--gutter) + var(--rail) + 28px); }
+}

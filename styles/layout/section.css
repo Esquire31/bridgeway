@@ -2,11 +2,3 @@
 
 .section { position: relative; padding: var(--section-space) 0; scroll-margin-top: 72px; }
 .section--tight { padding: clamp(80px, 10vw, 150px) 0; }
-.section__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
-  gap: 40px;
-  align-items: end;
-  margin-bottom: clamp(48px, 6vw, 90px);
-}
-.section__head .lead { justify-self: end; }

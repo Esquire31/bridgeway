@@ -25,7 +25,7 @@ export const EVIDENCE_CHECKLIST = [
    nothing here is a new claim. Bridgeway prepares companies; accredited certification bodies certify them. Questions name ISO
    where a searcher would, so each still makes sense out of context (a search result, an AI answer, a screen reader's list).
    The same list feeds the page's FAQPage structured data (app/page.tsx). */
-const lowerFirst = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1)); // keeps "AI" and "IT"
+export const lowerFirst =(s: string) => (/^[A-Z]{2}/.test(s) ? s : s[0].toLowerCase() + s.slice(1)); // keeps "AI" and "IT"
 const STANDARD_LIST = STANDARDS.map((s, i) => `${i ? lowerFirst(s.fullName) : s.fullName} (${s.shortCode})`); // opens the answer
 
 export const FAQS = [

@@ -25,7 +25,7 @@ export default function StandardsPage() {
 
       <StandardsList />
 
-      <CommitSection id="scope-title" title={["Scope first,", <><em>price</em> second.</>]} items={SCOPE_QUESTIONS} />
+      <CommitSection id="scope-title" word="Scope" quiet lead="Scope first, price second. Three questions set the boundary before we quote." items={SCOPE_QUESTIONS} />
 
       <section className="section--tight" style={{ paddingTop: 0 }} aria-label="Start">
         <CtaBand title={["Tell us the standard", <>and the <em>deadline.</em></>]} />

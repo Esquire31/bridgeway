@@ -19,7 +19,7 @@
   font-size: min(5.6rem, 9cqi);
 }
 .hero__route svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; } /* the line starts on the text edge */
-.hero__route { --route-ink: var(--ink); --route-delay: 2.1s; --survey: 8s; }
+.hero__route { --route-ink: var(--ink); --route-delay: 1.8s; --survey: 8s; }
 .hero__route-line { fill: none; stroke: var(--route-ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
 /* The plan: where the route is going, dotted, its dots marching toward the goal. */
 .hero__route-plan {
@@ -66,8 +66,8 @@
   9% { opacity: 0; scale: 1.6; }
   100% { opacity: 0; scale: 1.6; }
 }
-.js .hero__flag { scale: 1 0; animation: flag-up 0.8s var(--ease) forwards; animation-delay: calc(2.5s + var(--i) * 0.24s); }
-.js .hero__station { opacity: 0; animation: tag-in 0.6s var(--ease) forwards; animation-delay: calc(2.8s + var(--i) * 0.24s); }
+.js .hero__flag { scale: 1 0; animation: flag-up 0.8s var(--ease) forwards; animation-delay: calc(2.2s + var(--i) * 0.24s); }
+.js .hero__station { opacity: 0; animation: tag-in 0.6s var(--ease) forwards; animation-delay: calc(2.5s + var(--i) * 0.24s); }
 @keyframes flag-up { to { scale: 1 1; } }
 @keyframes tag-in { to { opacity: 1; } }
 
@@ -77,7 +77,7 @@
   background: repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 24px);
   opacity: 0.3;
 }
-.js .hero--ruler .hero__route::before { opacity: 0; animation: graduate 0.8s var(--ease) 3.6s forwards; }
+.js .hero--ruler .hero__route::before { opacity: 0; animation: graduate 0.8s var(--ease) 3.3s forwards; }
 @keyframes graduate { to { opacity: 0.3; } }
 .hero--ruler .hero__route { right: 2.5em; } /* a wider gap before "path." so the last name clears it */
 /* Each station: a short graduation below the line and a survey flag above it; the goal flag stands taller, in moss.
@@ -97,14 +97,14 @@
 .hero--banner .hero__title .line:nth-child(2) > .inner { font-size: min(24svh, 22cqi); }
 .hero--banner .hero__mark { padding-bottom: calc(min(5.6rem, 9cqi) * 1.4); }
 .hero--banner .hero__route { left: 0; right: 0; bottom: 1.04em; height: 1.4em; overflow: hidden; }
-.hero--banner .hero__route { --route-ink: var(--bg); --route-delay: 2.9s; }
+.hero--banner .hero__route { --route-ink: var(--bg); --route-delay: 2.6s; }
 .hero--banner .hero__route li::before { background: var(--blue-bright); box-shadow: 0 0 0 1.5px var(--bg); }
 .hero--banner .hero__flag,
 .hero--banner .hero__flag::after,
 .hero--banner .hero__route li:last-child .hero__flag::after { background: var(--bg); }
 .hero--banner .hero__station { top: 12px; left: 0; translate: -50% 0; text-align: center; color: var(--bg); }
-.js .hero--banner .hero__flag { animation-delay: calc(3.3s + var(--i) * 0.24s); }
-.js .hero--banner .hero__station { animation-delay: calc(3.6s + var(--i) * 0.24s); }
+.js .hero--banner .hero__flag { animation-delay: calc(3s + var(--i) * 0.24s); }
+.js .hero--banner .hero__station { animation-delay: calc(3.3s + var(--i) * 0.24s); }
 
 /* Terrain: the survey backdrop made live (TopoField), ink contours on bone. The route climbs across the upper map in ink,
    names hung beside their flags, the goal in moss; the headline sits low on the left, where the map fades out under it.

@@ -12,7 +12,8 @@ export function useNavigate() {
   return useContext(TransitionContext);
 }
 
-/* Page transition: a two-panel curtain covers the page on the way out and lifts on the way in. */
+/* Page transition: a two-panel curtain covers the page on the way out and lifts on the way in. Kept to about a second each
+   way, so clicking through several pages never feels like waiting. */
 export function TransitionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -33,10 +34,10 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     }
     const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
     tl.set([panelA.current, panelB.current], { yPercent: 0 })
-      .to(label.current, { yPercent: -30, opacity: 0, duration: 0.6, ease: "power3.in" }, 0.25)
-      .to(sub.current, { opacity: 0, duration: 0.3 }, 0.2)
-      .to(panelB.current, { yPercent: -100, duration: 1.05 }, 0.35)
-      .to(panelA.current, { yPercent: -100, duration: 1.15 }, 0.5)
+      .to(label.current, { yPercent: -30, opacity: 0, duration: 0.45, ease: "power3.in" }, 0.1)
+      .to(sub.current, { opacity: 0, duration: 0.25 }, 0.1)
+      .to(panelB.current, { yPercent: -100, duration: 0.85 }, 0.2)
+      .to(panelA.current, { yPercent: -100, duration: 0.95 }, 0.3)
       .set(el, { display: "none" });
     return () => {
       tl.kill();
@@ -60,11 +61,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             router.push(href);
           },
         })
-        .fromTo(panelA.current, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut" })
-        .fromTo(panelB.current, { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut" }, "-=0.5")
-        .fromTo(label.current, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, "-=0.35")
-        .fromTo(sub.current, { opacity: 0 }, { opacity: 1, duration: 0.5 }, "-=0.4")
-        .to({}, { duration: 0.35 });
+        .fromTo(panelA.current, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "expo.inOut" })
+        .fromTo(panelB.current, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: "expo.inOut" }, "-=0.45")
+        .fromTo(label.current, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, "-=0.3")
+        .fromTo(sub.current, { opacity: 0 }, { opacity: 1, duration: 0.4 }, "-=0.35")
+        .to({}, { duration: 0.1 });
     },
     [router],
   );

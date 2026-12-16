@@ -27,12 +27,9 @@
 @import "../styles/sections/shared/page-hero.css";
 @import "../styles/sections/services/service-list.css";
 @import "../styles/sections/standards/standards-list.css";
-@import "../styles/sections/company/values.css";
-@import "../styles/sections/company/people.css";
+@import "../styles/sections/standards/phase-road.css";
 @import "../styles/sections/company/route.css";
-@import "../styles/sections/shared/commit-row.css";
 @import "../styles/sections/shared/legal.css";
 @import "../styles/forms/enquiry.css";
-@import "../styles/effects/cursor.css";
 @import "../styles/base/reveal.css";
 @import "../styles/responsive.css";

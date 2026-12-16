@@ -3,6 +3,7 @@ import { SectionRail } from "@/components/effects/SectionRail";
 import { EvidenceSplit } from "@/components/sections/home/EvidenceSplit";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { FAQS } from "@/content/home";
+import { faqJsonLd } from "@/lib/jsonLd";
 import { HERO_VARIANTS, HeroSwitch } from "@/components/sections/home/HeroVariants";
 import { PhaseDeck } from "@/components/sections/home/PhaseDeck";
 import { StandardsStack } from "@/components/sections/home/StandardsStack";
@@ -18,12 +19,7 @@ export const metadata: Metadata = {
 
 // Section ids (top, why, phases, standards, evidence, faq, contact-cta) are the SectionRail's stations.
 // TEMP: ?hero=<id> picks a hero variant to compare (components/sections/home/HeroVariants.tsx).
-// The FAQ as FAQPage structured data, so search engines and AI answers can quote it. "<" is escaped so no answer can close the tag.
-const FAQ_JSON_LD = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-}).replace(/</g, "\\u003c");
+const FAQ_JSON_LD = faqJsonLd(FAQS);
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ hero?: string }> }) {
   const { hero } = await searchParams;

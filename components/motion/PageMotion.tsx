@@ -3,8 +3,9 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, reduceMotion } from "@/lib/gsap";
+import { roadPath, stopY } from "@/lib/road";
 
-const ENTER = 1.05; // seconds: after the curtain has lifted
+const ENTER = 0.75; // seconds: as the curtain's second panel clears the top (TransitionProvider)
 
 /* Runs the page's motion after each page is shown. Every tween is reverted or killed when the page changes. */
 export function PageMotion() {
@@ -102,7 +103,8 @@ export function PageMotion() {
         const wide = Boolean(context.conditions?.wide);
         const dx = wide ? 90 : 36;
         const dy = wide ? 180 : 110;
-        gsap.utils.toArray<HTMLElement>(".deck__card").forEach((card, i) => {
+        // Quiet decks ([data-stagger], CommitSection) rise in with the other staggered lists instead.
+        gsap.utils.toArray<HTMLElement>(".deck:not([data-stagger]) .deck__card").forEach((card, i) => {
           gsap.fromTo(card, { x: dx, y: dy, rotation: i % 2 ? 12 : -12, transformOrigin: "50% 10%" }, {
             x: 0, y: 0, rotation: 0, ease: "none",
             scrollTrigger: { trigger: card, start: "top 100%", end: "top 40%", scrub: 0.8 },
@@ -133,17 +135,39 @@ export function PageMotion() {
         }
       });
 
+      // Phase road (standards pages): the road is redrawn at the map's real pixel size (a stretched SVG dashes unevenly), then
+      // the moss paint runs down it as you scroll, its tip near two-thirds down the screen. When the paint first gets level with
+      // a stop, its flag goes up and its card rises in (phase-road.css); like every reveal on the site, they then stay.
+      gsap.utils.toArray<HTMLElement>(".phase-road").forEach((road) => {
+        const map = road.querySelector("svg");
+        const paint = road.querySelector<SVGPathElement>(".phase-road__paint");
+        if (!map || !paint) return;
+        const stops = gsap.utils.toArray<HTMLElement>(".phase-road__stop", road);
+        let length = 0;
+        let sy = 1;
+        const fit = () => {
+          const { width, height } = map.getBoundingClientRect();
+          sy = height / (100 * stops.length);
+          map.setAttribute("viewBox", `0 0 ${width} ${height}`);
+          const d = roadPath(stops.length, width / 100, sy);
+          map.querySelectorAll("path").forEach((path) => path.setAttribute("d", d));
+          length = paint.getTotalLength();
+        };
+        fit();
+        gsap.fromTo(paint, { strokeDashoffset: 1 }, {
+          strokeDashoffset: 0, ease: "none", autoRound: false, // the dash runs 1 → 0 (pathLength 1): whole pixels would snap it
+          // The road ends at the last stop, half a row above the list's bottom, so the paint ends there too.
+          scrollTrigger: { trigger: road, start: "top 65%", end: () => `bottom-=${road.offsetHeight / (2 * stops.length)} 65%`, scrub: 0.6, onRefresh: fit },
+          onUpdate() {
+            const y = paint.getPointAtLength(this.progress() * length).y;
+            stops.forEach((stop, i) => { if (y >= stopY(i) * sy - 1) stop.classList.add("is-reached"); });
+          },
+        });
+      });
+
       // One-word section titles roll up once: the text-shadow copy, one line above, scrolls out as the word scrolls in.
       gsap.utils.toArray<HTMLElement>(".mega-title").forEach((title) => {
         gsap.from(title, { yPercent: 100, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", once: true } });
-      });
-
-      // Service rows slide in with their heading.
-      gsap.utils.toArray<HTMLElement>(".service-row").forEach((row, i) => {
-        gsap.fromTo(row.querySelector("h2"), { x: -40, opacity: 0 }, {
-          x: 0, opacity: 1, duration: 1.2, delay: 0.05 * i, ease: "expo.out",
-          scrollTrigger: { trigger: row, start: "top 88%", once: true },
-        });
       });
 
       // FAQ, as a chat: the question bubbles pop up from their tail corners one after another, then Bridgeway types the

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { EngagementRoute } from "@/components/sections/company/EngagementRoute";
 import { PeopleList } from "@/components/sections/company/PeopleList";
-import { ValuesGrid } from "@/components/sections/company/ValuesGrid";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
-import { OWNERSHIP } from "@/content/company";
+import { OWNERSHIP, VALUES } from "@/content/company";
 
 export const metadata: Metadata = {
   title: "Company",
@@ -24,13 +23,14 @@ export default function CompanyPage() {
 
       <PeopleList />
 
-      <EngagementRoute />
+      <CommitSection id="values-title" word="Values" lead="What you can hold us to, from the first call to the certification body audit." items={VALUES} />
 
-      <ValuesGrid />
+      <EngagementRoute />
 
       <CommitSection
         id="how-title"
-        title={["Ownership", <>stays <em>with you.</em></>]}
+        word="Ownership"
+        quiet
         lead="The system only works if the people who run it understand it. We build it with your owners, so it keeps working after we step back."
         items={OWNERSHIP}
       />

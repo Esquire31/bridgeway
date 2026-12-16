@@ -4,47 +4,36 @@ import { PHASES } from "@/content/phases";
 import { SERVICES } from "@/content/services";
 import { pad2 } from "@/lib/format";
 
-/* Each service placed on the six-phase route (plus the stretch after certification), with what the client keeps. */
-function Route({ phases }: { phases: number[] }) {
-  const label = phases[0] === 0 ? "After certification" : phases.map((n) => PHASES[n - 1].n).join(" and ");
-  return (
-    <div className="svc-route">
-      <ol className="svc-route__stops" aria-hidden="true">
-        {[1, 2, 3, 4, 5, 6, 0].map((n) => (
-          <li key={n} className={phases.includes(n) ? "is-on" : undefined}>{n === 0 ? "After" : pad2(n)}</li>
-        ))}
-      </ol>
-      <p className="svc-route__label">{label}</p>
-    </div>
-  );
-}
+/* Where a service sits on the six-phase path: "Phase 02 and Phase 03", or after certification. */
+const phaseLabel = (phases: number[]) => (phases[0] === 0 ? "After certification" : phases.map((n) => PHASES[n - 1].n).join(" and "));
+const phaseTile = (phases: number[]) => (phases[0] === 0 ? "After" : phases.map(pad2).join("–"));
 
+/* The services as the home page's standards rows (standards-stack.css): number, name, its phases, summary with what the client
+   keeps, and an ink/moss tile with its place on the path. PageMotion fans the rows down ([data-fan]); each opens the enquiry. */
 export function ServiceList() {
   return (
-    <section className="section--tight" style={{ paddingTop: 0 }} aria-label="Service list">
-      <div className="wrap">
-        <div className="service-list">
-          {SERVICES.map((s, i) => (
-            <article className="service-row" key={s.title}>
-              <span className="service-row__num">{pad2(i + 1)}</span>
-              <div className="service-row__head">
-                <h2>{s.title}</h2>
-                <Route phases={s.phases} />
-              </div>
-              <div className="service-row__body">
-                <p>{s.text}</p>
-                <h3 className="service-row__kept">You keep</h3>
-                <ul className="service-row__deliverables">
+    <section className="std-fan svc-fan" aria-label="Service list">
+      <ol className="std-fan__list" data-fan>
+        {SERVICES.map((s, i) => (
+          <li className="std-fan__row" data-fan-row key={s.title}>
+            <TransitionLink className="std-fan__link" href="/contact">
+              <span className="std-fan__nr"><ArrowIcon className="std-fan__arrow" />{pad2(i + 1)}</span>
+              <h2 className="std-fan__name">{s.title}</h2>
+              <span className="std-fan__tags">{phaseLabel(s.phases)}</span>
+              <span className="std-fan__copy">
+                <p className="std-fan__text">{s.text}</p>
+                <span className="std-fan__label">You keep</span>
+                <ul className="std-fan__facts">
                   {s.deliverables.map((d) => <li key={d}>{d}</li>)}
                 </ul>
-                <TransitionLink className="text-link" href="/contact">
-                  Discuss {s.title.toLowerCase().replace(/^iso /, "ISO ")} <ArrowIcon className="text-link__arrow" />
-                </TransitionLink>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+                <span className="std-fan__cta" aria-hidden="true">Discuss this service <ArrowIcon className="std-fan__cta-arrow" /></span>
+              </span>
+              <span className="std-fan__tile" aria-hidden="true">{phaseTile(s.phases)}</span>
+            </TransitionLink>
+            <span className="std-fan__shade" data-fan-shade aria-hidden="true" />
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

@@ -10,3 +10,6 @@
 }
 .cta-band .display { max-width: 14ch; color: var(--paper); }
 .cta-band .display em { color: var(--taupe-hi); }
+.cta-band__act { display: grid; gap: 16px; justify-items: start; }
+.cta-band__reach { margin: 0; font-size: 0.95rem; line-height: 1.6; color: color-mix(in srgb, var(--paper) 80%, transparent); }
+.cta-band__reach a { overflow-wrap: anywhere; color: var(--paper); text-decoration: underline; text-underline-offset: 0.25em; }

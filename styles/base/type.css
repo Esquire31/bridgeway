@@ -45,6 +45,9 @@
   text-shadow: 0 -0.9em 0 currentColor;
 }
 
+/* The lead under a full-width one-word title (MegaHead), on the title's edge. */
+.mega-head__lead { margin: clamp(24px, 3vw, 48px) var(--edge) clamp(64px, 7vw, 120px); }
+
 /* Line masks: each line slides up from its own clip */
 .line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .line > .inner { display: inline-block; will-change: transform; }

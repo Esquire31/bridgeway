@@ -3,7 +3,7 @@ import { PHASES } from "@/content/phases";
 /* Set like the standards stack below it. The one-word title and lead stay pinned on the left while the phase cards arrive on the right. */
 export function PhaseDeck() {
   return (
-    <section className="section deck-section" id="phases" style={{ paddingTop: 0 }} aria-labelledby="phases-title">
+    <section className="section deck-section" id="phases" style={{ paddingTop: 0, paddingBottom: 0 }} aria-labelledby="phases-title">
       <div className="deck-layout">
         <div className="deck__head">
           <div className="mega-title-wrap">

@@ -1,5 +1,5 @@
 import { TransitionLink } from "@/components/motion/TransitionLink";
-import { CONTACT_EMAIL, CONTACT_LINK, NAV_LINKS } from "@/content/navigation";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_LINK, CONTACT_PHONE, NAV_LINKS, PHONE_HREF } from "@/content/navigation";
 import { pad2 } from "@/lib/format";
 
 const LINKS = [{ href: "/", label: "Home" }, ...NAV_LINKS, CONTACT_LINK];
@@ -16,7 +16,11 @@ export function SiteFooter() {
             <p className="footer__lead" id="footer-title">
               Questions about your <em>path</em>? Write to us.
             </p>
-            <a className="footer__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            <address className="footer__contact">
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <a href={PHONE_HREF}>{CONTACT_PHONE}</a>
+              <span>{CONTACT_ADDRESS}</span>
+            </address>
           </div>
           <ul className="footer__links">
             {LINKS.map((l, i) => (

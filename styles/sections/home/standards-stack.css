@@ -35,7 +35,8 @@
   background: var(--line);
 }
 
-.std-fan__link {
+/* Rows that open a page are links; rows that only inform (.std-fan__item: people) share the layout, not the hover. */
+.std-fan__link, .std-fan__item {
   display: flex;
   align-items: flex-start;
   padding: var(--fan-gap) var(--gutter);
@@ -43,7 +44,7 @@
   text-decoration: none;
 }
 .std-fan__link:focus-visible { outline: 2px solid var(--moss); outline-offset: -4px; }
-.std-fan__link > :not(.std-fan__tile) { padding-top: var(--fan-gap); }
+:is(.std-fan__link, .std-fan__item) > :not(.std-fan__tile) { padding-top: var(--fan-gap); }
 
 .std-fan__nr {
   flex: 0 0 5.5em;
@@ -73,6 +74,15 @@
   white-space: nowrap;
 }
 .std-fan__copy { display: block; }
+/* What a row lists under its summary (services: what you keep; people: qualifications): a mono label, then hairlined lines. */
+.std-fan__label {
+  display: block;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.1; letter-spacing: -0.02em;
+  color: var(--label);
+}
+.std-fan__facts { list-style: none; margin: 8px 0 0; padding: 0; max-width: 21rem; }
+.std-fan__facts li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.98rem; }
 .std-fan__text {
   margin: 0;
   max-width: 17em;
@@ -117,7 +127,7 @@
     transition: opacity var(--hover-t) var(--ease);
   }
   /* The number gives way to an arrow that slides in on its left. */
-  .std-fan__nr { display: flex; gap: 0.6em; translate: -1.6em 0; transition: translate var(--hover-t) var(--ease); }
+  .std-fan__link .std-fan__nr { display: flex; gap: 0.6em; translate: -1.6em 0; transition: translate var(--hover-t) var(--ease); }
   .std-fan__arrow { display: block; width: 1em; opacity: 0; translate: 2.4em 0; transition: translate var(--hover-t) var(--ease), opacity var(--hover-t) var(--ease); }
   .std-fan__arrow svg { display: block; width: 100%; height: auto; }
   /* Name and summary step right; the summary 40ms behind, so it trails. */
@@ -182,14 +192,14 @@
 }
 
 @media (max-width: 991px) {
-  .std-fan__link { padding-bottom: 10vh; }
+  .std-fan__link, .std-fan__item { padding-bottom: 10vh; }
   .std-fan__nr { flex-basis: 4em; font-size: 0.7rem; }
   .std-fan__text { max-width: 12em; padding-right: var(--fan-gap); }
   .std-fan__tile { flex-basis: 10em; }
 }
 
 @media (max-width: 767px) {
-  .std-fan__link {
+  .std-fan__link, .std-fan__item {
     position: relative;
     flex-direction: column;
     min-height: 20em;
