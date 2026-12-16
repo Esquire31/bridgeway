@@ -96,6 +96,21 @@ export function PageMotion() {
           .to({}, { duration: 1.5 });
       }
 
+      // Bands: as the section after a band comes up, the band's stepped foot (BandSteps) slides away to the right, bottom
+      // strip first, so the colour steps back and hands the page over. The section after a pinned band (Clients) follows
+      // its pin spacer, whichever exists yet. --bh lines each strip's contours up with the band's.
+      gsap.utils.toArray<HTMLElement>(".band").forEach((band) => {
+        const steps = band.querySelectorAll<HTMLElement>(".band__step");
+        const next = (band.parentElement?.classList.contains("pin-spacer") ? band.parentElement : band).nextElementSibling;
+        if (!steps.length || !next) return;
+        const fit = () => band.style.setProperty("--bh", `${band.offsetHeight}px`);
+        fit();
+        gsap.fromTo(steps, { "--cut": 0 }, {
+          "--cut": 1, ease: "power2.inOut", stagger: { each: 0.22, from: "end" },
+          scrollTrigger: { trigger: next, start: "top 90%", end: "top -5%", scrub: 1.2, onRefresh: fit },
+        });
+      });
+
       // Process deck: each card comes up from the bottom right, tilted, and settles square as it reaches its place.
       // Offsets and tilt follow the reference site; the tilt alternates direction card by card. Re-measured on resize.
       const deckMm = gsap.matchMedia();

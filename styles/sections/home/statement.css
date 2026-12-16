@@ -3,7 +3,8 @@
    fits on short screens. The hold applies only with JavaScript (.js), so without it, or with reduced motion, it is a plain
    title and paragraph. */
 .js .why__track { height: 350svh; } /* the held screen plus 250svh of scrolling */
-.js .why { padding-bottom: calc(var(--section-space) / 2); } /* the held screen already leaves room under the statement */
+/* On its band the held screen is the whole band: no padding, so the band's edges meet the screen's as it holds. */
+.js .why { padding: 0; }
 /* max-content rows: the title wrap hides overflow, so an auto row could be squeezed to nothing and clip the title. "safe"
    keeps the title in view if the pair is ever taller than the screen. */
 .why__pin { display: grid; grid-template-rows: max-content max-content; align-content: safe center; gap: clamp(24px, 4svh, 64px); }
@@ -39,3 +40,6 @@
 }
 .js .statement .ch { --a: 0; --k: 0; }
 .statement em { font-style: normal; --end: var(--moss); }
+/* On the ink band: letters settle to paper, and the accent is the palette's light one, which holds its contrast on ink. */
+.band--ink .statement { --end: var(--paper); --moss: var(--moss-soft); }
+.band--ink .statement em { --end: var(--moss-soft); }

@@ -1,26 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { reduceMotion } from "@/lib/gsap";
 
-// One station per section of the home page, in page order.
+// One station per section of the home page, in page order. Clients is there only when the page shows it (no real quotes yet
+// in production: see ClientsSection).
 const SECTIONS = [
   { id: "top", label: "Start" },
   { id: "why", label: "About us" },
   { id: "phases", label: "Phases" },
   { id: "standards", label: "Standards" },
   { id: "evidence", label: "Evidence" },
+  { id: "clients", label: "Clients" },
   { id: "faq", label: "Questions" },
   { id: "contact-cta", label: "Get in touch" },
 ];
-const LAST = SECTIONS.length - 1;
-
 /* A fixed scroll progress rail: the dot travels as the page scrolls, stations mark each section, and a station jumps to its section. */
-export function SectionRail() {
+export function SectionRail({ withClients }: { withClients: boolean }) {
+  const sections = useMemo(() => SECTIONS.filter((s) => withClients || s.id !== "clients"), [withClients]);
+  const LAST = sections.length - 1;
   const fillRef = useRef<HTMLSpanElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
   const [away, setAway] = useState(false);
+  // Over a full-width dark band ([data-tone="dark"]: the clients band) the rail drops its bone fade and draws in paper.
+  const [onDark, setOnDark] = useState(false);
 
   // Step aside once the footer comes up, so the rail never sits over the footer's links and wordmark.
   useEffect(() => {
@@ -35,9 +39,11 @@ export function SectionRail() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const tops = SECTIONS.map(({ id }) => {
+      const tops = sections.map(({ id }) => {
         const el = document.getElementById(id);
-        return el ? el.getBoundingClientRect().top + window.scrollY : Infinity;
+        // A pinned section (Clients) sits fixed while pinned: measure the spacer that holds its place instead.
+        const box = el?.parentElement?.classList.contains("pin-spacer") ? el.parentElement : el;
+        return box ? box.getBoundingClientRect().top + window.scrollY : Infinity;
       });
       // A section counts as reached as soon as its top crosses the middle of the screen.
       const anchor = window.scrollY + window.innerHeight / 2;
@@ -55,6 +61,11 @@ export function SectionRail() {
       if (fillRef.current) fillRef.current.style.transform = `scaleX(${pos})`;
       if (dotRef.current) dotRef.current.style.left = `${pos * 100}%`;
       setActive((prev) => (prev === i ? prev : i));
+      const line = window.innerHeight - 48; // about where the rail's line sits
+      setOnDark([...document.querySelectorAll('[data-tone="dark"]')].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < line && r.bottom > line;
+      }));
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -65,18 +76,18 @@ export function SectionRail() {
       window.removeEventListener("resize", request);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [sections, LAST]);
 
   const go = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
   };
 
   return (
-    <nav className={`rail${away ? " is-away" : ""}`} aria-label="Page sections" inert={away}>
+    <nav className={`rail${away ? " is-away" : ""}${onDark ? " is-on-dark" : ""}`} aria-label="Page sections" inert={away}>
       <div className="rail__track">
         <span className="rail__rail" />
         <span className="rail__fill" ref={fillRef} />
-        {SECTIONS.map((s, i) => (
+        {sections.map((s, i) => (
           <button
             type="button"
             key={s.id}

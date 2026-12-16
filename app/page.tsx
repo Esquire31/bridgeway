@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SectionRail } from "@/components/effects/SectionRail";
+import { ClientsSection, HAS_CLIENTS } from "@/components/sections/home/ClientsSection";
 import { EvidenceSplit } from "@/components/sections/home/EvidenceSplit";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { FAQS } from "@/content/home";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints. Bridgeway does not certify; accredited certification bodies issue certificates.",
 };
 
-// Section ids (top, why, phases, standards, evidence, faq, contact-cta) are the SectionRail's stations.
+// Section ids (top, why, phases, standards, evidence, clients, faq, contact-cta) are the SectionRail's stations.
 // TEMP: ?hero=<id> picks a hero variant to compare (components/sections/home/HeroVariants.tsx).
 const FAQ_JSON_LD = faqJsonLd(FAQS);
 
@@ -33,12 +34,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <PhaseDeck />
       <StandardsStack />
       <EvidenceSplit />
+      <ClientsSection />
       <FaqSection />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />
       <section className="section--tight" id="contact-cta" style={{ paddingTop: 0 }} aria-labelledby="cta-title">
         <CtaBand id="cta-title" title={["Tell us the standard", <>and the <em>deadline.</em></>]} />
       </section>
-      <SectionRail />
+      <SectionRail withClients={HAS_CLIENTS} />
     </>
   );
 }

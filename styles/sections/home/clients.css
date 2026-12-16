@@ -1,0 +1,99 @@
+/* Clients (ClientsSection, QuoteTabs): the phases' pinned layout (phase-deck.css) on the home page's moss band (band.css),
+   sized to about a screen. */
+.clients .deck-layout { align-items: center; }
+/* Wide screens: QuoteTabs pins the band at the top while the scroll steps through the quotes, so it fills the screen. */
+@media (min-width: 901px) {
+  .clients { min-height: 100svh; display: grid; align-content: center; }
+}
+
+/* Tabs: numbered, with the standard, over a faint track. The paper underline fills to --fill: the selected tab's is full, and
+   while the band is pinned QuoteTabs sets each tab's share of the scroll, so the underlines fill one after another. */
+.quotes__tabs { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 20px; }
+.quotes__tab {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 10px 0; border: 0; background: none; cursor: pointer;
+  position: relative;
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+  font: inherit; font-size: 0.95rem;
+  transition: color 0.3s var(--ease);
+}
+.quotes__tab::before, .quotes__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.quotes__tab::before { background: color-mix(in srgb, var(--paper) 22%, transparent); }
+.quotes__tab::after {
+  background: var(--paper);
+  transform: scaleX(var(--fill, 0)); transform-origin: left center;
+  transition: transform 0.25s linear;
+}
+.quotes__tab[aria-selected="true"] { --fill: 1; }
+.quotes__tab-n { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; }
+.quotes__tab:hover { color: var(--paper); }
+.quotes__tab[aria-selected="true"] { color: var(--paper); }
+.quotes__tab:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+
+/* Every quote in one cell; only the selected one shows, so switching crossfades without the band changing height. */
+.quotes__stage { display: grid; }
+.quote {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid; gap: clamp(24px, 2.6vw, 36px); align-content: start;
+  margin: 0;
+  padding: clamp(28px, 3vw, 48px);
+  background: var(--paper); color: var(--ink);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.45s var(--ease), visibility 0s linear 0.45s;
+}
+.quote[data-active] { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease) 0.1s, visibility 0s; }
+/* As a quote arrives, its parts rise in order, the figure first, then the words, then who said them: the headings' rise,
+   kept short. Leaving, they drop back at once under the fading card. */
+.quote :is(.quote__figure b, blockquote p, figcaption) { transition: transform 0.8s var(--ease), opacity 0.6s var(--ease); }
+.quote:not([data-active]) :is(.quote__figure b, blockquote p, figcaption) { opacity: 0; transform: translateY(18px); transition-duration: 0s; transition-delay: 0.45s; }
+.quote:not([data-active]) .quote__figure b { transform: translateY(0.3em); }
+.quote[data-active] .quote__figure b { transition-delay: 0.1s; }
+.quote[data-active] blockquote p { transition-delay: 0.22s; }
+.quote[data-active] figcaption { transition-delay: 0.32s; }
+
+/* The proof leads: one figure set large in the display face, the standard and the audit result beside it. */
+.quote__proof {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px;
+  padding-bottom: clamp(20px, 2vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.quote__figure { display: flex; align-items: flex-end; gap: 14px; margin: 0; }
+.quote__figure b {
+  font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(4.2rem, 7vw, 7.5rem); line-height: 0.8; letter-spacing: -0.03em;
+}
+.quote__figure span, .quote__tags {
+  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--label);
+}
+.quote__figure span { max-width: 9em; }
+.quote__tags { display: grid; justify-items: end; gap: 8px; margin: 0; text-align: right; }
+/* The standard is the second thing a buyer looks for, after the figure: a moss tag, the band's colour, in the body face. */
+.quote__tags span:first-child {
+  padding: 6px 12px;
+  background: var(--moss); color: var(--paper);
+  font-family: var(--font-body); font-size: clamp(1rem, 1.2vw, 1.2rem); font-weight: 600; letter-spacing: -0.01em;
+}
+
+/* The quote itself in the body face, at the size the phase cards use for their sentence, so three lines read, not shout. */
+.quote blockquote { margin: 0; }
+.quote blockquote p {
+  margin: 0; max-width: 30em;
+  font-size: clamp(1.3rem, 1.75vw, 1.75rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em;
+}
+.quote blockquote p::before { content: "\201C"; }
+.quote blockquote p::after { content: "\201D"; }
+.quote figcaption { display: grid; gap: 4px; }
+.quote figcaption span { color: var(--ink-soft); }
+
+/* Development only (placeholder entries never reach production): a tag so a stand-in quote is never mistaken for a real one. */
+.quote__flag {
+  position: absolute; top: 0; right: 0;
+  padding: 6px 10px;
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--error); color: var(--paper);
+}
+
+@media (max-width: 900px) {
+  .quote__tags { justify-items: start; text-align: left; }
+}

@@ -9,6 +9,11 @@ section[id] { scroll-margin-top: 72px; }
   transition: opacity 0.4s var(--ease), translate 0.4s var(--ease);
 }
 .rail.is-away { opacity: 0; translate: 0 24px; }
+/* Over a dark band (SectionRail sets it): no bone fade, which would read as haze, and the line, fill and dot in paper. */
+.rail.is-on-dark { background: none; }
+.rail.is-on-dark .rail__rail { background: color-mix(in srgb, var(--paper) 40%, transparent); }
+.rail.is-on-dark :is(.rail__fill, .rail__dot) { background: var(--paper); }
+.rail.is-on-dark .rail__dot { box-shadow: 0 0 0 5px color-mix(in srgb, var(--paper) 25%, transparent); }
 .rail__track {
   position: absolute; left: var(--rail-gutter); right: var(--rail-gutter);
   bottom: clamp(40px, 6vh, 56px); height: 0;

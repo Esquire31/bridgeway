@@ -17,10 +17,12 @@
 @import "../styles/effects/section-rail.css";
 @import "../styles/sections/home/marquee.css";
 @import "../styles/layout/section.css";
+@import "../styles/layout/band.css";
 @import "../styles/sections/home/statement.css";
 @import "../styles/sections/home/phase-deck.css";
 @import "../styles/sections/home/standards-stack.css";
 @import "../styles/sections/home/evidence-split.css";
+@import "../styles/sections/home/clients.css";
 @import "../styles/sections/home/faq.css";
 @import "../styles/sections/shared/cta-band.css";
 @import "../styles/layout/footer.css";

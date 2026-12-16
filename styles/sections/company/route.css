@@ -25,6 +25,12 @@
 }
 .route__row:nth-child(even) .route__bar { background: var(--moss); }
 .route__weeks { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+/* On the moss band: rules and ruler in faint paper, labels in paper, and the bars alternate paper and ink, as moss bars would
+   vanish into the band. */
+.band .route { --line: color-mix(in srgb, var(--paper) 22%, transparent); }
+.band :is(.route__n, .route__weeks) { color: color-mix(in srgb, var(--paper) 72%, transparent); }
+.band .route__bar { background: var(--paper); }
+.band .route__row:nth-child(even) .route__bar { background: var(--ink); }
 .route__outcome { margin: clamp(28px, 3vw, 40px) 0 0 auto; max-width: 34ch; font-size: 1.25rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
 @media (max-width: 900px) {
   .route__row { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }

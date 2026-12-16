@@ -1,0 +1,39 @@
+/* Bands: the full-width colour sections, one per page at most, on the section that proves the claim (Clients on the home page,
+   Timeline on the company page) or, in ink, the home page's statement. Each carries the ink/moss panels' contour lines at band
+   scale, so it reads as part of the same survey map, and sets text in --paper, which every palette holds at 4.5:1 on both
+   --moss and --ink. data-tone="dark" on the section tells the progress rail (SectionRail) to draw in paper over it.
+   Its foot is a row of steps (BandSteps) that slide away to the right as the next section comes up (PageMotion).
+   Spacing: a band keeps its padding inside the colour, so the section after it, which may borrow the previous section's
+   padding as its gap, takes the full gap instead (the rules at the foot). */
+.band {
+  --band: var(--moss);
+  --contour: color-mix(in srgb, var(--paper) 9%, transparent);
+  --cy: 118%; /* the contour rings' centre, below the band's foot */
+  position: relative;
+  color: var(--paper);
+  overflow-x: clip;
+}
+.band, .band__step {
+  background: var(--band) repeating-radial-gradient(circle at 92% var(--cy), transparent 0 34px, var(--contour) 34px 35px);
+}
+.band--ink { --band: var(--ink); --contour: color-mix(in srgb, var(--paper) 6%, transparent); }
+/* The steps hang into the next section's top gap (0.8 of it, so they never reach its title), each strip a slice of the band:
+   its rings are centred where the band's are (--bh, the band's height, set by PageMotion), so the contours run on unbroken.
+   Each strip's left edge slides right to --cut. Only with motion (.js): otherwise the band ends square. */
+.band__steps {
+  --sh: calc(var(--section-space) * 0.16);
+  display: none;
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 1;
+  pointer-events: none;
+}
+.js .band__steps { display: grid; }
+.band__step {
+  height: var(--sh);
+  margin-top: -1px; /* no hairline seam between strips */
+  --cy: calc(var(--bh, 0px) * 0.18 - var(--i) * var(--sh) + (var(--i) + 1) * 1px);
+  clip-path: inset(0 0 0 calc(var(--cut, 0) * 100%));
+}
+.band :is(.lead, .mega-head__lead) { color: color-mix(in srgb, var(--paper) 78%, transparent); }
+
+/* Sections that take their top gap from the section before them. A pinned band sits in ScrollTrigger's spacer. */
+:is(.band, .pin-spacer:has(> .band)) + :is(.faq-section, .deck-section) { padding-top: var(--section-space) !important; }
