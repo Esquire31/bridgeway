@@ -12,7 +12,6 @@
 @import "../styles/layout/skip-link.css";
 @import "../styles/motion/page-transition.css";
 @import "../styles/sections/home/hero.css";
-@import "../styles/sections/home/hero-variants.css"; /* TEMP: hero exploration */
 @import "../styles/effects/pointer-glow.css";
 @import "../styles/effects/section-rail.css";
 @import "../styles/sections/home/marquee.css";

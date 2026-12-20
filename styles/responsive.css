@@ -30,7 +30,6 @@
   .header { padding-left: 16px; }
   .header__cta { display: none; }
   .hero__actions .btn { width: 100%; justify-content: space-between; }
-  .hero__scroll { display: none; }
   /* Enquiry form, compact for phones: a tighter card, a smaller question, Back and Continue side by side, and the
      standards as one-line rows (name, code, box) in a single column. */
   .form-card { padding: 20px 18px; }
