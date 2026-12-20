@@ -7,14 +7,14 @@
 }
 /* The record card on a square ink tile with the standards tiles' contour lines. */
 .split__media {
-  position: relative;
+  display: flex; flex-direction: column-reverse; justify-content: space-between; gap: 24px; /* the caption, last in the markup, sits on top */
+  padding: 10%;
   aspect-ratio: 4 / 5;
-  overflow: hidden;
+  overflow: clip; /* not hidden: the tile must still grow with a tall card */
   background: var(--ink) repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, color-mix(in srgb, var(--paper) 12%, transparent) 22px 23px);
   isolation: isolate;
 }
 .split__media .paper-card {
-  position: absolute; left: 10%; right: 10%; bottom: 10%;
   margin: 0;
   background: var(--paper);
   padding: 22px 24px;
@@ -39,7 +39,6 @@
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--label);
 }
 .split__caption {
-  position: absolute; top: 10%; left: 10%; right: 10%;
   margin: 0;
   font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em;
   color: var(--taupe-hi);

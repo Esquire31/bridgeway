@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SampleDocuments } from "@/components/sections/services/SampleDocuments";
 import { ServiceList } from "@/components/sections/services/ServiceList";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
@@ -22,6 +23,8 @@ export default function ServicesPage() {
       </PageHero>
 
       <ServiceList />
+
+      <SampleDocuments />
 
       <section className="section" style={{ paddingTop: 0 }} aria-label="Start">
         <CtaBand title={["Begin with a", <><em>readiness</em> conversation.</>]} />

@@ -1,0 +1,80 @@
+/* Sample documents (services): paper sheets on ink and moss tiles, with numbered tabs on the sheet's edge and their notes beside. */
+.samples__list { display: grid; gap: clamp(72px, 9vw, 144px); margin-top: clamp(56px, 7vw, 112px); }
+.sample {
+  --tab: var(--moss);
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: start;
+}
+.sample__tile {
+  padding: clamp(28px, 4.5vw, 72px);
+  background: var(--ink) repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, color-mix(in srgb, var(--paper) 12%, transparent) 22px 23px);
+}
+.sample:nth-child(even) { --tab: var(--ink); }
+.sample:nth-child(even) .sample__tile { background-color: var(--moss); }
+
+.sample__sheet {
+  display: grid; gap: 28px;
+  padding: clamp(20px, 2.6vw, 40px);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.875rem; line-height: 1.4;
+}
+.sample__head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px;
+  margin: 0; padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink-soft);
+}
+.sample__head b { flex: 1 1 100%; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.sample__head span:last-child { margin-left: auto; }
+
+.sample__table { width: 100%; border-collapse: collapse; }
+.sample__table :is(th, td) { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.sample__table :is(th, td):last-child { padding-right: 0; }
+.sample__table th { padding-top: 0; font-weight: 500; color: var(--ink-soft); }
+.sample__table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sample__table small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--ink-soft); }
+
+.sample__fields { margin: 0; }
+.sample__fields > div { position: relative; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sample__fields dt { color: var(--ink-soft); }
+.sample__fields dd { margin: 0; }
+
+.sample__checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.sample__checks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+.sample__checks b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sample__boxes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.sample__boxes i { height: 14px; background: var(--moss); }
+.sample__boxes i.is-missed { background: none; box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+/* The flagged lines, and the tab each one carries out past the sheet's edge. */
+.sample .is-flagged { position: relative; font-weight: 600; }
+.sample .is-flagged :is(small, dt) { font-weight: 400; }
+.sample__flag, .sample__key {
+  display: grid; place-items: center;
+  width: 28px; height: 24px;
+  background: var(--tab); color: var(--paper);
+  font-size: 0.8rem; font-weight: 600; line-height: 1;
+}
+.sample__flag { position: absolute; top: 8px; right: calc(-1 * clamp(20px, 2.6vw, 40px) - 16px); }
+
+.sample__copy { position: sticky; top: 128px; }
+.sample__copy h3 {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 400; font-size: var(--fs-name); line-height: 0.95; letter-spacing: -0.03em;
+}
+.sample__text { margin: 20px 0 0; max-width: 24em; font-size: 1.25rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
+.sample__notes { list-style: none; margin: 32px 0 0; padding: 0; max-width: 30rem; }
+.sample__notes li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .sample { grid-template-columns: minmax(0, 1fr); }
+  .sample__copy { position: static; }
+}
+@media (max-width: 560px) {
+  .sample__tile { padding: 24px 20px; margin-inline: calc(-1 * var(--gutter)); } /* edge to edge, so the sheet keeps its width */
+  .sample__sheet { font-size: 0.8rem; }
+  .sample__table :is(th, td) { padding-right: 8px; }
+  .sample__fields > div { grid-template-columns: 6.5em minmax(0, 1fr); }
+}
