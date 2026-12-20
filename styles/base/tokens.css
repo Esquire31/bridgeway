@@ -32,12 +32,12 @@
   --font-body: var(--f-body), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--f-body), system-ui, sans-serif;
 
-  /* Two insets for the whole site: one-word titles sit on --edge; all other content sits on --gutter (3× --edge on desktop). */
+  /* One left edge for the whole site: titles and content sit on --gutter. --edge is the small inner gap (rows, hover panels). */
   --edge: clamp(16px, 1.6vw, 24px);
   --gutter: clamp(20px, 4.8vw, 72px);
   --wrap: calc(100% - 2 * var(--gutter));
   /* The one gap between sections: the space above every section title, and below the last thing in a section. */
-  --section-space: clamp(180px, 26vw, 400px);
+  --section-space: clamp(96px, 13vw, 200px);
   /* The display size of an item's name: standards rows, phase cards, service and value names. */
   --fs-name: clamp(2.6rem, 4.2vw, 3.9rem);
 }

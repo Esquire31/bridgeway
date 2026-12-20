@@ -1,11 +1,11 @@
 /* ---------- Inner page heroes ---------- */
-/* The one-word title (shared .mega-title) on the edge, then the sentence and lead on the gutter, like the home sections. */
+/* The one-word title (shared .mega-title) then the sentence and lead, all on the gutter, like the home sections. */
 .page-hero {
   padding: clamp(120px, 16vh, 180px) 0 clamp(60px, 8vw, 110px);
   position: relative;
 }
 /* Long titles ("Surveillance", "Gap assessment") shrink to stay on one line. --chars: the title's length, set by PageHero. */
-.page-hero .mega-title { font-size: min(calc((100vw - 2 * var(--edge)) * 2.2 / var(--chars)), clamp(4.6rem, 16vw, 16rem)); }
+.page-hero .mega-title { font-size: min(calc((100vw - 2 * var(--gutter)) * 2.2 / var(--chars)), clamp(4.6rem, 16vw, 16rem)); }
 .page-hero__foot {
   margin-top: clamp(32px, 4vw, 64px);
   display: grid;

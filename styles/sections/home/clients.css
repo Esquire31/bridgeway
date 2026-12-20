@@ -25,7 +25,7 @@
   transition: transform 0.25s linear;
 }
 .quotes__tab[aria-selected="true"] { --fill: 1; }
-.quotes__tab-n { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; }
+.quotes__tab-n { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: -0.02em; }
 .quotes__tab:hover { color: var(--paper); }
 .quotes__tab[aria-selected="true"] { color: var(--paper); }
 .quotes__tab:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
@@ -64,7 +64,7 @@
   font-size: clamp(4.2rem, 7vw, 7.5rem); line-height: 0.8; letter-spacing: -0.03em;
 }
 .quote__figure span, .quote__tags {
-  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--label);
+  font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--label);
 }
 .quote__figure span { max-width: 9em; }
 .quote__tags { display: grid; justify-items: end; gap: 8px; margin: 0; text-align: right; }
@@ -90,7 +90,7 @@
 .quote__flag {
   position: absolute; top: 0; right: 0;
   padding: 6px 10px;
-  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase;
   background: var(--error); color: var(--paper);
 }
 

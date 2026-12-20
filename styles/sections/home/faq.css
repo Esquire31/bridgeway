@@ -1,5 +1,5 @@
 /* ---------- FAQ (home) ---------- */
-/* Set like the phase deck: the one-word title and lead on --edge, pinned while the list sits on the right, on --gutter.
+/* Set like the phase deck: the one-word title and lead pinned on the left while the list sits on the right, both on --gutter.
    Set as a chat: the visitor's question bubble with a profile avatar on the left, Bridgeway's ink reply bubble with the
    logo mark on the right. Each bubble's corner next to its avatar is square, as a message's tail. */
 .faq-section { padding-top: 0; } /* the evidence section's bottom padding is the gap, as for the phases */
@@ -8,7 +8,7 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(40px, 6vw, 120px);
   align-items: start;
-  padding: 0 var(--gutter) 0 var(--edge);
+  padding: 0 var(--gutter);
 }
 .faq__head { position: sticky; top: 112px; container-type: inline-size; }
 .faq__head .mega-title-wrap { margin: 0; }
@@ -93,7 +93,7 @@
 .is-open .faq__reply-row .faq__avatar { transition-delay: 0.05s; }
 .faq__from {
   display: block; margin-bottom: 6px;
-  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
   color: color-mix(in srgb, var(--paper) 70%, var(--ink));
 }
 .faq__reply p { margin: 0; max-width: 56ch; font-size: 1rem; line-height: 1.55; }

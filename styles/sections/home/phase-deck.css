@@ -1,5 +1,5 @@
-/* Process deck, set in the standards stack's language: the same one-word title, the same insets (title and lead on --edge,
-   content on --gutter), square ink/moss panels with the standards tiles' contour lines, and the rows' type. The title and lead
+/* Process deck, set in the standards stack's language: the same one-word title, the same inset
+   (--gutter), square ink/moss panels with the standards tiles' contour lines, and the rows' type. The title and lead
    stay pinned on the left while the phase cards arrive on the right, one after another. CommitSection reuses it for the
    company and standards pages' short lists. */
 /* The cards arrive shifted right and tilted, past the screen edge on phones; mobile browsers widen the page for that despite
@@ -10,7 +10,7 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: clamp(40px, 6vw, 120px);
   align-items: start;
-  padding: 0 var(--gutter) 0 var(--edge);
+  padding: 0 var(--gutter);
 }
 .deck__head { position: sticky; top: 112px; container-type: inline-size; }
 /* The shared one-word title, sized to fill the pinned column (about 0.43em a letter: "PHASES" is ~2.55em wide) but never
@@ -54,7 +54,7 @@
 .deck__body dl { margin: 0; display: grid; gap: 14px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
 .deck__body dt {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: -0.02em;
   line-height: 1.1;
   margin-bottom: 4px;

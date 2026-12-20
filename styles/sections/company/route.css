@@ -9,7 +9,7 @@
   border-bottom: 1px solid var(--line);
 }
 .route__phase { display: flex; align-items: baseline; gap: 14px; font-weight: 600; }
-.route__n { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); white-space: nowrap; }
+.route__n { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); white-space: nowrap; }
 /* The ruler: one hairline per week. */
 .route__track {
   position: relative;
@@ -24,7 +24,7 @@
   background: var(--ink);
 }
 .route__row:nth-child(even) .route__bar { background: var(--moss); }
-.route__weeks { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+.route__weeks { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: -0.02em; color: var(--ink-soft); text-align: right; white-space: nowrap; }
 /* On the moss band: rules and ruler in faint paper, labels in paper, and the bars alternate paper and ink, as moss bars would
    vanish into the band. */
 .band .route { --line: color-mix(in srgb, var(--paper) 22%, transparent); }

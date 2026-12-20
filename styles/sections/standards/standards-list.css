@@ -20,7 +20,7 @@
 }
 .std-row__code {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: -0.02em;
   color: var(--label);
 }
@@ -49,6 +49,3 @@
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 }
 .std-row:hover .std-row__cta .text-link__arrow { translate: 4px 0; }
-
-/* A standard's evidence: the home page's rows without a tile. */
-.evidence-fan .std-fan__tags { white-space: normal; padding-right: var(--fan-gap); } /* the parts' names are longer than a code */

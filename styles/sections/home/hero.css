@@ -3,7 +3,6 @@
 /* Line 1 left, "visible" on a full-width moss band, "path." right, with the route figure beside it. Bottom padding clears
    the fixed progress rail. */
 .hero {
-  --gutter: clamp(20px, 4vw, 56px);
   position: relative;
   min-height: 100svh;
   padding: clamp(118px, 14vh, 140px) 0 clamp(124px, 18vh, 156px);
@@ -40,7 +39,8 @@
   background: var(--blue-bright);
   transform-origin: left center;
 }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 20px clamp(32px, 5vw, 80px); align-items: center; }
+.hero__lead { max-width: 60ch; color: var(--ink); }
 
 /* Survey backdrop: contour lines drift slowly behind the headline. */
 .hero__backdrop { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -88,11 +88,11 @@
 .hero__flag::after { content: ""; position: absolute; left: 1.5px; top: 0; width: 14px; height: 9px; background: var(--ink); }
 .hero__route li:last-child .hero__flag { height: 28px; }
 .hero__route li:last-child .hero__flag::after { width: 24px; height: 15px; background: var(--blue-bright); }
-.hero__station { position: absolute; top: 16px; left: 6px; width: 12ch; font-size: 0.8rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+.hero__station { position: absolute; top: 16px; left: 6px; width: 12ch; font-size: 0.875rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .hero__route li:last-child .hero__station { width: 9ch; } /* stays clear of "path." */
 .hero__station b {
   display: block; margin-bottom: 2px;
-  font-weight: 600; font-size: 0.72rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
+  font-weight: 600; font-size: 0.875rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
 

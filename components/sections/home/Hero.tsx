@@ -3,6 +3,7 @@ import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { MaskedTitle } from "@/components/ui/MaskedTitle";
 import { PHASES } from "@/content/phases";
+import { STANDARDS } from "@/content/standards";
 
 /* The flagged word: the moss band draws in behind it once the title has landed. */
 const VISIBLE = <em className="hero__mark">visible<span className="hero__mark-fill" aria-hidden="true" /></em>;
@@ -46,6 +47,9 @@ export function Hero() {
           <RouteFigure />
         </div>
         <div className="hero__actions" data-hero>
+          <p className="lead hero__lead">
+            We prepare your company for ISO 27001, ISO 9001 and {STANDARDS.length - 2} more standards, from gap assessment to the certification body audit.
+          </p>
           <TransitionLink className="btn" href="/contact">
             Start a conversation <ArrowIcon />
           </TransitionLink>

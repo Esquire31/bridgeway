@@ -36,11 +36,11 @@
   display: flex; justify-content: space-between; gap: 16px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--ink);
-  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--label);
+  font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: -0.02em; color: var(--label);
 }
 .split__caption {
   margin: 0;
-  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: -0.02em;
+  font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: -0.02em;
   color: var(--taupe-hi);
 }
 .checklist { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 0; }
@@ -52,4 +52,4 @@
 .checklist li:last-child { border-bottom: 1px solid var(--line); }
 .checklist b { font-weight: 600; display: block; margin-bottom: 4px; }
 .checklist span { color: var(--ink-soft); }
-.checklist .mono { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); padding-top: 4px; }
+.checklist .mono { font-family: var(--font-mono); font-size: 0.875rem; color: var(--ink-soft); padding-top: 4px; }

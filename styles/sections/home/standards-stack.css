@@ -8,7 +8,7 @@
 }
 
 .std-fan__intro {
-  margin: clamp(24px, 3vw, 48px) var(--fan-gap) clamp(64px, 7vw, 120px);
+  margin: clamp(24px, 3vw, 48px) var(--gutter) clamp(64px, 7vw, 120px);
 }
 
 /* Clips the tilted rows to the list. */
@@ -35,7 +35,7 @@
   background: var(--line);
 }
 
-/* Rows that open a page are links; rows that only inform (.std-fan__item: people) share the layout, not the hover. */
+/* Rows that open a page are links; rows that only inform (.std-fan__item: evidence) share the layout, not the hover. */
 .std-fan__link, .std-fan__item {
   display: flex;
   align-items: flex-start;
@@ -66,19 +66,19 @@
   flex: 0 0 clamp(128px, 12vw, 180px);
   display: flex; flex-direction: column;
   padding-top: calc(var(--fan-gap) + 0.25em);
+  padding-right: var(--fan-gap);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.1;
+  font-size: 0.875rem;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: var(--label);
-  white-space: nowrap;
 }
 .std-fan__copy { display: block; }
-/* What a row lists under its summary (evidence: what the auditor checks; people: qualifications): a mono label, then hairlined lines. */
+/* What a row lists under its summary (evidence: what the auditor checks): a mono label, then hairlined lines. */
 .std-fan__label {
   display: block;
   margin-top: 1.5rem;
-  font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.1; letter-spacing: -0.02em;
+  font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.1; letter-spacing: -0.02em;
   color: var(--label);
 }
 .std-fan__facts { list-style: none; margin: 8px 0 0; padding: 0; max-width: 21rem; }
@@ -97,7 +97,7 @@
   letter-spacing: -0.03em;
 }
 
-/* Stands in for the photograph: the code over contour lines, alternating ink and moss. */
+/* The picture column: a photograph (standards), or a short label over contour lines, alternating ink and moss (services). */
 .std-fan__tile {
   flex: 0 0 clamp(160px, 16vw, 258px);
   margin-left: auto;
@@ -112,9 +112,10 @@
   isolation: isolate;
 }
 .std-fan__row:nth-child(even) .std-fan__tile { background-color: var(--moss); }
+.std-fan__photo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* Hover, after the Kaleida services list, on the site's own --ease: only on wide screens with a mouse. */
-.std-fan__arrow, .std-fan__cta, .std-fan__photo { display: none; }
+.std-fan__arrow, .std-fan__cta { display: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .std-fan__link {
     --hover-t: 0.3s;
@@ -146,45 +147,36 @@
     padding: 0.7rem 0.9rem;
     background: var(--ink);
     color: var(--paper);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     clip-path: inset(100% 0 0 0);
     transition: clip-path var(--hover-t) var(--ease);
   }
   .std-fan__cta-arrow svg { display: block; width: 0.9rem; height: 0.9rem; }
-  /* The standard's photograph wipes down over the code from the tile's top edge; the slower settle is decoration. */
-  .std-fan__photo {
-    display: block;
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    clip-path: inset(0 0 100% 0);
-    scale: 1.12;
-    transition: clip-path var(--hover-t) var(--ease), scale 0.7s var(--ease);
-  }
+  .std-fan__photo { transition: scale 0.7s var(--ease); }
 
   .std-fan__link:is(:hover, :focus-visible)::before { opacity: 1; }
   .std-fan__link:is(:hover, :focus-visible) .std-fan__nr { translate: 0 0; }
   .std-fan__link:is(:hover, :focus-visible) .std-fan__arrow { opacity: 1; translate: 0 0; }
   .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__name, .std-fan__copy) { translate: var(--hover-shift) 0; }
-  .std-fan__link:is(:hover, :focus-visible) .std-fan__cta,
-  .std-fan__link:is(:hover, :focus-visible) .std-fan__photo { clip-path: inset(0); scale: 1; }
+  .std-fan__link:is(:hover, :focus-visible) .std-fan__cta { clip-path: inset(0); }
+  .std-fan__link:is(:hover, :focus-visible) .std-fan__photo { scale: 1.06; }
 
   /* Tabbing through nine rows should not play nine animations: keyboard focus shows the state at once. */
   .std-fan__link:focus-visible,
   .std-fan__link:focus-visible::before,
   .std-fan__link:focus-visible * { transition-duration: 0s; transition-delay: 0s; }
 
-  /* Reduced motion: nothing moves; the panel and photo still fade, so the change is not abrupt.
+  /* Reduced motion: nothing moves; the panel still fades, so the change is not abrupt.
      !important beats the site-wide reduced-motion rule in responsive.css. */
   @media (prefers-reduced-motion: reduce) {
     .std-fan__nr, .std-fan__arrow,
     .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__name, .std-fan__copy) { translate: none; }
-    .std-fan__photo { clip-path: none; scale: 1; opacity: 0; }
+    .std-fan__link:is(:hover, :focus-visible) .std-fan__photo { scale: 1; }
     .std-fan__cta { clip-path: none; opacity: 0; }
-    .std-fan__link:is(:hover, :focus-visible) :is(.std-fan__photo, .std-fan__cta) { opacity: 1; }
-    .std-fan__link::before, .std-fan__arrow, .std-fan__photo, .std-fan__cta { transition: opacity 0.2s var(--ease) !important; }
+    .std-fan__link:is(:hover, :focus-visible) .std-fan__cta { opacity: 1; }
+    .std-fan__link::before, .std-fan__arrow, .std-fan__cta { transition: opacity 0.2s var(--ease) !important; }
   }
 }
 
@@ -198,7 +190,7 @@
 
 @media (max-width: 991px) {
   .std-fan__link, .std-fan__item { padding-bottom: 10vh; }
-  .std-fan__nr { flex-basis: 4em; font-size: 0.7rem; }
+  .std-fan__nr { flex-basis: 4em; }
   .std-fan__text { max-width: 12em; padding-right: var(--fan-gap); }
   .std-fan__tile { flex-basis: 10em; }
 }
@@ -215,4 +207,5 @@
   .std-fan__text { max-width: none; padding-top: 2.5em; }
   .std-fan__tags { order: 1; flex: none; flex-flow: row wrap; gap: 0.25em; margin-top: auto; padding-top: var(--fan-gap); }
   .std-fan__tile { display: none; }
+  .std-fan__tile--photo { display: block; order: 2; flex: none; width: 100%; aspect-ratio: 2 / 1; margin: var(--fan-gap) 0 0; }
 }

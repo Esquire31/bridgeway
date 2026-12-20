@@ -12,8 +12,10 @@ export const OWNERSHIP = [
   { title: "Plain reporting at each checkpoint", text: "You see what was done, what is open and who owns it, every time a phase closes." },
 ];
 
-/* PLACEHOLDER: invented consultants. No team details have been supplied; replace every entry before launch. */
-export const PEOPLE = [
+/* PLACEHOLDER: invented consultants. No team details have been supplied; replace every entry before launch.
+   photo: a 4:5 portrait in public/, e.g. "/people/name.jpg"; without one the frame shows initials. */
+type Person = { name: string; role: string; credentials: string[]; leads: string[]; photo?: string };
+export const PEOPLE: Person[] = [
   {
     name: "Asha Menon",
     role: "Lead consultant, information security and privacy",

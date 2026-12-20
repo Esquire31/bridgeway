@@ -6,7 +6,7 @@ import { pad2 } from "@/lib/format";
    PageMotion: name, the part of the standard that asks for it, what it holds, and what the auditor checks in it. */
 export function EvidenceList({ code, items }: { code: string; items: Evidence[] }) {
   return (
-    <section className="std-fan evidence-fan" aria-labelledby="evidence-title">
+    <section className="std-fan" aria-labelledby="evidence-title">
       <MegaHead id="evidence-title" word="Evidence">
         An audit runs on records. These are four an auditor is likely to open for {code}, and what they look for in each.
       </MegaHead>

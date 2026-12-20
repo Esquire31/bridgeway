@@ -34,7 +34,7 @@
 .sample__table :is(th, td):last-child { padding-right: 0; }
 .sample__table th { padding-top: 0; font-weight: 500; color: var(--ink-soft); }
 .sample__table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.sample__table small { display: block; margin-top: 2px; font-size: 0.78rem; color: var(--ink-soft); }
+.sample__table small { display: block; margin-top: 2px; font-size: 0.875rem; color: var(--ink-soft); }
 
 .sample__fields { margin: 0; }
 .sample__fields > div { position: relative; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -55,7 +55,7 @@
   display: grid; place-items: center;
   width: 28px; height: 24px;
   background: var(--tab); color: var(--paper);
-  font-size: 0.8rem; font-weight: 600; line-height: 1;
+  font-size: 0.875rem; font-weight: 600; line-height: 1;
 }
 .sample__flag { position: absolute; top: 8px; right: calc(-1 * clamp(20px, 2.6vw, 40px) - 16px); }
 
@@ -74,7 +74,6 @@
 }
 @media (max-width: 560px) {
   .sample__tile { padding: 24px 20px; margin-inline: calc(-1 * var(--gutter)); } /* edge to edge, so the sheet keeps its width */
-  .sample__sheet { font-size: 0.8rem; }
   .sample__table :is(th, td) { padding-right: 8px; }
   .sample__fields > div { grid-template-columns: 6.5em minmax(0, 1fr); }
 }

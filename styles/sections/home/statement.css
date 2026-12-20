@@ -1,8 +1,8 @@
-/* "About us": the one-word title and the statement hold still together, centred below the header, for two and a half
-   screens of scrolling while the statement fills in letter by letter. Both sizes also follow the window height so the pair
+/* "About us": the one-word title and the statement hold still together, centred below the header, for half a
+   screen of scrolling while the statement fills in letter by letter. Both sizes also follow the window height so the pair
    fits on short screens. The hold applies only with JavaScript (.js), so without it, or with reduced motion, it is a plain
    title and paragraph. */
-.js .why__track { height: 350svh; } /* the held screen plus 250svh of scrolling */
+.js .why__track { height: 150svh; } /* the held screen plus 50svh of scrolling */
 /* On its band the held screen is the whole band: no padding, so the band's edges meet the screen's as it holds. */
 .js .why { padding: 0; }
 /* max-content rows: the title wrap hides overflow, so an auto row could be squeezed to nothing and clip the title. "safe"
@@ -15,11 +15,11 @@
 .statement {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.25rem, min(max(4.6vw, 3.8svh), 5svh), 4.8rem); /* sized by width, capped by height so it fits beside the title */
+  font-size: clamp(1.25rem, min(max(4.2vw, 3.8svh), 7.2svh), 4.8rem); /* sized by width, capped by height so it fits beside the title */
   line-height: 1.2;
   letter-spacing: 0.025em; /* room for an active letter to grow without touching its neighbours */
   word-spacing: 0.1em;
-  max-width: 24ch;
+  max-width: 36ch;
   margin: 0;
 }
 .statement .cw { white-space: nowrap; }

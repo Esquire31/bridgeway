@@ -29,9 +29,8 @@ export function StandardsStack() {
                 <p className="std-fan__text">{s.summary}</p>
                 <span className="std-fan__cta" aria-hidden="true">View standard <ArrowIcon className="std-fan__cta-arrow" /></span>
               </span>
-              <span className="std-fan__tile" aria-hidden="true">
-                {s.shortCode}
-                <img className="std-fan__photo" src={unsplashUrl(s.image)} alt="" loading="lazy" decoding="async" />
+              <span className="std-fan__tile std-fan__tile--photo" aria-hidden="true">
+                <img className="std-fan__photo" src={unsplashUrl(s.image, 720)} alt="" loading="lazy" decoding="async" />
               </span>
             </TransitionLink>
             <span className="std-fan__shade" data-fan-shade aria-hidden="true" />

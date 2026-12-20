@@ -23,7 +23,7 @@
   width: 36px; height: 36px; border-radius: 50%;
   border: 1px solid var(--line);
   display: grid; place-items: center;
-  font-family: var(--font-mono); font-size: 0.8rem;
+  font-family: var(--font-mono); font-size: 0.875rem;
   transition: background 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s var(--ease);
 }
 .contact-aside li.is-current { background: var(--paper); color: var(--ink); }
@@ -86,7 +86,7 @@
 .choice-group .choices { gap: 8px; }
 .choice-group .choice > span { padding: 11px 14px; }
 .choice__text { display: grid; gap: 2px; line-height: 1.25; }
-.choice__text small { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); }
+.choice__text small { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); }
 .group-error { color: var(--error); font-size: 0.88rem; min-height: 1.2em; margin: 12px 0 0; }
 .form-failure { margin: 16px 0 0; color: var(--error); }
 .form-failure a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
@@ -162,7 +162,7 @@
   padding-top: 28px;
 }
 .form-actions .btn--ghost { border-color: var(--line); }
-.form-note { font-size: 0.86rem; color: var(--ink-soft); margin: 0; max-width: 34ch; }
+.form-note { font-size: 0.875rem; color: var(--ink-soft); margin: 0; max-width: 34ch; }
 
 .form-done {
   display: none;
@@ -175,7 +175,7 @@
 .form-done__next li { display: grid; gap: 4px; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--line); position: relative; counter-increment: next; }
 .form-done__next li::before {
   content: counter(next); position: absolute; left: 0; top: 16px;
-  font-family: var(--font-mono); font-size: 0.75rem; color: var(--label);
+  font-family: var(--font-mono); font-size: 0.875rem; color: var(--label);
 }
 .form-done__next span { color: var(--ink-soft); }
 .form-done__sent { margin: 28px 0 12px; display: grid; gap: 8px; font-size: 0.92rem; }

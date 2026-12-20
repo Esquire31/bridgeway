@@ -16,7 +16,7 @@
 .service-path li::before { content: ""; position: absolute; left: 0; top: 0; width: 1.5px; height: 12px; background: var(--ink); }
 .service-path a { display: block; height: 100%; padding: 20px 12px 8px 0; color: var(--ink-soft); font-weight: 600; text-decoration: none; transition: color 0.3s var(--ease); }
 .service-path a:is(:hover, [aria-current]) { color: var(--ink); }
-.service-path__phase { display: block; margin-bottom: 4px; font-size: 0.8rem; font-weight: 500; color: var(--ink-soft); }
+.service-path__phase { display: block; margin-bottom: 4px; font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); }
 .service-path [aria-current]::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 1.5px; height: 44px; background: var(--ink); transform-origin: bottom; scale: 1 var(--pole, 1); }
 .service-path [aria-current]::after { content: ""; position: absolute; left: 1.5px; top: -44px; width: 30px; height: 19px; background: var(--moss); transform-origin: left; scale: var(--cloth, 1) 1; }
 
@@ -31,7 +31,7 @@
 
 @media (orientation: landscape) and (max-height: 600px) { /* sideways phones, short windows: less above the line, so it and its names stay in the first screen */
   .page-hero:has(.service-path) { padding-top: 92px; }
-  .page-hero:has(.service-path) .mega-title { font-size: min(calc((100vw - 2 * var(--edge)) * 2.2 / var(--chars)), max(4.6rem, 22svh)); }
+  .page-hero:has(.service-path) .mega-title { font-size: min(calc((100vw - 2 * var(--gutter)) * 2.2 / var(--chars)), max(4.6rem, 22svh)); }
   .service-path { margin-top: 48px; }
 }
 
