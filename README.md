@@ -103,5 +103,6 @@ styles/                  The CSS, in folders that mirror components/
 
 - **Enquiries are not delivered yet.** `/api/contact` validates each enquiry and logs its shape, without personal fields, but does not email or store it. Wire up a mail provider or CRM in `app/api/contact/route.ts`.
 - **Set the real domain** in `metadataBase` in `app/layout.tsx`. It is currently `https://bridgeway.example`.
+- **Replace the placeholder testimonials** in `content/testimonials.ts`. They are invented and show on every deployment; with the list empty, the Clients section hides itself.
 - **Legal pages are drafts** marked for review by counsel (`content/legal/`).
 - **Remove the temporary palette toggle** once a palette is chosen: delete `components/effects/PaletteToggle.tsx`, its mount and the inline palette script in `app/layout.tsx`, and `styles/base/palette-trial.css` with its import.

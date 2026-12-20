@@ -1,7 +1,7 @@
 /* What clients say after the audit: their words, who they are, and the outcome a buyer checks first.
-   PLACEHOLDER: no testimonials have been supplied. Every entry below is invented and marked placeholder: true, and the Clients
-   section shows placeholder entries in development only, so none can reach the live site. Replace each with a real, approved
-   quote (or an anonymised one) and drop its placeholder flag. */
+   PLACEHOLDER: no testimonials have been supplied. Every entry below is invented and marked placeholder: true, and they
+   show in every build, deployments included, while the site is in development. Before launch, replace each with a real,
+   approved quote (or an anonymised one) and drop its placeholder flag, or delete it: with no entries the section hides. */
 export type Testimonial = {
   quote: string;
   name: string;
