@@ -3,6 +3,7 @@ import { SampleDocuments } from "@/components/sections/services/SampleDocuments"
 import { ServiceList } from "@/components/sections/services/ServiceList";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
+import { SAMPLES } from "@/content/samples";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -24,7 +25,11 @@ export default function ServicesPage() {
 
       <ServiceList />
 
-      <SampleDocuments />
+      <SampleDocuments
+        word="Samples"
+        lead="One gap, followed through three documents. The company is invented; the documents are the kind you keep."
+        items={SAMPLES.filter((s) => s.featured)}
+      />
 
       <section className="section" style={{ paddingTop: 0 }} aria-label="Start">
         <CtaBand title={["Begin with a", <><em>readiness</em> conversation.</>]} />

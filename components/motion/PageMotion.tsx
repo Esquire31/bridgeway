@@ -180,6 +180,20 @@ export function PageMotion() {
         });
       });
 
+      // Service pages: the line runs along the path to this service's stop at a steady pace, then the flag goes up and opens
+      // (service-page.css). On screen at load, it waits for the curtain.
+      const path = document.querySelector<HTMLElement>(".service-path ol");
+      if (path) {
+        const at = Number(path.style.getPropertyValue("--at"));
+        gsap.timeline({
+          delay: path.getBoundingClientRect().top < window.innerHeight * 0.95 ? ENTER + 0.3 : 0.2,
+          scrollTrigger: { trigger: path, start: "top 95%", once: true },
+        })
+          .fromTo(path, { "--drawn": 0 }, { "--drawn": 1, duration: 0.5 + at * 0.2, ease: "power2.inOut" })
+          .fromTo(path, { "--pole": 0 }, { "--pole": 1, duration: 0.4, ease: "power3.out" }, "-=0.1")
+          .fromTo(path, { "--cloth": 0 }, { "--cloth": 1, duration: 0.6, ease: "expo.out" }, "-=0.15");
+      }
+
       // One-word section titles roll up once: the text-shadow copy, one line above, scrolls out as the word scrolls in.
       gsap.utils.toArray<HTMLElement>(".mega-title").forEach((title) => {
         gsap.from(title, { yPercent: 100, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", once: true } });

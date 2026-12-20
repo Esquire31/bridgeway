@@ -1,5 +1,5 @@
 import { MegaHead } from "@/components/sections/shared/MegaHead";
-import { SAMPLES, type SampleBlock } from "@/content/samples";
+import type { Sample, SampleBlock } from "@/content/samples";
 
 /* The tab on a sheet's edge that a note points at. Hidden from screen readers: the notes name the line they are about. */
 const Flag = ({ n }: { n?: number }) => (n ? <span className="sample__flag" aria-hidden="true">{n}</span> : null);
@@ -46,16 +46,14 @@ function Block({ block }: { block: SampleBlock }) {
   );
 }
 
-/* What a client keeps, shown rather than described: one gap followed through three sample documents. Each sheet lies on an
-   ink or moss tile (the standards tiles' contour lines); numbered tabs on its edge match the notes beside it. */
-export function SampleDocuments() {
+/* What a client keeps, shown rather than described: three documents on the services page, one on each service's own page
+   (content/samples.ts). Each sheet lies on an ink or moss tile (the standards tiles' contour lines); numbered tabs on its edge match the notes beside it. */
+export function SampleDocuments({ word, lead, items }: { word: string; lead: string; items: Sample[] }) {
   return (
     <section className="section samples" aria-labelledby="samples-title">
-      <MegaHead id="samples-title" word="Samples">
-        One gap, followed through three documents. The company is invented; the documents are the kind you keep.
-      </MegaHead>
+      <MegaHead id="samples-title" word={word}>{lead}</MegaHead>
       <div className="wrap samples__list">
-        {SAMPLES.map((s) => (
+        {items.map((s) => (
           <article className="sample" key={s.title}>
             <div className="sample__tile" data-fade-scale>
               <div className="sample__sheet">

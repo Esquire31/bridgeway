@@ -2,10 +2,6 @@
    section's full top space. */
 .svc-fan { padding-top: clamp(48px, 6vw, 96px); }
 .svc-fan .std-fan__tags { white-space: normal; } /* "Phase 02 and Phase 03" is longer than a standard's code */
-.svc-fan .std-fan__tile { text-align: center; line-height: 1.1; }
-@media (min-width: 992px) { /* the tile shows the phases here, so their column makes room for the copy; screen readers keep it */
-  .svc-fan .std-fan__tags { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-}
 @media (max-width: 991px) { /* tablets: the phase column stays and the tile goes, so the copy is not squeezed */
   .svc-fan .std-fan__tile { display: none; }
   .svc-fan .std-fan__copy { flex: 1; }
