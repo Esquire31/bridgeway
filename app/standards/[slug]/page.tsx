@@ -4,6 +4,7 @@ import { FaqSection } from "@/components/sections/home/FaqSection";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
+import { EvidenceList } from "@/components/sections/standards/EvidenceList";
 import { PhaseRoad } from "@/components/sections/standards/PhaseRoad";
 import { lowerFirst } from "@/content/home";
 import { STANDARD_PAGES, STANDARDS, standardSlug } from "@/content/standards";
@@ -49,9 +50,13 @@ export default async function StandardPage({ params }: Props) {
         items={page.covers}
       />
 
+      <EvidenceList code={s.shortCode} items={page.evidence} />
+
       <PhaseRoad
         lead={`${s.shortCode} follows the same path as every standard we prepare for. Bridgeway prepares you; an accredited certification body audits you and issues the certificate.`}
       />
+
+      <CommitSection id="gaps-title" word="Gaps" quiet lead={`Common gaps in ${s.shortCode} preparation, and what closes each one.`} items={page.gaps} />
 
       <FaqSection items={page.faqs} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(page.faqs) }} />

@@ -83,6 +83,12 @@
 }
 .std-fan__facts { list-style: none; margin: 8px 0 0; padding: 0; max-width: 21rem; }
 .std-fan__facts li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.98rem; }
+/* Two-part copy (services, a standard's evidence): the summary, with its lists beside it on wide screens. */
+@media (min-width: 992px) {
+  .std-fan__copy--split { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fan-gap); padding-right: var(--fan-gap); }
+  .std-fan__copy--split > :last-child > .std-fan__label:first-child { margin-top: 0.4em; }
+}
+.std-fan__when { margin: 8px 0 0; max-width: 21rem; font-size: 0.98rem; }
 .std-fan__text {
   margin: 0;
   max-width: 17em;
