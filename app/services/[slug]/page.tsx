@@ -6,6 +6,7 @@ import { ServiceExchange } from "@/components/sections/services/ServiceExchange"
 import { NextService, ServicePath } from "@/components/sections/services/ServicePath";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
+import { HeroPhoto } from "@/components/sections/shared/HeroPhoto";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { SAMPLES } from "@/content/samples";
 import { SERVICES } from "@/content/services";
@@ -34,12 +35,15 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <PageHero word={s.word} title={[s.headline[0], <em key="h">{s.headline[1]}</em>]}>
+      <PageHero
+        word={s.word}
+        title={[s.headline[0], <em key="h">{s.headline[1]}</em>]}
+        media={<HeroPhoto image={s.image} />}
+        under={<ServicePath current={s.slug} />}
+      >
         <p className="lead" data-hero>{s.text}</p>
         <p className="lead" data-hero>{s.when}</p>
       </PageHero>
-
-      <ServicePath current={s.slug} />
 
       <CommitSection id="steps-title" word="Steps" lead="What happens, in order, and what each step leaves you with." items={s.steps} />
 

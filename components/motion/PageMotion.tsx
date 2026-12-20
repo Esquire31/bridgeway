@@ -181,14 +181,11 @@ export function PageMotion() {
       });
 
       // Service pages: the line runs along the path to this service's stop at a steady pace, then the flag goes up and opens
-      // (service-page.css). On screen at load, it waits for the curtain.
+      // (service-page.css). It is always in the first screen, so it only waits for the curtain.
       const path = document.querySelector<HTMLElement>(".service-path ol");
       if (path) {
         const at = Number(path.style.getPropertyValue("--at"));
-        gsap.timeline({
-          delay: path.getBoundingClientRect().top < window.innerHeight * 0.95 ? ENTER + 0.3 : 0.2,
-          scrollTrigger: { trigger: path, start: "top 95%", once: true },
-        })
+        gsap.timeline({ delay: ENTER + 0.3 })
           .fromTo(path, { "--drawn": 0 }, { "--drawn": 1, duration: 0.5 + at * 0.2, ease: "power2.inOut" })
           .fromTo(path, { "--pole": 0 }, { "--pole": 1, duration: 0.4, ease: "power3.out" }, "-=0.1")
           .fromTo(path, { "--cloth": 0 }, { "--cloth": 1, duration: 0.6, ease: "expo.out" }, "-=0.15");

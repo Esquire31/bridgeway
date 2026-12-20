@@ -12,7 +12,7 @@ export const COOKIES: LegalDoc = {
       body: [
         "This site does not set cookies for analytics, advertising or tracking, and it does not show third-party advertising.",
         "The fonts used on the site are served from our own server, so your browser does not contact a font provider when you visit.",
-        "The photographs on the home page's standards list and on each standard's page are loaded from Unsplash (images.unsplash.com), which receives your IP address and browser details as part of each request.",
+        "The photographs on the home page's standards list and on each standard's and service's page are loaded from Unsplash (images.unsplash.com), which receives your IP address and browser details as part of each request.",
       ],
     },
     {

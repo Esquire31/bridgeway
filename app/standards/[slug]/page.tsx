@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
+import { HeroPhoto } from "@/components/sections/shared/HeroPhoto";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { EvidenceList } from "@/components/sections/standards/EvidenceList";
 import { PhaseRoad } from "@/components/sections/standards/PhaseRoad";
 import { lowerFirst } from "@/content/home";
-import { STANDARD_PAGES, STANDARDS, standardSlug, unsplashUrl } from "@/content/standards";
+import { STANDARD_PAGES, STANDARDS, standardSlug } from "@/content/standards";
 import { faqJsonLd } from "@/lib/jsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,17 +42,7 @@ export default async function StandardPage({ params }: Props) {
       <PageHero
         word={s.shortCode}
         title={[`${s.code},`, <em key="n">{lowerFirst(s.fullName)}.</em>]}
-        media={
-          <img
-            src={unsplashUrl(s.image, 960)}
-            srcSet={[640, 960, 1440].map((w) => `${unsplashUrl(s.image, w)} ${w}w`).join(", ")}
-            sizes="(max-width: 900px) 92vw, 45vw"
-            width={960}
-            height={720}
-            alt=""
-            fetchPriority="high"
-          />
-        }
+        media={<HeroPhoto image={s.image} />}
       >
         <p className="lead" data-hero>{s.description}</p>
         <p className="lead" data-hero>{page.who}</p>

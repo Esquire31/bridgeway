@@ -1,4 +1,6 @@
 /* The six services. Each has a row on the services page and its own page at /services/<slug>.
+   image: an Unsplash photo id (free licence) for the page's opening; see unsplashUrl in content/standards.ts. The photos show
+   hands, rooms and paper, not faces, so nobody is taken for Bridgeway's staff.
    phases: where it sits on the six-phase path (0 = after certification). word: the page's large title. headline: two lines
    under it, the second in the accent. when: the situation it suits. provide and keep follow the phases' own provide and
    checkpoint lines (content/phases.ts), so change them together.
@@ -6,6 +8,7 @@
 type Item = { title: string; text: string };
 export type Service = {
   slug: string;
+  image: string;
   title: string;
   word: string;
   headline: [string, string];
@@ -21,6 +24,7 @@ export type Service = {
 export const SERVICES: Service[] = [
   {
     slug: "gap-assessment",
+    image: "photo-1741201663493-6f032d310a7f",
     title: "ISO gap assessment",
     word: "Gap assessment",
     headline: ["Know the distance", "before you set a date."],
@@ -50,6 +54,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "build-out",
+    image: "photo-1616628188859-7a11abb6fcc9",
     title: "Management system build-out",
     word: "Build-out",
     headline: ["Written around your work,", "run by your people."],
@@ -80,6 +85,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "internal-audit",
+    image: "photo-1761558794306-466448dab4bc",
     title: "Internal audit",
     word: "Internal audit",
     headline: ["Find it first,", "with time left to fix it."],
@@ -109,6 +115,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "management-review",
+    image: "photo-1517502884422-41eaead166d4",
     title: "Management review support",
     word: "Review",
     headline: ["Leadership decides,", "and it is on record."],
@@ -137,6 +144,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "certification-audit",
+    image: "photo-1762627105132-f6ed848a23bf",
     title: "Certification body audit support",
     word: "Audit support",
     headline: ["Ready for the auditor,", "and for the questions."],
@@ -166,6 +174,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "surveillance",
+    image: "photo-1435527173128-983b87201f4d",
     title: "Surveillance support",
     word: "Surveillance",
     headline: ["After the certificate,", "a routine visit."],

@@ -23,7 +23,7 @@
 }
 .page-hero__title em { font-style: normal; color: var(--moss); }
 .page-hero__copy { display: grid; gap: 24px; }
-/* With a picture (standard pages): sentence and lead stacked on the left, the picture beside both. */
+/* With a picture (standard and service pages): sentence and lead stacked on the left, the picture beside both. */
 .page-hero__foot--media { grid-template-rows: auto 1fr; column-gap: clamp(40px, 6vw, 96px); }
 .page-hero__media { grid-column: 2; grid-row: 1 / span 2; }
 .page-hero__media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sand); }
