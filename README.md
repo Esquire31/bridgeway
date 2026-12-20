@@ -102,6 +102,7 @@ styles/                  The CSS, in folders that mirror components/
 ## Before launch
 
 - **Enquiries are not delivered yet.** `/api/contact` validates each enquiry and logs its shape, without personal fields, but does not email or store it. Wire up a mail provider or CRM in `app/api/contact/route.ts`.
+- **Let search engines in:** remove the `robots: { index: false }` line from `app/layout.tsx`. Until then no page can appear in search results.
 - **Set the real domain** in `metadataBase` in `app/layout.tsx`. It is currently `https://bridgeway.example`.
 - **Replace the placeholder testimonials** in `content/testimonials.ts`. They are invented and show on every deployment; with the list empty, the Clients section hides itself.
 - **Legal pages are drafts** marked for review by counsel (`content/legal/`).

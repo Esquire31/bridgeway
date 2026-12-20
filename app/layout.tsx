@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: { default: "Bridgeway | ISO certification preparation", template: "%s | Bridgeway" },
   description:
     "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints. Bridgeway does not certify; accredited certification bodies issue certificates.",
+  robots: { index: false }, // TEMP: keeps the unfinished site out of search results; remove at launch
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
