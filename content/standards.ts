@@ -1,6 +1,7 @@
 /* The standards Bridgeway prepares organisations for. One list feeds the home marquee and stack, the standards page and the enquiry form.
-   image: an Unsplash photo id (free licence), shown on the home stack's hover; see unsplashUrl. */
-export const unsplashUrl = (image: string) => `https://images.unsplash.com/${image}?w=560&h=420&fit=crop&q=70&auto=format`;
+   image: an Unsplash photo id (free licence), shown on the home stack's hover and on the standard's own page; see unsplashUrl. */
+export const unsplashUrl = (image: string, width = 560) =>
+  `https://images.unsplash.com/${image}?w=${width}&h=${width * 0.75}&fit=crop&q=70&auto=format`; // always 4:3
 
 export const STANDARDS = [
   { id: "27001", image: "photo-1614064641938-3bbee52942c7", code: "ISO/IEC 27001", shortCode: "ISO 27001", name: "Information security", fullName: "Information security", summary: "Risk-based controls for information across people, processes and technology.", description: "Risk-based controls that protect information across people, processes and technology." },

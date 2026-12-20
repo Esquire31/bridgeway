@@ -3,7 +3,7 @@ import type { LegalDoc } from "./types";
 export const COOKIES: LegalDoc = {
   title: "Cookie policy",
   word: "Cookies",
-  updated: "13 December 2026",
+  updated: "20 December 2026",
   draft: true,
   intro: "A cookie is a small file a website can store on your device. This page says what this site stores, and why.",
   sections: [
@@ -12,7 +12,7 @@ export const COOKIES: LegalDoc = {
       body: [
         "This site does not set cookies for analytics, advertising or tracking, and it does not show third-party advertising.",
         "The fonts used on the site are served from our own server, so your browser does not contact a font provider when you visit.",
-        "The photographs on the home page's standards list are loaded from Unsplash (images.unsplash.com), which receives your IP address and browser details as part of each request.",
+        "The photographs on the home page's standards list and on each standard's page are loaded from Unsplash (images.unsplash.com), which receives your IP address and browser details as part of each request.",
       ],
     },
     {
