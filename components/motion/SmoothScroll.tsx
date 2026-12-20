@@ -10,7 +10,9 @@ export function SmoothScroll() {
   useEffect(() => {
     if (reduceMotion()) return;
 
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    // Slowed a touch: each wheel notch moves 80% of the browser's step, and the page eases in a little longer (lerp 0.08, from
+    // Lenis's 0.1; with lerp set, Lenis ignores duration for the wheel). Touch scrolling stays native.
+    const lenis = new Lenis({ smoothWheel: true, wheelMultiplier: 0.8, lerp: 0.08 });
     lenis.on("scroll", ScrollTrigger.update);
 
     const tick = (time: number) => {
