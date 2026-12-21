@@ -67,15 +67,20 @@ export function LayeredDrawer({ open, pathname, onClose, toggle }: Props) {
     }
   }, [open]);
 
-  // While open: focus starts on the first link, Escape closes, and Tab stays within the menu and its button.
-  // On close, focus goes back to the menu button.
+  // While open: focus starts on the first link, Escape closes, and Tab stays within the menu and its button. Everything
+  // outside the header (the page, footer, skip link) is inert, so screen readers cannot wander behind the menu either; the
+  // header stays, as it shows over the menu. On close, focus goes back to the menu button.
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
+    const button = toggle.current;
+    const behind = [...document.body.children].filter(
+      (n): n is HTMLElement => n instanceof HTMLElement && !n.inert && !n.contains(root.current) && !n.contains(button),
+    );
+    behind.forEach((n) => (n.inert = true));
     const first = root.current?.querySelector<HTMLAnchorElement>("a");
     first?.focus({ preventScroll: true });
-    const button = toggle.current;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeRef.current();
       if (e.key !== "Tab" || !root.current) return;
@@ -92,6 +97,7 @@ export function LayeredDrawer({ open, pathname, onClose, toggle }: Props) {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
+      behind.forEach((n) => (n.inert = false));
       button?.focus({ preventScroll: true });
     };
   }, [open, toggle]);

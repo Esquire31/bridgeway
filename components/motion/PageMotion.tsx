@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, reduceMotion } from "@/lib/gsap";
 import { roadPath, stopY } from "@/lib/road";
 
-const ENTER = 0.75; // seconds: as the curtain's second panel clears the top (TransitionProvider)
+const ENTER = 0.75; // seconds: as the curtain's second panel clears the top (TransitionProvider); --enter in reveal.css matches
 
 /* Runs the page's motion after each page is shown. Every tween is reverted or killed when the page changes. */
 export function PageMotion() {
@@ -19,36 +19,8 @@ export function PageMotion() {
 
     const disposers: Array<() => void> = [];
     const ctx = gsap.context(() => {
-      const hero = document.querySelector<HTMLElement>(".hero");
-
-      if (hero) {
-        gsap.from(hero.querySelectorAll(".line > .inner"), {
-          yPercent: 115, duration: 1.5, stagger: 0.13, ease: "expo.out", delay: ENTER,
-        });
-        gsap.fromTo(hero.querySelectorAll("[data-hero]"), { opacity: 0, y: 24 }, {
-          opacity: 1, y: 0, duration: 1.1, stagger: 0.09, delay: ENTER + 0.6, ease: "expo.out",
-        });
-        // The one highlight in the hero: the flag behind "visible" draws in once the title has landed.
-        const flag = hero.querySelector(".hero__mark-fill");
-        if (flag) gsap.fromTo(flag, { scaleX: 0 }, { scaleX: 1, duration: 1.1, delay: ENTER + 0.9, ease: "expo.inOut" });
-        // The survey backdrop: contours fade up behind the headline.
-        gsap.fromTo(hero.querySelectorAll(".hero__contours path"), { opacity: 0 }, {
-          opacity: 1, duration: 2.2, stagger: 0.08, delay: 0.2, ease: "power2.out",
-        });
-        // The progress rail: its line draws in, then the stations land one by one.
-        gsap.fromTo(".rail__rail", { scaleX: 0 }, { scaleX: 1, duration: 1.8, delay: ENTER + 0.2, ease: "expo.inOut" });
-        gsap.fromTo(".rail__station", { scale: 0 }, {
-          scale: 1, duration: 0.7, stagger: 0.14, delay: ENTER + 0.5, ease: "back.out(2.4)", clearProps: "transform",
-        });
-      } else {
-        const lines = document.querySelectorAll(".page-hero .line > .inner");
-        if (lines.length) {
-          gsap.from(lines, { yPercent: 115, duration: 1.4, stagger: 0.12, delay: ENTER });
-          gsap.fromTo(document.querySelectorAll(".page-hero [data-hero]"), { opacity: 0, y: 24 }, {
-            opacity: 1, y: 0, duration: 1.1, stagger: 0.09, delay: ENTER + 0.4, ease: "expo.out",
-          });
-        }
-      }
+      // The opening screen (home hero, inner page heroes, the home rail) enters in CSS from first paint, not here: see
+      // hero.css, page-hero.css and section-rail.css, which time it to the curtain (page-transition.css).
 
       // Headings rise line by line as they enter.
       gsap.utils.toArray<HTMLElement>(".section .line > .inner").forEach((el) => {
@@ -238,7 +210,8 @@ export function PageMotion() {
       }
 
       // One-word section titles roll up once: the text-shadow copy, one line above, scrolls out as the word scrolls in.
-      gsap.utils.toArray<HTMLElement>(".mega-title").forEach((title) => {
+      // An inner page's own title (.page-hero) is in its opening screen, so it rises in CSS instead (page-hero.css).
+      gsap.utils.toArray<HTMLElement>(".mega-title:not(.page-hero .mega-title)").forEach((title) => {
         gsap.from(title, { yPercent: 100, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: title.parentElement, start: "top 85%", once: true } });
       });
 

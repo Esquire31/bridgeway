@@ -87,7 +87,9 @@
 .choice-group .choice > span { padding: 11px 14px; }
 .choice__text { display: grid; gap: 2px; line-height: 1.25; }
 .choice__text small { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 400; letter-spacing: -0.02em; color: var(--label); }
-.group-error { color: var(--error); font-size: 0.88rem; min-height: 1.2em; margin: 12px 0 0; }
+/* Step 1's error sits under the question (between the hint and the first family); it takes no room until it has text. */
+.group-error { color: var(--error); font-size: 0.88rem; font-weight: 600; margin: -8px 0 18px; }
+.group-error:empty { display: none; }
 .form-failure { margin: 16px 0 0; color: var(--error); }
 .form-failure a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
 /* Radio cards: round marks, one answer. */
@@ -123,6 +125,8 @@
   mask: var(--tick) center / 100% no-repeat exclude, linear-gradient(#000 0 0);
 }
 .choice input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* A missing answer: the group's cards take the error colour until one is chosen (EnquiryForm clears the error). */
+.choice input[aria-invalid="true"] + span { border-color: var(--error); }
 .choice { position: relative; display: block; }
 
 .field { display: grid; gap: 8px; margin-bottom: 20px; }

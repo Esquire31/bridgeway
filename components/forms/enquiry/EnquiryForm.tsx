@@ -88,6 +88,13 @@ export function EnquiryForm() {
     return true;
   };
 
+  // Saves on every change, and clears the message of the field just answered, so its red cards and border go with it.
+  const answered = (e: FormEvent<HTMLFormElement>) => {
+    save();
+    const name = (e.target as HTMLInputElement).name as keyof EnquiryErrors;
+    if (errors[name]) setErrors(({ [name]: _, ...rest }) => rest);
+  };
+
   const next = () => {
     if (check() && step < last) go(step + 1);
   };
@@ -178,7 +185,7 @@ export function EnquiryForm() {
   return (
     <>
       <StepsAside step={step} done={false} />
-      <form className="form-card" id="enquiry" noValidate aria-label="Enquiry form" ref={form} onSubmit={submit} onChange={() => save()}>
+      <form className="form-card" id="enquiry" noValidate aria-label="Enquiry form" ref={form} onSubmit={submit} onChange={answered}>
         <div className="progress" aria-hidden="true">
           <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
         </div>
@@ -187,6 +194,8 @@ export function EnquiryForm() {
           <fieldset className={stepClass(0)}>
             {legend(0, "Which standards are in scope?")}
             <p className="hint">Choose everything you need. You can change this later.</p>
+            {/* Under the question, not under the last card: in view when focus lands on the first box. */}
+            <p className="error group-error" id="standard-error">{errors.standard ?? ""}</p>
             {STANDARD_GROUPS.map((g) => (
               <div className="choice-group" key={g.title}>
                 <p className="choice-group__title">{g.title}</p>
@@ -206,7 +215,6 @@ export function EnquiryForm() {
                 <span><span className="choice__text">{NOT_SURE.label}<small>{NOT_SURE.code}</small></span></span>
               </label>
             </div>
-            <p className="error group-error" id="standard-error">{errors.standard ?? ""}</p>
             <div className="form-actions">
               <span />
               {proceed}

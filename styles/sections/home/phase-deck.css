@@ -33,7 +33,7 @@
 .deck__card--moss { background-color: var(--moss); }
 
 .deck__top { display: flex; flex-direction: column; gap: 14px; }
-.deck__num { font-size: 0.875rem; line-height: 1; opacity: 0.75; }
+.deck__num { font-size: 0.875rem; line-height: 1; opacity: 0.8; } /* 0.8: 4.5:1 or more on the moss cards */
 .deck__top h3 {
   font-family: var(--font-display);
   font-weight: 400;

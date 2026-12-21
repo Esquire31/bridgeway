@@ -24,13 +24,25 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const sub = useRef<HTMLParagraphElement>(null);
   const busy = useRef(false);
 
-  // Lift the curtain every time a page is shown (first load, after a link, or on back and forward).
+  // Lift the curtain every time a page is shown after a link (on back and forward it is already up and this is unseen).
+  // The first load lifts in CSS (page-transition.css); once that has run, the curtain is handed over here.
   useEffect(() => {
     const el = curtain.current;
     if (!el) return;
     if (reduceMotion()) {
       el.style.display = "none";
       return;
+    }
+    if (!el.classList.contains("is-ready")) {
+      let live = true;
+      Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+        if (!live) return;
+        el.style.display = "none";
+        el.classList.add("is-ready");
+      });
+      return () => {
+        live = false;
+      };
     }
     const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
     tl.set([panelA.current, panelB.current], { yPercent: 0 })

@@ -48,6 +48,11 @@ section[id] { scroll-margin-top: 72px; }
   background: var(--ink); transform: scale(1.15);
 }
 .rail__station:focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
+/* Entrance, with the hero's (reveal.css): the line draws in, then the stations land one by one (--i, SectionRail). */
+.js .rail__rail { animation: rail-draw 1.8s var(--ease-io) calc(var(--enter) + 0.2s) both; }
+.js .rail__station { animation: station-land 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--enter) + 0.5s + var(--i) * 0.14s) both; }
+@keyframes rail-draw { from { scale: 0 1; } }
+@keyframes station-land { from { scale: 0; } }
 .rail__station.is-first { --x: 0; }
 .rail__station.is-last { --x: 0; }
 .rail__label {

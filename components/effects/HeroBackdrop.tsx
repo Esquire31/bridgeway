@@ -16,7 +16,7 @@ export function HeroBackdrop() {
     <div className="hero__backdrop" aria-hidden="true">
       <svg className="hero__contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
         {RINGS.map((ring, i) => (
-          <path key={i} d={ring.d} className={ring.dashed ? "is-dashed" : undefined} />
+          <path key={i} d={ring.d} className={ring.dashed ? "is-dashed" : undefined} style={{ "--i": i } as React.CSSProperties} />
         ))}
       </svg>
     </div>

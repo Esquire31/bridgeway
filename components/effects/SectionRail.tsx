@@ -98,7 +98,7 @@ export function SectionRail({ withClients }: { withClients: boolean }) {
             type="button"
             key={s.id}
             className={`rail__station${i === 0 ? " is-first" : ""}${i === LAST ? " is-last" : ""}`}
-            style={{ left: `${(i / LAST) * 100}%` }}
+            style={{ left: `${(i / LAST) * 100}%`, "--i": i } as React.CSSProperties}
             aria-label={`Go to ${s.label}`}
             aria-current={active === i ? "location" : undefined}
             onClick={() => go(s.id)}
