@@ -1,8 +1,6 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
-  .std-row { grid-template-columns: 110px minmax(0, 1fr); }
-  .std-row__body { grid-column: 2; }
   .contact-grid { grid-template-columns: 1fr; }
   .contact-aside { position: static; }
 }
@@ -22,8 +20,6 @@
   .contact-grid .form-card { order: 1; }
   .contact-aside__note { order: 2; }
   .field-row { grid-template-columns: 1fr; }
-  .std-row { grid-template-columns: 1fr; gap: 12px; }
-  .std-row__body { grid-column: auto; }
 }
 
 @media (max-width: 560px) {

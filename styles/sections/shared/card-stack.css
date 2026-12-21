@@ -1,0 +1,89 @@
+/* Card stack (standards and services pages): full-screen cards that stack as you scroll, after Qwerio's services list.
+   The stacking needs scripts and motion (.js, which PageMotion removes under reduced motion); without them it is a plain
+   list of the same cards. PageMotion lifts a card taller than the screen so its bottom stays in view while it is stuck. */
+.card-stack {
+  --stack-top: clamp(112px, 18svh, 200px);
+  --stack-cols: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  --stack-gap: clamp(24px, 4vw, 72px);
+  display: grid;
+}
+/* The rail and the cards share one grid cell, so the rail sticks over the whole stack and leaves with the last card. */
+.card-stack > * { grid-area: 1 / 1; min-width: 0; }
+.card-stack__cards { list-style: none; margin: 0; padding: 0; }
+.card-stack__card {
+  position: relative;
+  display: flex; align-items: flex-start;
+  padding: var(--stack-top) var(--gutter) clamp(48px, 10svh, 120px);
+  /* Opaque, as it covers the card beneath, so it paints the pointer light (pointer-glow.css) itself: fixed, so it lines up
+     with the light behind the page. --glow-x/y come from PointerGlow and stay off screen until the pointer moves. */
+  background:
+    radial-gradient(509px circle at var(--glow-x, -999px) var(--glow-y, -999px), color-mix(in srgb, var(--blue-bright) 26%, transparent), color-mix(in srgb, var(--blue-bright) 9%, transparent) 45%, transparent 70%) fixed,
+    var(--bg);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 0;
+}
+.js .card-stack__card { position: sticky; top: 0; min-height: 100svh; }
+/* The last card covers the one before it and then leaves: as tall as its content, so no empty screen follows it. */
+.js .card-stack__card:last-child { min-height: 0; }
+/* The site's ground (reset.css), so a card reads as a fresh sheet of the same paper. It lines up with the page's own
+   grid while the card is stuck at the top. */
+.card-stack__card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  -webkit-mask: var(--ground) 0 0 / 120px 120px repeat;
+  mask: var(--ground) 0 0 / 120px 120px repeat;
+}
+.card-stack__card { isolation: isolate; }
+
+.card-stack__inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: var(--stack-cols);
+  gap: var(--stack-gap);
+  align-items: start;
+}
+
+/* The index of every item, laid in the cards' first column. Only with the stacking: without it each card stands alone. */
+.card-stack__rail { display: none; }
+.js .card-stack__rail {
+  position: sticky; top: 0; z-index: 1; align-self: start; pointer-events: none;
+  display: grid; grid-template-columns: var(--stack-cols); gap: var(--stack-gap);
+  padding: var(--stack-top) var(--gutter) 0;
+}
+.card-stack__index {
+  position: relative; list-style: none; margin: 0; padding: 0.4em 0 0 16px;
+  display: grid; gap: 0.5em; font-size: 0.875rem; line-height: 1.25; color: var(--ink-soft);
+}
+.card-stack__index li { transition: color 0.3s ease; }
+.card-stack__index .is-current { color: var(--ink); }
+/* The rail lets clicks through to the cards; only its names take them. On hover a name steps right and darkens while
+   its underline draws in (.link-u). */
+.card-stack__index a { pointer-events: auto; color: inherit; transition: color 0.3s var(--ease), translate 0.4s var(--ease); }
+.card-stack__index a:hover { color: var(--ink); translate: 4px 0; }
+/* PageMotion moves it to the item whose card is arriving, part-way between two items while cards slide. */
+.card-stack__dot { position: absolute; top: 0; left: var(--gutter); width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--moss); }
+
+.card-stack__body { display: grid; justify-items: start; grid-column: 2; }
+.card-stack__code { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: -0.02em; color: var(--label); }
+.card-stack__name {
+  margin: 0.4em 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-name);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.card-stack__text { margin: clamp(16px, 2.4svh, 28px) 0 clamp(12px, 2svh, 24px); max-width: 26em; font-size: 1.25rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
+.card-stack__photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sand); }
+
+@media (max-width: 900px) {
+  .card-stack__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+  .card-stack__body { grid-column: auto; }
+  .js .card-stack__rail { display: none; }
+}
+@media (max-width: 640px) {
+  .card-stack { --stack-top: clamp(96px, 14svh, 130px); }
+  .card-stack__inner { grid-template-columns: minmax(0, 1fr); }
+  .card-stack__photo { aspect-ratio: 2 / 1; }
+}

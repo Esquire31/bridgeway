@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 import { PageHero } from "@/components/sections/shared/PageHero";
-import { StandardsList } from "@/components/sections/standards/StandardsList";
-import { SCOPE_QUESTIONS } from "@/content/standards";
+import { CardStack } from "@/components/sections/shared/CardStack";
+import { SCOPE_QUESTIONS, STANDARDS, standardSlug } from "@/content/standards";
 
 export const metadata: Metadata = {
   title: "Standards",
-  description:
-    "The management system standards Bridgeway prepares organisations for: ISO 27001, 9001, 14001, 45001, 42001, 27701, 22301 and ISO/IEC 20000-1.",
+  // Built from the list, so a standard added there is named here too.
+  description: `The management system standards Bridgeway prepares organisations for: ${STANDARDS.map((s) => s.code).join(", ")}.`,
 };
 
 export default function StandardsPage() {
   return (
     <>
-      <PageHero word="Standards" title={["Eight standards,", <>one <em>sequence.</em></>]}>
+      <PageHero word="Standards" title={["Every standard,", <>one <em>sequence.</em></>]}>
         <p className="lead" data-hero>
           Bridgeway works across the management system standards below. Each has its own clauses and its own evidence needs. The path stays the same.
         </p>
@@ -23,7 +23,15 @@ export default function StandardsPage() {
         </p>
       </PageHero>
 
-      <StandardsList />
+      <section aria-label="Standards list">
+        <CardStack
+          heading="h2"
+          items={STANDARDS.map((s) => ({
+            id: standardSlug(s.id), code: s.code, index: s.code, name: s.fullName, text: s.description,
+            href: `/standards/${standardSlug(s.id)}`, label: s.shortCode, cta: `About ${s.shortCode}`, image: s.image,
+          }))}
+        />
+      </section>
 
       <CommitSection id="scope-title" word="Scope" quiet lead="Scope first, price second. Three questions set the boundary before we quote." items={SCOPE_QUESTIONS} />
 

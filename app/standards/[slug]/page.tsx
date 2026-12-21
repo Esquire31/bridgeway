@@ -13,7 +13,7 @@ import { faqJsonLd } from "@/lib/jsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Only the eight standards exist; any other slug is a 404.
+// Only the listed standards exist; any other slug is a 404.
 export const dynamicParams = false;
 export const generateStaticParams = () => STANDARDS.map((s) => ({ slug: standardSlug(s.id) }));
 

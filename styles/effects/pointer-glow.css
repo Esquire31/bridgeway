@@ -1,4 +1,5 @@
-/* Pointer-following glow, site-wide (PointerGlow). Sits under the page content. */
+/* Pointer-following glow, site-wide (PointerGlow). Sits under the page content. The stacking cards paint the same light
+   (card-stack.css): change the two together. */
 .pointer-glow {
   position: fixed;
   left: 0; top: 0;

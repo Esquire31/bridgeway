@@ -34,7 +34,7 @@ npm run dev        # http://localhost:3000
 | `/`                                | Hero, standards marquee, six-phase deck, standards grid, evidence, call to action |
 | `/services`                        | The six services                                                    |
 | `/services/<slug>`                 | One page per service: steps, what each side brings, a sample, questions |
-| `/standards`                       | The eight standards and how scoping works                            |
+| `/standards`                       | The standards and how scoping works                                  |
 | `/company`                         | Values and how ownership stays with the client                      |
 | `/contact`                         | Four-step enquiry form                                              |
 | `/privacy`, `/terms`, `/cookies`   | Legal pages                                                         |

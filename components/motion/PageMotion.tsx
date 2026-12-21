@@ -128,6 +128,52 @@ export function PageMotion() {
       });
       disposers.push(() => deckMm.revert());
 
+      // Stacking cards ([data-deck]: CardStack on the standards and services pages): each card sticks at the top (card-stack.css) and the next slides up over
+      // it, after Qwerio's services list. The covered card dims and lifts by an eighth of the screen as the next one arrives.
+      // Positions come from the cards' heights, not from the cards themselves, which move while stuck. A card taller than the
+      // screen sticks higher, by its overflow, so its bottom is seen before it is covered.
+      gsap.utils.toArray<HTMLElement>("[data-deck]").forEach((deck) => {
+        const cards = gsap.utils.toArray<HTMLElement>(":scope > li", deck);
+        const fit = () => cards.forEach((c) => { c.style.top = `${Math.min(0, window.innerHeight - c.offsetHeight)}px`; });
+        const at = (i: number) => cards.slice(0, i).reduce((sum, c) => sum + c.offsetHeight, 0); // card i's top within the deck
+        // The index's dot (CardStack's rail) counts how far each card has slid up over the one before: 2.4 is two cards in and
+        // the third most of the way, so the dot sits 40% of the way from the third name to the fourth. The nearest name is lit.
+        const rail = deck.parentElement!.querySelector<HTMLElement>(".card-stack__rail")!;
+        const names = gsap.utils.toArray<HTMLElement>("[data-deck-index] > li", rail);
+        const dot = rail.querySelector<HTMLElement>("[data-deck-dot]")!;
+        let deckY = 0, tops: number[] = [], lit = 0;
+        const measure = () => {
+          deckY = deck.getBoundingClientRect().top + window.scrollY;
+          tops = cards.map((_, i) => at(i));
+        };
+        const place = () => {
+          const s = window.scrollY - deckY, vh = window.innerHeight;
+          const f = tops.slice(1).reduce((sum, t) => sum + gsap.utils.clamp(0, 1, (s - t + vh) / vh), 0);
+          const lo = Math.floor(f), hi = Math.min(lo + 1, names.length - 1);
+          const centres = names.map((n) => n.parentElement!.offsetTop + n.offsetTop + n.offsetHeight / 2); // read here: the font may load late
+          dot.style.transform = `translateY(${centres[lo] + (centres[hi] - centres[lo]) * (f - lo)}px)`;
+          if (Math.round(f) !== lit) { names[lit].classList.remove("is-current"); lit = Math.round(f); names[lit].classList.add("is-current"); }
+        };
+        ScrollTrigger.create({ trigger: deck, start: "top bottom", end: "bottom top", onUpdate: place, onRefresh: () => { measure(); place(); } });
+        fit();
+        // A stuck card counts as on screen even while later cards cover it, so the browser will not scroll to a link in it:
+        // focus there brings the page back to where that card is uncovered.
+        const reveal = (e: FocusEvent) => {
+          const i = cards.findIndex((c) => c.contains(e.target as Node));
+          const y = deck.getBoundingClientRect().top + window.scrollY + at(i);
+          if (i >= 0 && window.scrollY > y + 1) window.scrollTo({ top: y });
+        };
+        deck.addEventListener("focusin", reveal);
+        ScrollTrigger.addEventListener("refreshInit", fit);
+        disposers.push(() => { ScrollTrigger.removeEventListener("refreshInit", fit); deck.removeEventListener("focusin", reveal); });
+        cards.slice(0, -1).forEach((card, i) => {
+          gsap.to(card.querySelector("[data-deck-inner]"), {
+            opacity: 0.25, y: () => -window.innerHeight / 8, ease: "none",
+            scrollTrigger: { trigger: deck, start: () => `top+=${at(i + 1)} bottom`, end: () => `top+=${at(i + 1)} top`, scrub: true, invalidateOnRefresh: true },
+          });
+        });
+      });
+
       // Fanned lists ([data-fan]), measured off the Graphic Hunters services list, which has four rows. Ours are cut into groups of
       // four and each group plays that motion as it arrives: its rows start stacked under the group's first row (lifted by their real
       // distance to it, so rows of different heights still line up; tilted −5° per step about the top-right corner, top shaded by the
