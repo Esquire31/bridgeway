@@ -24,9 +24,9 @@ export const PEOPLE: Person[] = [
   },
   {
     name: "Daniel Okafor",
-    role: "Lead consultant, quality and medical devices",
-    credentials: ["ISO 9001 Lead Auditor", "ISO 13485 Lead Auditor"],
-    leads: ["9001", "13485"],
+    role: "Lead consultant, quality",
+    credentials: ["ISO 9001 Lead Auditor"],
+    leads: ["9001"],
   },
   {
     name: "Clara Weiss",

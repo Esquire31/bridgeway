@@ -80,7 +80,7 @@ export const SERVICES: Service[] = [
     faqs: [
       { q: "How many documents does an ISO management system need?", a: "Often fewer than teams expect. Each standard names the documents and records it requires. Beyond those, you keep what your processes need to run well. Every extra document costs time, because someone has to keep it current." },
       { q: "How long does the system have to run before the audit?", a: "The ISO management system standards set no fixed period. There have to be enough records to sample, and an internal audit and a management review must have taken place. Ask your certification body what it expects to see." },
-      { q: "Can we add a second standard to a system we already have?", a: "Yes. Most ISO management system standards share one structure, so a second one can use the same document control, internal audit and management review. ISO 13485 keeps its own structure, though much of it still lines up." },
+      { q: "Can we add a second standard to a system we already have?", a: "Yes. Most ISO management system standards share one structure, so a second one can use the same document control, internal audit and management review." },
     ],
   },
   {

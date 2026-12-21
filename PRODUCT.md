@@ -16,7 +16,7 @@ Operational leaders at mid-sized companies who must achieve an ISO management-sy
 
 ## Product Purpose
 
-Bridgeway is an ISO consultancy. It prepares companies for ISO certification (27001, 9001, 14001, 45001, 42001, 27701, 22301, 13485, 20000-1 and others) through gap assessment, management system build-out, internal audit, management review and certification body audit support. Bridgeway does not certify anyone; accredited certification bodies issue certificates. Success for the website: a qualified visitor understands the path, trusts the firm, and submits the enquiry form.
+Bridgeway is an ISO consultancy. It prepares companies for ISO certification (27001, 9001, 14001, 45001, 42001, 27701, 22301, 20000-1 and others) through gap assessment, management system build-out, internal audit, management review and certification body audit support. Bridgeway does not certify anyone; accredited certification bodies issue certificates. Success for the website: a qualified visitor understands the path, trusts the firm, and submits the enquiry form.
 
 ## Positioning
 
@@ -29,7 +29,7 @@ Visitors evaluate on a laptop during working hours, often comparing two or three
 ## Capabilities and Constraints
 
 - Services: ISO gap assessment, ISMS/QMS build, internal audit, management review support, certification body audit support, surveillance support.
-- Nine standard pages plus a services hub, case studies, resources, company, contact and legal pages.
+- Eight standard pages plus a services hub, case studies, resources, company, contact and legal pages.
 - English only now; all copy must go through the i18n layer so future languages are additions, not rewrites.
 - Pricing is quote-based; no prices may appear on the site.
 - Undecided: real client names, testimonials, statistics, team bios, office addresses, domain, CRM and booking tool. These are placeholders marked `PLACEHOLDER` in content files and must not be presented as real.

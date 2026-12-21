@@ -1,6 +1,6 @@
 # Bridgeway
 
-Marketing site for Bridgeway, a consultancy that prepares companies for ISO management-system certification (ISO 27001, 9001, 14001, 45001, 42001, 27701, 22301, 13485 and ISO/IEC 20000-1).
+Marketing site for Bridgeway, a consultancy that prepares companies for ISO management-system certification (ISO 27001, 9001, 14001, 45001, 42001, 27701, 22301 and ISO/IEC 20000-1).
 
 Bridgeway does not certify organisations; accredited certification bodies issue certificates. The site's copy must never say otherwise.
 
@@ -34,7 +34,7 @@ npm run dev        # http://localhost:3000
 | `/`                                | Hero, standards marquee, six-phase deck, standards grid, evidence, call to action |
 | `/services`                        | The six services                                                    |
 | `/services/<slug>`                 | One page per service: steps, what each side brings, a sample, questions |
-| `/standards`                       | The nine standards and how scoping works                            |
+| `/standards`                       | The eight standards and how scoping works                            |
 | `/company`                         | Values and how ownership stays with the client                      |
 | `/contact`                         | Four-step enquiry form                                              |
 | `/privacy`, `/terms`, `/cookies`   | Legal pages                                                         |

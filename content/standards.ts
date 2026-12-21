@@ -11,7 +11,6 @@ export const STANDARDS = [
   { id: "42001", image: "photo-1697577418970-95d99b5a55cf", code: "ISO/IEC 42001", shortCode: "ISO 42001", name: "AI management", fullName: "AI management", summary: "Governance for the responsible development and use of AI systems.", description: "Governance for the responsible development and use of AI systems within an organisation." },
   { id: "27701", image: "photo-1713370389454-f3adbac10520", code: "ISO/IEC 27701", shortCode: "ISO 27701", name: "Privacy", fullName: "Privacy information management", summary: "Protecting personal data, on its own or alongside information security.", description: "Protecting personal data, as a system of its own or alongside information security." },
   { id: "22301", image: "photo-1780445392484-38a4852a1fd8", code: "ISO 22301", shortCode: "ISO 22301", name: "Business continuity", fullName: "Business continuity", summary: "Keeping critical services running through disruption.", description: "Planning for how critical services keep running through disruption, and how they recover." },
-  { id: "13485", image: "photo-1784864535284-fc27093e5863", code: "ISO 13485", shortCode: "ISO 13485", name: "Medical devices", fullName: "Medical device quality", summary: "Quality system requirements for designing and making medical devices.", description: "Quality system requirements for organisations that design, make or service medical devices." },
   { id: "20000-1", image: "photo-1558494949-ef010cbdcc31", code: "ISO/IEC 20000-1", shortCode: "ISO/IEC 20000-1", name: "IT service management", fullName: "IT service management", summary: "Services run to agreed quality for the people who depend on them.", description: "Services run to agreed quality for the people and organisations that depend on them." },
 ];
 
@@ -193,30 +192,6 @@ export const STANDARD_PAGES: Record<string, { who: string; covers: Item[]; evide
       { q: "What is the difference between business continuity and disaster recovery?", a: "Disaster recovery restores IT systems. Business continuity covers the whole activity, including people, sites, suppliers and systems, and how the service carries on while recovery happens." },
       { q: "How often does ISO 22301 require testing?", a: "At planned intervals and when significant changes occur. Exercises range from a desk-based walkthrough to a live test; the programme should cover your plans over time." },
       { q: "Does ISO 22301 overlap with ISO 27001?", a: "Yes. ISO 27001 includes controls for information security during disruption and ICT readiness, and both share one management system structure, so they combine well." },
-    ],
-  },
-  "13485": {
-    who: "Regulators and distributors expect it of medical device makers, and device makers ask it of contract manufacturers and critical suppliers.",
-    covers: [
-      { title: "Design and development", text: "Planning, inputs, outputs, review, verification, validation and transfer, with a design file for each device." },
-      { title: "Risk management", text: "Risk management throughout product realisation, usually applied with ISO 14971." },
-      { title: "Traceability and post-market", text: "Traceability of components and devices, complaint handling, and reporting to regulators." },
-    ],
-    evidence: [
-      { title: "Design and development file", area: "Design and development", text: "The record of each device type, from user needs to transfer into production.", checks: ["Every input traces to a verified output", "Changes were reviewed before they were made"] },
-      { title: "Risk management file", area: "Product realisation", text: "The hazards, controls and remaining risk for each device, usually built to ISO 14971.", checks: ["Controls are verified as working", "Complaints and field data feed back into it"] },
-      { title: "Validation records", area: "Production", text: "Proof that processes you cannot fully check afterwards, such as sterilisation, give the right result.", checks: ["Software used in the quality system is validated", "A change leads to a decision on revalidation"] },
-      { title: "Complaint records", area: "Measurement and improvement", text: "Each complaint, whether it was investigated and whether a regulator had to be told.", checks: ["Reporting decisions were made in time, with reasons", "Trends lead to corrective action"] },
-    ],
-    gaps: [
-      { title: "A design file written afterwards", text: "Rebuilding it at the end leaves holes between needs, tests and results. Keep it up to date as the design moves." },
-      { title: "Spreadsheets never validated", text: "Software that supports production or the quality system needs validation in proportion to its risk. That includes a spreadsheet used to release a batch." },
-      { title: "One rule for every supplier", text: "An office supplier and a sterilisation contractor carry very different risks. Set the level of control by what the part or service could do to the device." },
-    ],
-    faqs: [
-      { q: "How is ISO 13485 different from ISO 9001?", a: "ISO 13485 is based on ISO 9001 but centres on regulatory requirements and product safety rather than customer satisfaction. It asks for more documentation, validation and traceability." },
-      { q: "Is ISO 13485 required for medical device approval?", a: "In the EU, the MDR and IVDR require a quality management system, and ISO 13485 is the usual way to show one. In the US, the FDA's Quality Management System Regulation, in force since February 2026, incorporates ISO 13485 by reference." },
-      { q: "Do suppliers to medical device companies need ISO 13485?", a: "Not always, but device makers must control their suppliers, so contract manufacturers and critical component suppliers are often asked for it." },
     ],
   },
   "20000-1": {

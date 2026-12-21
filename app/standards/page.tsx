@@ -8,13 +8,13 @@ import { SCOPE_QUESTIONS } from "@/content/standards";
 export const metadata: Metadata = {
   title: "Standards",
   description:
-    "The management system standards Bridgeway prepares organisations for: ISO 27001, 9001, 14001, 45001, 42001, 27701, 22301, 13485 and ISO/IEC 20000-1.",
+    "The management system standards Bridgeway prepares organisations for: ISO 27001, 9001, 14001, 45001, 42001, 27701, 22301 and ISO/IEC 20000-1.",
 };
 
 export default function StandardsPage() {
   return (
     <>
-      <PageHero word="Standards" title={["Nine standards,", <>one <em>sequence.</em></>]}>
+      <PageHero word="Standards" title={["Eight standards,", <>one <em>sequence.</em></>]}>
         <p className="lead" data-hero>
           Bridgeway works across the management system standards below. Each has its own clauses and its own evidence needs. The path stays the same.
         </p>

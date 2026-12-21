@@ -7,7 +7,7 @@ export const STEPS = ["Standards in scope", "Your company", "Readiness and deadl
 /* Step 1's choices, named first (the code is what a customer's request quotes), grouped into families. */
 const FAMILIES: { title: string; ids: string[] }[] = [
   { title: "Information and technology", ids: ["27001", "27701", "42001", "20000-1"] },
-  { title: "Quality", ids: ["9001", "13485"] },
+  { title: "Quality", ids: ["9001"] },
   { title: "Environment, safety and continuity", ids: ["14001", "45001", "22301"] },
 ];
 export const STANDARD_GROUPS = FAMILIES.map((f) => ({
