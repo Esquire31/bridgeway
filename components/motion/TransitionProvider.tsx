@@ -44,6 +44,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         live = false;
       };
     }
+    document.documentElement.classList.remove("intro"); // the first-load logo intro is over (also after back and forward)
     const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
     tl.set([panelA.current, panelB.current], { yPercent: 0 })
       .to(label.current, { yPercent: -30, opacity: 0, duration: 0.45, ease: "power3.in" }, 0.1)
@@ -64,6 +65,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         return;
       }
       busy.current = true;
+      document.documentElement.classList.remove("intro"); // back to the ink curtain, under the header
       if (label.current) label.current.textContent = title;
       el.style.display = "grid";
       gsap

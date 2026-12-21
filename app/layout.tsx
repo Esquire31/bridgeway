@@ -25,10 +25,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
         {/* Marks the page as scripted before first paint, so hidden-before-animate states apply only with JavaScript; left off
-            under reduced motion, so nothing there ever waits for a script to show. */}
+            under reduced motion, so nothing there ever waits for a script to show. .intro plays the first-load logo intro
+            (logo-intro.css). */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')",
+            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js','intro')",
           }}
         />
         <TransitionProvider>

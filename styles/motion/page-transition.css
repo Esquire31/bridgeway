@@ -38,12 +38,13 @@
 }
 
 /* First load: the curtain is down at first paint and lifts in CSS, so the page never waits for a script to show it. The
-   timing is TransitionProvider's lift; once it has run, TransitionProvider adds .is-ready and drives later navigations. */
-.js .pt:not(.is-ready) { animation: pt-gone 0s 1.25s both; }
-.js .pt:not(.is-ready) .pt__panel--b { animation: pt-lift 0.85s var(--ease-io) 0.2s both; }
-.js .pt:not(.is-ready) .pt__panel--a { animation: pt-lift 0.95s var(--ease-io) 0.3s both; }
-.js .pt:not(.is-ready) .pt__label { animation: pt-label-out 0.45s cubic-bezier(0.55, 0.055, 0.675, 0.19) 0.1s both; }
-.js .pt:not(.is-ready) .pt__sub { animation: pt-fade-out 0.25s linear 0.1s both; }
+   timing is TransitionProvider's lift, after the logo intro (--intro, logo-intro.css); once it has run, TransitionProvider
+   adds .is-ready and drives later navigations. */
+.js .pt:not(.is-ready) { animation: pt-gone 0s calc(1.25s + var(--intro, 0s)) both; }
+.js .pt:not(.is-ready) .pt__panel--b { animation: pt-lift 0.85s var(--ease-io) calc(0.2s + var(--intro, 0s)) both; }
+.js .pt:not(.is-ready) .pt__panel--a { animation: pt-lift 0.95s var(--ease-io) calc(0.3s + var(--intro, 0s)) both; }
+.js .pt:not(.is-ready) .pt__label { animation: pt-label-out 0.45s cubic-bezier(0.55, 0.055, 0.675, 0.19) calc(0.1s + var(--intro, 0s)) both; }
+.js .pt:not(.is-ready) .pt__sub { animation: pt-fade-out 0.25s linear calc(0.1s + var(--intro, 0s)) both; }
 @keyframes pt-lift { to { translate: 0 -100%; } }
 @keyframes pt-label-out { to { opacity: 0; translate: 0 -30%; } }
 @keyframes pt-fade-out { to { opacity: 0; } }

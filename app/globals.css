@@ -10,6 +10,7 @@
 @import "../styles/layout/drawer.css";
 @import "../styles/layout/skip-link.css";
 @import "../styles/motion/page-transition.css";
+@import "../styles/motion/logo-intro.css";
 @import "../styles/sections/home/hero.css";
 @import "../styles/effects/pointer-glow.css";
 @import "../styles/effects/section-rail.css";

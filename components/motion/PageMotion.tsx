@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, reduceMotion } from "@/lib/gsap";
 import { roadPath, stopY } from "@/lib/road";
 
-const ENTER = 0.75; // seconds: as the curtain's second panel clears the top (TransitionProvider); --enter in reveal.css matches
+// Seconds until the curtain's second panel clears the top: --enter (reveal.css), longer during the first-load logo intro.
+const enter = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--enter")) || 0.75;
 
 /* Runs the page's motion after each page is shown. Every tween is reverted or killed when the page changes. */
 export function PageMotion() {
@@ -203,7 +204,7 @@ export function PageMotion() {
       const path = document.querySelector<HTMLElement>(".service-path ol");
       if (path) {
         const at = Number(path.style.getPropertyValue("--at"));
-        gsap.timeline({ delay: ENTER + 0.3 })
+        gsap.timeline({ delay: enter() + 0.3 })
           .fromTo(path, { "--drawn": 0 }, { "--drawn": 1, duration: 0.5 + at * 0.2, ease: "power2.inOut" })
           .fromTo(path, { "--pole": 0 }, { "--pole": 1, duration: 0.4, ease: "power3.out" }, "-=0.1")
           .fromTo(path, { "--cloth": 0 }, { "--cloth": 1, duration: 0.6, ease: "expo.out" }, "-=0.15");
