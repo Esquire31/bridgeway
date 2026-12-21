@@ -34,7 +34,10 @@ export function CardStack({ items, heading: Heading }: { items: StackItem[]; hea
                   {item.cta} <ArrowIcon className="text-link__arrow" />
                 </TransitionLink>
               </div>
-              <img className="card-stack__photo" src={unsplashUrl(item.image, 720)} alt="" loading="lazy" decoding="async" />
+              <div className="card-stack__media" aria-hidden="true">
+                {item.label}
+                <img className="card-stack__photo" src={unsplashUrl(item.image, 720)} alt="" loading="lazy" decoding="async" />
+              </div>
             </div>
           </li>
         ))}

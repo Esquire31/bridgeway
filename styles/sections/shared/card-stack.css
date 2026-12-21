@@ -14,11 +14,7 @@
   position: relative;
   display: flex; align-items: flex-start;
   padding: var(--stack-top) var(--gutter) clamp(48px, 10svh, 120px);
-  /* Opaque, as it covers the card beneath, so it paints the pointer light (pointer-glow.css) itself: fixed, so it lines up
-     with the light behind the page. --glow-x/y come from PointerGlow and stay off screen until the pointer moves. */
-  background:
-    radial-gradient(509px circle at var(--glow-x, -999px) var(--glow-y, -999px), color-mix(in srgb, var(--blue-bright) 26%, transparent), color-mix(in srgb, var(--blue-bright) 9%, transparent) 45%, transparent 70%) fixed,
-    var(--bg);
+  background: var(--bg); /* opaque: it covers the card beneath */
   border-top: 1px solid var(--line);
   scroll-margin-top: 0;
 }
@@ -75,7 +71,29 @@
   text-wrap: balance;
 }
 .card-stack__text { margin: clamp(16px, 2.4svh, 28px) 0 clamp(12px, 2svh, 24px); max-width: 26em; font-size: 1.25rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
-.card-stack__photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sand); }
+/* The picture frame, like the home page's standards tiles (standards-stack.css): the item's short name over contour lines,
+   alternating ink and moss, with its photograph over it. */
+.card-stack__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid; place-items: center;
+  padding: 1rem;
+  overflow: hidden;
+  background: var(--ink) repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, color-mix(in srgb, var(--paper) 12%, transparent) 22px 23px);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.8rem);
+  line-height: 1;
+  text-align: center;
+}
+.card-stack__card:nth-child(even) .card-stack__media { background-color: var(--moss); }
+.card-stack__photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* With the pointer trail (PointerGlow sets .has-trail; not on touch or under reduced motion) the photo shows only where the
+   trail is: PointerGlow sets --reveal to soft dots along the trail's recent path. Elsewhere the name shows. */
+.has-trail .card-stack__photo {
+  -webkit-mask-image: var(--reveal, linear-gradient(transparent, transparent));
+  mask-image: var(--reveal, linear-gradient(transparent, transparent));
+}
 
 @media (max-width: 900px) {
   .card-stack__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
@@ -85,5 +103,5 @@
 @media (max-width: 640px) {
   .card-stack { --stack-top: clamp(96px, 14svh, 130px); }
   .card-stack__inner { grid-template-columns: minmax(0, 1fr); }
-  .card-stack__photo { aspect-ratio: 2 / 1; }
+  .card-stack__media { aspect-ratio: 2 / 1; }
 }
