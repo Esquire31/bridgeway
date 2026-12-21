@@ -30,6 +30,7 @@ export function StandardsStack() {
                 <span className="std-fan__cta" aria-hidden="true">View standard <ArrowIcon className="std-fan__cta-arrow" /></span>
               </span>
               <span className="std-fan__tile std-fan__tile--photo" aria-hidden="true">
+                {s.shortCode}
                 <img className="std-fan__photo" src={unsplashUrl(s.image, 720)} alt="" loading="lazy" decoding="async" />
               </span>
             </TransitionLink>
