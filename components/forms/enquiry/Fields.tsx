@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { MAX_LENGTH } from "@/lib/enquiry";
+import { LabelInput } from "../LabelInput";
 
 type FieldProps = { name: string; label: string; error?: string };
 
@@ -17,11 +18,13 @@ function Field({ name, label, error, children }: FieldProps & { children: ReactN
 
 const described = (name: string, error?: string) => ({ "aria-invalid": !!error, "aria-describedby": error ? `${name}-error` : undefined });
 
-export function TextField({ type = "text", autoComplete, ...field }: FieldProps & { type?: string; autoComplete: string }) {
+/* A text box or a textarea (multiline) whose label floats in its outline (LabelInput), with the same message below. */
+export function TextField({ name, label, error, type = "text", autoComplete, multiline }: FieldProps & { type?: string; autoComplete: string; multiline?: boolean }) {
   return (
-    <Field {...field}>
-      <input id={field.name} name={field.name} type={type} autoComplete={autoComplete} maxLength={MAX_LENGTH} {...described(field.name, field.error)} />
-    </Field>
+    <div className="field" data-invalid={error ? "true" : "false"}>
+      <LabelInput id={name} name={name} label={label} type={multiline ? undefined : type} multiline={multiline} autoComplete={autoComplete} maxLength={MAX_LENGTH} {...described(name, error)} />
+      <p className="error" id={`${name}-error`}>{error ?? ""}</p>
+    </div>
   );
 }
 

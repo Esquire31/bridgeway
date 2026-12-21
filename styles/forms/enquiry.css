@@ -130,11 +130,12 @@
 .choice { position: relative; display: block; }
 
 .field { display: grid; gap: 8px; margin-bottom: 20px; }
-.field label, .field .label {
+/* direct children only: a LabelInput's label sits inside the field and styles itself */
+.field > label, .field .label {
   font-weight: 600;
   font-size: 0.95rem;
 }
-.field input, .field select, .field textarea {
+.field select {
   width: 100%;
   padding: 15px 18px;
   border-radius: var(--r-md);
@@ -143,15 +144,12 @@
   transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
   appearance: none;
 }
-.field textarea { min-height: 120px; resize: vertical; }
-.field label .optional { font-weight: 400; color: var(--ink-soft); }
-.field input:focus, .field select:focus, .field textarea:focus {
+.field select:focus {
   outline: none;
   border-color: var(--ink);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--moss) 18%, transparent);
 }
 .field .error { color: var(--error); font-size: 0.88rem; min-height: 1.2em; margin: 0; }
-.field[data-invalid="true"] input,
 .field[data-invalid="true"] select { border-color: var(--error); }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .select-wrap { position: relative; }

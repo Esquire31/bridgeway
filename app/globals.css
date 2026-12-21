@@ -34,5 +34,6 @@
 @import "../styles/sections/company/route.css";
 @import "../styles/sections/shared/legal.css";
 @import "../styles/forms/enquiry.css";
+@import "../styles/forms/label-input.css";
 @import "../styles/base/reveal.css";
 @import "../styles/responsive.css";

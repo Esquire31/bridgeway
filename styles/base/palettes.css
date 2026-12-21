@@ -68,6 +68,7 @@ html[data-palette="graphitered"] {
   --blue: var(--ink);
   --blue-bright: var(--moss);
   --label: #ee6a4f; /* the red one step lighter, so small labels hold 4.5:1 */
+  --error: #ee7a5f; /* the default #9b3b22 is 2.8:1 on a dark card; this is 7:1 */
 }
 html[data-palette="inklime"] {
   --bg: #121a15;
@@ -84,6 +85,7 @@ html[data-palette="inklime"] {
   --deep: #c6ee6a;
   --blue: var(--ink);
   --blue-bright: var(--moss);
+  --error: #ee7a5f; /* the default #9b3b22 is 2.8:1 on a dark card; this is 7:1 */
 }
 
 html:is([data-palette="graphitered"], [data-palette="inklime"]) { color-scheme: dark; }

@@ -5,7 +5,7 @@ import { TransitionLink } from "@/components/motion/TransitionLink";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { DEADLINES, INDUSTRIES, NOT_SURE, READINESS, ROLES, SIZES, STANDARD_GROUPS, STANDARD_LABEL, STEPS } from "@/content/enquiry";
 import { CONTACT_EMAIL } from "@/content/navigation";
-import { MAX_LENGTH, validateStep, type EnquiryErrors } from "@/lib/enquiry";
+import { validateStep, type EnquiryErrors } from "@/lib/enquiry";
 import { reduceMotion } from "@/lib/gsap";
 import { EnquiryDone } from "./EnquiryDone";
 import { RadioField, SelectField, TextField } from "./Fields";
@@ -257,12 +257,7 @@ export function EnquiryForm() {
               <TextField name="email" label="Work email" type="email" autoComplete="email" error={errors.email} />
             </div>
             <SelectField name="role" label="Your role" options={ROLES} error={errors.role} />
-            <div className="field">
-              <label htmlFor="message">
-                Anything we should know? <span className="optional">(optional)</span>
-              </label>
-              <textarea id="message" name="message" rows={4} maxLength={MAX_LENGTH} />
-            </div>
+            <TextField name="message" label="Anything we should know? (optional)" autoComplete="off" multiline />
             {/* Honeypot: real people never see or fill this field. */}
             <div aria-hidden="true" style={{ position: "absolute", left: "-10000px" }}>
               <label htmlFor="trap">Leave this empty</label>
