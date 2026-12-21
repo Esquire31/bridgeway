@@ -1,8 +1,0 @@
-/* Services list: the home page's standards rows (standards-stack.css). It follows the page hero, so it opens without the
-   section's full top space. */
-.svc-fan { padding-top: clamp(48px, 6vw, 96px); }
-@media (max-width: 991px) { /* tablets: the phase column stays and the tile goes, so the copy is not squeezed */
-  .svc-fan .std-fan__tile { display: none; }
-  .svc-fan .std-fan__copy { flex: 1; }
-  .svc-fan .std-fan__text { max-width: none; }
-}

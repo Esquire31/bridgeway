@@ -1,4 +1,4 @@
 /* ---------- Sections ---------- */
 
 .section { position: relative; padding: var(--section-space) 0; scroll-margin-top: 72px; }
-.section--tight { padding: clamp(80px, 10vw, 150px) 0; }
+.section--tight { padding: clamp(92px, 11.5vw, 172px) 0; }
