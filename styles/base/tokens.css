@@ -1,19 +1,20 @@
+/* Oat & oxblood. The accent tokens keep their old names (--moss, --deep): every section reads them. */
 :root {
-  --bg: #ece8df;
-  --paper: #f6f3ee;
-  --sand: #e1d9cb;
-  --taupe: #b5a993;
-  --ink: #1d1b18;
-  --ink-soft: #5a554c;
+  --bg: #ebe3d3;
+  --paper: #f8f4ec;
+  --sand: #e2d8c4;
+  --taupe: #d9ccb3;
+  --ink: #1f1a17;
+  --ink-soft: #554a42;
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
-  --night: #22211d;
-  --cream: #efe9dd;
-  --moss: #4c5c4d;
+  --night: #1f1a17;
+  --cream: #f8f4ec;
+  --moss: #6e1f24;
   --blue: var(--ink);
   --blue-bright: var(--moss);
-  --taupe-hi: #d8cdbb;
-  --moss-soft: #9aa897;
-  --deep: #4b5a4c;
+  --taupe-hi: #f1ebdf;
+  --moss-soft: #b0787b;
+  --deep: #6e1f24;
   --error: #9b3b22;
   /* Small accent labels (standard codes, tags). Follows the accent unless a palette needs a stronger colour at 0.75rem. */
   --label: var(--moss);

@@ -3,7 +3,6 @@ import { Anton, Inter_Tight } from "next/font/google";
 import { PointerGlow } from "@/components/effects/PointerGlow";
 import { PageMotion } from "@/components/motion/PageMotion";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { PaletteToggle } from "@/components/effects/PaletteToggle";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TransitionProvider } from "@/components/motion/TransitionProvider";
@@ -27,11 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {/* Marks the page as scripted before first paint, so hidden-before-animate states apply only with JavaScript; left off
             under reduced motion, so nothing there ever waits for a script to show. */}
-        {/* Also applies the palette picked in the temporary palette picker before first paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js');try{var p=localStorage.getItem('bw-palette');if(p&&p!=='neutral')d.dataset.palette=p}catch(e){}",
+            __html: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')",
           }}
         />
         <TransitionProvider>
@@ -44,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
-          <PaletteToggle />
         </TransitionProvider>
       </body>
     </html>

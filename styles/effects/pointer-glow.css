@@ -11,5 +11,3 @@
   -webkit-mask: radial-gradient(circle, #000 0.8px, rgb(0 0 0 / 0.5) 1.4px) 0 0 / 4px 4px;
   mask: radial-gradient(circle, #000 0.8px, rgb(0 0 0 / 0.5) 1.4px) 0 0 / 4px 4px;
 }
-/* TEMP with the palette picker (palettes.css): multiplying darkens, which a dark ground would hide. */
-html:is([data-palette="graphitered"], [data-palette="inklime"]) .pointer-glow { mix-blend-mode: screen; }

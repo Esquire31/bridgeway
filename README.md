@@ -50,7 +50,7 @@ app/                     Routes only: each page sets its metadata and lists its 
 components/
   layout/                SiteHeader, SiteFooter
   motion/                PageMotion (scroll and entrance animation), TransitionProvider, TransitionLink
-  effects/               CursorTrail, PointerGlow, HeroBackdrop, SectionRail, PaletteToggle
+  effects/               CursorTrail, PointerGlow, HeroBackdrop, SectionRail
   ui/                    Small building blocks: MaskedTitle, ArrowIcon, Words
   forms/enquiry/         EnquiryForm, its fields, step list and thank-you panel
   sections/
@@ -107,4 +107,3 @@ styles/                  The CSS, in folders that mirror components/
 - **Set the real domain** in `metadataBase` in `app/layout.tsx`. It is currently `https://bridgeway.example`.
 - **Replace the placeholder testimonials** in `content/testimonials.ts`. They are invented and show on every deployment; with the list empty, the Clients section hides itself.
 - **Legal pages are drafts** marked for review by counsel (`content/legal/`).
-- **Remove the temporary palette toggle** once a palette is chosen: delete `components/effects/PaletteToggle.tsx`, its mount and the inline palette script in `app/layout.tsx`, and `styles/base/palette-trial.css` with its import.

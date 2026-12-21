@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { LayeredDrawer } from "@/components/layout/LayeredDrawer";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -43,11 +44,7 @@ export function SiteHeader() {
           <span className="menu-toggle__label">{open ? "Close" : "Menu"}</span>
         </button>
         <TransitionLink className="brand" href="/" label="Home">
-          <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path className="arc" d="M3 25 Q16 -1 29 25" />
-            <circle className="dot" cx="16" cy="14" r="3.4" />
-          </svg>
-          Bridgeway
+          <BrandLogo className="brand__logo" />
         </TransitionLink>
         <TransitionLink className="btn header__cta" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
           Start a conversation

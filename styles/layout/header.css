@@ -22,17 +22,10 @@
 .header .brand { justify-self: center; }
 .header__cta { justify-self: end; }
 
-.brand {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.3rem;
-  letter-spacing: -0.02em;
-}
-.brand__mark { width: 30px; height: 30px; }
-.brand__mark .arc { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.brand__mark .dot { fill: var(--moss); }
-.brand { min-height: 44px; }
+/* The logo in two colours: the bw in the oxblood accent, the dots and the name in ink. */
+.brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+.brand__logo { display: block; height: 28px; width: auto; }
+.brand__accent { fill: var(--deep); }
 
 .header__cta { padding: 12px 20px; font-size: 0.92rem; }
 
