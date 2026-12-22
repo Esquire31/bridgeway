@@ -18,7 +18,7 @@
   transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .header.is-scrolled { box-shadow: 0 10px 40px -18px color-mix(in srgb, var(--ink) 35%, transparent); background: color-mix(in srgb, var(--paper) 90%, transparent); }
-.header .menu-toggle { justify-self: start; margin: 0; padding: 10px 18px; }
+.header .menu-toggle { justify-self: start; min-height: 44px; margin: 0; padding: 10px 18px; }
 .header .brand { justify-self: center; }
 .header__cta { justify-self: end; }
 
@@ -28,6 +28,7 @@
 .brand__accent { fill: var(--deep); }
 
 .header__cta { padding: 12px 20px; font-size: 0.92rem; }
+.header__cta-short { display: none; } /* phones: see responsive.css */
 
 /* Menu toggle: two bars that cross into a close mark when the drawer is open. */
 /* Icon only: no pill, the two bars are the whole control. The label stays for screen readers. */

@@ -58,11 +58,11 @@ export default async function ServicePage({ params }: Props) {
       <FaqSection items={s.faqs} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(s.faqs) }} />
 
+      <NextService current={s.slug} />
+
       <section className="section--tight" style={{ paddingTop: 0 }} aria-label="Start">
         <CtaBand title={["Start with", <em key="c">a conversation.</em>]} />
       </section>
-
-      <NextService current={s.slug} />
     </>
   );
 }

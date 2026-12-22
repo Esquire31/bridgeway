@@ -46,9 +46,12 @@ export function SiteHeader() {
         <TransitionLink className="brand" href="/" label="Home">
           <BrandLogo className="brand__logo" />
         </TransitionLink>
-        <TransitionLink className="btn header__cta" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>
-          Start a conversation
-        </TransitionLink>
+        {pathname !== "/contact" && (
+          <TransitionLink className="btn header__cta" href="/contact">
+            <span className="header__cta-long">Start a conversation</span>
+            <span className="header__cta-short">Contact</span>
+          </TransitionLink>
+        )}
       </header>
       <LayeredDrawer open={open} pathname={pathname} onClose={close} toggle={toggle} />
     </>

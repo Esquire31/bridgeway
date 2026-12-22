@@ -79,13 +79,15 @@ export function SectionRail({ withClients }: { withClients: boolean }) {
   }, [sections, LAST]);
 
   // A station puts its section's top at the top of the screen. Not scrollIntoView: that honours the anchor offsets that keep
-  // skipped-to content clear of the header (scroll-padding, scroll-margin), and every section opens with its own space anyway.
+  // skipped-to content clear of the header (scroll-padding, scroll-margin), and every section opens with its own space anyway,
+  // except the closing band, whose title would land under the header.
   // A pinned section (Clients) is measured by the spacer that holds its place.
   const go = (id: string) => {
     const el = document.getElementById(id);
     const box = el?.parentElement?.classList.contains("pin-spacer") ? el.parentElement : el;
     if (!box) return;
-    window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY, behavior: reduceMotion() ? "auto" : "smooth" });
+    const clear = id === "contact-cta" ? 112 : 0; // html's scroll-padding
+    window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - clear, behavior: reduceMotion() ? "auto" : "smooth" });
   };
 
   return (

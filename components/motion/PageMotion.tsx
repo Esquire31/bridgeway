@@ -224,7 +224,7 @@ export function PageMotion() {
       if (word) {
         gsap.fromTo(word.querySelectorAll(".ch > span"), { opacity: 0 }, {
           opacity: 1, duration: 1.6, stagger: 0.04, ease: "power2.out",
-          scrollTrigger: { trigger: word, start: "top 92%", once: true },
+          scrollTrigger: { trigger: word, start: "top bottom", once: true }, // it ends the page: on phones it never rises to 92%
         });
       }
       if (document.querySelector(".footer__links")) {

@@ -18,7 +18,7 @@ export function CtaBand({
           <MaskedTitle id={id} lines={title} />
         </div>
         <div className="cta-band__act">
-          <TransitionLink className="btn" href={href}>
+          <TransitionLink className="btn btn--light" href={href}>
             {label} <ArrowIcon />
           </TransitionLink>
           <p className="cta-band__reach">

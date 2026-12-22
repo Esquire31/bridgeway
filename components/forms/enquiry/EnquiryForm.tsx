@@ -6,7 +6,7 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { DEADLINES, INDUSTRIES, NOT_SURE, READINESS, ROLES, SIZES, STANDARD_GROUPS, STANDARD_LABEL, STEPS } from "@/content/enquiry";
 import { CONTACT_EMAIL } from "@/content/navigation";
 import { validateStep, type EnquiryErrors } from "@/lib/enquiry";
-import { reduceMotion } from "@/lib/gsap";
+import { reduceMotion, ScrollTrigger } from "@/lib/gsap";
 import { EnquiryDone } from "./EnquiryDone";
 import { RadioField, SelectField, TextField } from "./Fields";
 import { StepsAside } from "./StepsAside";
@@ -60,6 +60,7 @@ export function EnquiryForm() {
 
   // After a step change: bring the card's top into view below the fixed header, then move focus to the new question.
   useEffect(() => {
+    ScrollTrigger.refresh(); // steps differ in height, which moves the footer and its reveals
     if (!moveFocus.current) return;
     moveFocus.current = false;
     const card = form.current;

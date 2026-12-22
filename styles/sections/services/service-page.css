@@ -43,7 +43,7 @@
 }
 
 /* The way on: the next service in large type under a pale stretch of the line, which fills in dark on hover. */
-.service-next { padding-bottom: clamp(56px, 7vw, 112px); }
+.service-next { padding-bottom: var(--section-space); }
 .service-next a { position: relative; display: block; padding-top: 20px; border-top: 2px solid var(--line); color: var(--ink); text-decoration: none; }
 .service-next a::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--ink); transform-origin: left; scale: 0 1; transition: scale 0.6s var(--ease); }
 .service-next__label { display: block; color: var(--ink-soft); font-weight: 500; }

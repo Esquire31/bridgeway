@@ -39,7 +39,7 @@
   background: var(--blue-bright);
   transform-origin: left center;
 }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 20px clamp(32px, 5vw, 80px); align-items: center; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 20px clamp(32px, 5vw, 80px); align-items: center; justify-content: space-between; } /* the button ends on the band's right edge */
 .hero__lead { max-width: 60ch; color: var(--ink); }
 
 /* Survey backdrop: contour lines drift slowly behind the headline. */

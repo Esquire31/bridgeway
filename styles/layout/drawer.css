@@ -59,7 +59,7 @@
 .drawer__contact a { display: inline-flex; align-items: center; min-height: 44px; transition: color 0.4s var(--ease); }
 .drawer__contact a:hover,
 .drawer__contact a:focus-visible { color: var(--paper); }
-/* The header (above the drawer) shows its own "Start a conversation" above 560px; see responsive.css. Show this one only when it is hidden. */
+/* The header (above the drawer) shows its own "Start a conversation" above 560px. Phones get this one, within thumb reach. */
 @media (width > 560px) {
   .drawer__aside .btn { display: none; }
 }

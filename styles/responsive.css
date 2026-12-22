@@ -21,9 +21,15 @@
 }
 
 @media (max-width: 560px) {
-  .header { padding-left: 16px; }
-  .header__cta { display: none; }
-  .hero__actions .btn { width: 100%; justify-content: space-between; }
+  /* Menu, logo and a short "Contact" button, sized so the logo stays centred down to 360px. */
+  .header { gap: 8px; }
+  .header .menu-toggle { padding: 10px 13px; }
+  .brand__logo { height: 26px; }
+  .header__cta { padding: 12px 14px; font-size: 0.875rem; }
+  .header__cta-long { display: none; }
+  .header__cta-short { display: inline; }
+  /* One rule on phones: a page's main buttons fill the width, arrow at the far end (the menu's too: drawer.css). */
+  :is(.hero__actions, .page-hero__actions, .cta-band__act) .btn { width: 100%; justify-content: space-between; }
   /* Enquiry form, compact for phones: a tighter card, a smaller question, Back and Continue side by side, and the
      standards as one-line rows (name, code, box) in a single column. */
   .form-card { padding: 20px 18px; }

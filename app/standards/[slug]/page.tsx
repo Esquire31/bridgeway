@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { TransitionLink } from "@/components/motion/TransitionLink";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { CommitSection } from "@/components/sections/shared/CommitSection";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
@@ -7,6 +8,7 @@ import { HeroPhoto } from "@/components/sections/shared/HeroPhoto";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { EvidenceList } from "@/components/sections/standards/EvidenceList";
 import { PhaseRoad } from "@/components/sections/standards/PhaseRoad";
+import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { lowerFirst } from "@/content/home";
 import { STANDARD_PAGES, STANDARDS, standardSlug } from "@/content/standards";
 import { faqJsonLd } from "@/lib/jsonLd";
@@ -36,6 +38,7 @@ export default async function StandardPage({ params }: Props) {
   const s = await findStandard(params);
   if (!s) notFound();
   const page = STANDARD_PAGES[s.id];
+  const discuss = { label: `Discuss ${s.shortCode}`, href: `/contact?standard=${s.id}` };
 
   return (
     <>
@@ -46,6 +49,11 @@ export default async function StandardPage({ params }: Props) {
       >
         <p className="lead" data-hero>{s.description}</p>
         <p className="lead" data-hero>{page.who}</p>
+        <div className="page-hero__actions" data-hero>
+          <TransitionLink className="btn" href={discuss.href}>
+            {discuss.label} <ArrowIcon />
+          </TransitionLink>
+        </div>
       </PageHero>
 
       <CommitSection
@@ -67,7 +75,7 @@ export default async function StandardPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd(page.faqs) }} />
 
       <section className="section--tight" style={{ paddingTop: 0 }} aria-label="Start">
-        <CtaBand title={["Preparing for", <em key="c">{s.shortCode}?</em>]} label={`Discuss ${s.shortCode}`} href={`/contact?standard=${s.id}`} />
+        <CtaBand title={["Preparing for", <em key="c">{s.shortCode}?</em>]} {...discuss} />
       </section>
     </>
   );

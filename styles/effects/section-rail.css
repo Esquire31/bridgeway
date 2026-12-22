@@ -73,6 +73,11 @@ section[id] { scroll-margin-top: 72px; }
   opacity: 1; transform: translate(var(--x), 0);
 }
 
+/* Short laptop windows: the hero fills the screen, so the rail would sit on its button. */
+@media (max-height: 719px) and (min-width: 561px) {
+  .rail { display: none; }
+}
+
 /* Phones: a bare progress line with its stations; no labels, and a shorter band so it covers less of the page. */
 @media (max-width: 560px) {
   .rail { height: 56px; background: none; }
