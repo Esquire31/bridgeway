@@ -44,15 +44,34 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         live = false;
       };
     }
-    document.documentElement.classList.remove("intro"); // the first-load logo intro is over (also after back and forward)
-    const tl = gsap.timeline({ defaults: { ease: "expo.inOut" } });
+    const root = document.documentElement;
+    root.classList.remove("intro"); // the first-load logo intro is over (also after back and forward)
+    const covered = el.style.display !== "none"; // not after back and forward, where nothing hides the page
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.inOut" } });
     tl.set([panelA.current, panelB.current], { yPercent: 0 })
       .to(label.current, { yPercent: -30, opacity: 0, duration: 0.45, ease: "power3.in" }, 0.1)
       .to(sub.current, { opacity: 0, duration: 0.25 }, 0.1)
       .to(panelB.current, { yPercent: -100, duration: 0.85 }, 0.2)
       .to(panelA.current, { yPercent: -100, duration: 0.95 }, 0.3)
       .set(el, { display: "none" });
+    // Hold the curtain, and the page's opening behind it, for the opening photo: a second at most.
+    const photo = document.querySelector<HTMLImageElement>('img[fetchpriority="high"]');
+    const lift = () => {
+      root.classList.remove("is-held");
+      tl.play();
+    };
+    let limit: ReturnType<typeof setTimeout> | undefined;
+    if (covered && photo && !photo.complete) {
+      root.classList.add("is-held");
+      photo.addEventListener("load", lift);
+      photo.addEventListener("error", lift);
+      limit = setTimeout(lift, 1000);
+    } else lift();
     return () => {
+      clearTimeout(limit);
+      photo?.removeEventListener("load", lift);
+      photo?.removeEventListener("error", lift);
+      root.classList.remove("is-held");
       tl.kill();
     };
   }, [pathname]);
@@ -65,7 +84,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         return;
       }
       busy.current = true;
-      document.documentElement.classList.remove("intro"); // back to the ink curtain, under the header
+      document.documentElement.classList.remove("intro", "is-waiting", "is-held"); // the curtain covers the header again
       if (label.current) label.current.textContent = title;
       el.style.display = "grid";
       gsap

@@ -62,7 +62,7 @@
    "path." line: 2.5em clears the word (about 1.95em in Anton) and leaves room for the last name. */
 .hero__route {
   --baseline: calc(64 / 220 * 100%); /* the line's height in the SVG's 1440×220 box (Hero.tsx) */
-  --route-delay: 1.8s; --survey: 8s;
+  --route-delay: calc(1.8s + var(--intro, 0s)); --survey: 8s;
   position: absolute; left: 0; right: 2.5em; bottom: -0.6em;
   height: 1.55em; margin: 0;
   font-size: min(5.6rem, 9cqi);
@@ -100,7 +100,7 @@
    winds up behind itself into the goal before setting out again, so the loop never blinks; each station pings as the
    line reaches it (--f: the station's share of the path's length). The flags go up in order and their names appear.
    Under reduced motion (no .js) the line simply sits drawn over the plan. */
-.js .hero__route::before { opacity: 0; animation: graduate 0.8s var(--ease) 3.3s forwards; }
+.js .hero__route::before { opacity: 0; animation: graduate 0.8s var(--ease) calc(3.3s + var(--intro, 0s)) forwards; }
 .js .hero__route-plan { opacity: 0; animation: plan-in 0.9s var(--ease) calc(var(--route-delay) - 0.5s) forwards, plan-flow 1.1s linear infinite; }
 .js .hero__route-line {
   stroke-dasharray: 1 1; stroke-dashoffset: 1; /* one dash the path's length, then as long a gap */
@@ -111,8 +111,8 @@
   border: 1.5px solid var(--ink); opacity: 0; pointer-events: none;
 }
 .js .hero__route li::after { animation: station-ping var(--survey) var(--ease) infinite; animation-delay: calc(var(--route-delay) + var(--survey) * 0.62 * var(--f)); }
-.js .hero__flag { scale: 1 0; animation: flag-up 0.8s var(--ease) forwards; animation-delay: calc(2.2s + var(--i) * 0.24s); }
-.js .hero__station { opacity: 0; animation: tag-in 0.6s var(--ease) forwards; animation-delay: calc(2.5s + var(--i) * 0.24s); }
+.js .hero__flag { scale: 1 0; animation: flag-up 0.8s var(--ease) forwards; animation-delay: calc(2.2s + var(--intro, 0s) + var(--i) * 0.24s); }
+.js .hero__station { opacity: 0; animation: tag-in 0.6s var(--ease) forwards; animation-delay: calc(2.5s + var(--intro, 0s) + var(--i) * 0.24s); }
 @keyframes graduate { to { opacity: 0.3; } }
 @keyframes plan-in { to { opacity: 0.55; } }
 @keyframes plan-flow { to { stroke-dashoffset: -18; } }
@@ -152,6 +152,6 @@
 .js .hero__mark-fill { animation: mark-draw 1.1s var(--ease-io) calc(var(--enter) + 0.9s) both; }
 .js .hero__route[data-hero] { animation: rise-in 1.1s var(--ease) calc(var(--enter) + 0.6s) both; }
 .js .hero__actions[data-hero] { animation: rise-in 1.1s var(--ease) calc(var(--enter) + 0.69s) both; }
-.js .hero__contours path { animation: contour-in 2.2s cubic-bezier(0.33, 1, 0.68, 1) calc(0.2s + var(--i) * 0.08s) both; }
+.js .hero__contours path { animation: contour-in 2.2s cubic-bezier(0.33, 1, 0.68, 1) calc(0.2s + var(--intro, 0s) + var(--i) * 0.08s) both; }
 @keyframes mark-draw { from { scale: 0 1; } }
 @keyframes contour-in { from { opacity: 0; } }

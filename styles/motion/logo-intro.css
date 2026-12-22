@@ -6,7 +6,7 @@
    else on the first load (the curtain lift, the opening screen) waits --intro longer. */
 :root.intro {
   --intro: 1.65s;
-  --enter: 2.4s; /* reveal.css's 0.75s + --intro, written out: PageMotion reads it as a number */
+  --enter: calc(0.75s + var(--intro)); /* reveal.css's own, after the intro */
   --brand-y: 51px; /* the logo's centre, from the top of the screen, in the header */
   --intro-scale: 3.4;
 }
@@ -32,15 +32,19 @@
 @keyframes intro-ink { from { color: var(--paper); } }
 @keyframes intro-accent { from { fill: var(--moss-soft); } }
 
-/* The drawing: the b and the w bounce up, the rider circles the bw once (eased; keyframes generated from a circle round the
-   bw, centre 120,120, radius 162 in the logo's 256 grid) and drops onto its tower, and the letters of the name bounce up one
+/* The drawing: the b and the w bounce up, the rider circles the bw (centre 120,120, radius 162 in
+   the logo's 256 grid) and drops onto its tower, and the letters of the name bounce up one
    after another behind it once it has swung past. The orbit runs outside the logo's box, hence overflow: visible. */
 .intro .brand__logo { overflow: visible; }
 .intro .brand__logo :is(path, circle) { transform-box: fill-box; transform-origin: 50% 100%; }
 .intro .brand__b { animation: intro-bounce 0.7s var(--bounce) 0s both, intro-accent 0.45s var(--ease) 2.3s both; }
 .intro .brand__w { animation: intro-bounce 0.7s var(--bounce) 0.15s both, intro-accent 0.45s var(--ease) 2.3s both; }
 .intro .brand__name path { animation: intro-bounce 0.6s var(--bounce) calc(0.85s + var(--i) * 0.045s) both; }
-.intro .brand__rider { animation: intro-orbit 1.15s linear 0.55s both; }
+.intro .brand__logo .brand__rider {
+  transform-origin: -50px 28px;
+  /* The orbit is listed after the drop, so the drop only shows once the last lap is over. */
+  animation: intro-drop 0.37s cubic-bezier(0.34, 1.56, 0.64, 1) 1.33s both, intro-orbit 0.71s cubic-bezier(0.37, 0, 0.63, 1) 0.62s backwards, intro-fade 0.05s 0.62s both;
+}
 /* Up from below, past its place, back under it, and settles: each step eases out. */
 .intro .brand__logo { --bounce: cubic-bezier(0.33, 1, 0.68, 1); }
 @keyframes intro-bounce {
@@ -50,44 +54,17 @@
   86% { transform: translateY(-2%); }
   100% { transform: none; }
 }
+/* Both start or end straight above the tower; the origin is the circle's centre, from the dot's own box. */
 @keyframes intro-orbit {
-  0% { transform: translate(0.0px, -135.9px); opacity: 0; }
-  1.89% { transform: translate(1.8px, -135.1px); }
-  3.78% { transform: translate(7.0px, -132.6px); }
-  4% { opacity: 1; }
-  5.67% { transform: translate(15.4px, -128.0px); }
-  7.56% { transform: translate(26.7px, -120.9px); }
-  9.44% { transform: translate(40.1px, -110.4px); }
-  11.33% { transform: translate(54.7px, -96.1px); }
-  13.22% { transform: translate(69.2px, -77.2px); }
-  15.11% { transform: translate(82.2px, -53.5px); }
-  17% { transform: translate(91.7px, -25.1px); }
-  18.89% { transform: translate(95.9px, 7.3px); }
-  20.78% { transform: translate(93.1px, 42.4px); }
-  22.67% { transform: translate(81.9px, 78.0px); }
-  24.56% { transform: translate(61.7px, 111.7px); }
-  26.44% { transform: translate(32.7px, 140.5px); }
-  28.33% { transform: translate(-3.9px, 161.6px); }
-  30.22% { transform: translate(-45.7px, 172.7px); }
-  32.11% { transform: translate(-89.5px, 172.3px); }
-  34% { transform: translate(-132.0px, 159.9px); }
-  35.89% { transform: translate(-169.5px, 136.6px); }
-  37.78% { transform: translate(-199.2px, 104.2px); }
-  39.67% { transform: translate(-218.8px, 65.7px); }
-  41.56% { transform: translate(-227.5px, 24.4px); }
-  43.44% { transform: translate(-225.5px, -16.4px); }
-  45.33% { transform: translate(-213.9px, -54.0px); }
-  47.22% { transform: translate(-194.9px, -86.1px); }
-  49.11% { transform: translate(-170.7px, -111.6px); }
-  51% { transform: translate(-143.7px, -130.1px); }
-  52.89% { transform: translate(-116.2px, -142.0px); }
-  54.78% { transform: translate(-90.0px, -148.2px); }
-  56.67% { transform: translate(-66.2px, -150.0px); }
-  58.56% { transform: translate(-45.8px, -148.7px); }
-  60.44% { transform: translate(-29.0px, -145.7px); }
-  62.33% { transform: translate(-16.2px, -142.2px); }
-  64.22% { transform: translate(-7.1px, -138.9px); }
-  66.11% { transform: translate(-1.8px, -136.7px); }
-  68% { transform: translate(0.0px, -135.9px); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
-  100% { transform: none; }
+  from { transform: rotate(0deg) translateY(-136px); }
+  to { transform: rotate(360deg) translateY(-136px); }
 }
+@keyframes intro-drop { from { transform: translateY(-136px); } }
+
+/* While the page loads: the first-paint script (app/layout.tsx) sets .is-waiting, so the dot keeps circling, and checks after
+   every lap. Until the fonts and the opening photo are in, .is-held stops every other animation where it stands, the curtain's
+   included; then the dot lands and it all carries on. Page transitions hold the opening screen the same way. */
+.intro.is-waiting .brand__logo .brand__rider { animation-iteration-count: 1, infinite, 1; }
+.is-held *, .is-held *::before, .is-held *::after { animation-play-state: paused !important; }
+.is-held .brand__name path { animation-play-state: running !important; } /* the last letters finish their bounce */
+.is-held .brand__rider { animation-play-state: paused, running, running !important; }

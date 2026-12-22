@@ -49,7 +49,7 @@
 
 /* Entrance (reveal.css): the page's word rolls up as the curtain starts to lift, then the sentence rises line by line and
    the picture fades up. */
-.js .page-hero .mega-title { animation: rise-word 1.4s var(--ease) 0.3s both; }
+.js .page-hero .mega-title { animation: rise-word 1.4s var(--ease) calc(0.3s + var(--intro, 0s)) both; }
 .js .page-hero .line > .inner { animation: rise-line 1.4s var(--ease) var(--enter) both; }
 .js .page-hero .line:nth-child(2) > .inner { animation-delay: calc(var(--enter) + 0.12s); }
 .js .page-hero .line:nth-child(3) > .inner { animation-delay: calc(var(--enter) + 0.24s); }

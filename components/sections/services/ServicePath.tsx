@@ -5,7 +5,7 @@ import { SERVICES } from "@/content/services";
 import { pad2 } from "@/lib/format";
 
 /* The six services as stations on the hero's measured line, this page's one flagged in the accent. It shows where the service
-   sits on the path and links to the others; phones show the phase numbers only. PageMotion draws the line up to the flag, then raises it (--at: its index). */
+   sits on the path and links to the others; phones show the phase numbers only. service-page.css draws the line up to the flag, then raises it (--at: its index). */
 export function ServicePath({ current }: { current: string }) {
   return (
     <nav className="wrap service-path" aria-label="Services, in order">
