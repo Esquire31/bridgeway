@@ -8,10 +8,13 @@ import { pad2 } from "@/lib/format";
 /* One quote at a time, picked by numbered tabs (the ARIA tabs pattern: arrow keys, Home and End move between them). Every panel
    sits in the same grid cell and only the selected one is visible, so switching crossfades in place and the height never
    jumps; hidden panels are inert and out of the accessibility tree. One quote needs no tabs.
-   On wide screens the band pins when it reaches the top and the scroll steps through the quotes: each quote holds a share of
+   The band pins and the scroll steps through the quotes: on wide screens when it reaches the top, on upright phones and
+   tablets once its heading has scrolled by and the tabs and quote sit whole below the header. Each quote holds a share of
    the pinned distance, and its tab's underline fills (--fill) across that share. A tab click or key jumps the scroll to that
-   quote's share, which is invisible while pinned, so scroll and selection never disagree. Phones and reduced motion keep plain
-   tabs: a band taller than a phone screen should never trap the reader. */
+   quote's share, which is invisible while pinned, so scroll and selection never disagree. Reduced motion, and
+   screens too short to show a whole quote, keep plain tabs: a pinned quote must never be cut off. */
+const HEADER = 93; // the fixed header's foot, and a little air
+
 export function QuoteTabs({ items }: { items: Testimonial[] }) {
   const [active, setActive] = useState(0);
   const base = useId();
@@ -23,13 +26,24 @@ export function QuoteTabs({ items }: { items: Testimonial[] }) {
   // A layout effect, so leaving the page unpins (unwraps ScrollTrigger's pin spacer) before React removes the section: a
   // plain effect's cleanup runs after, and React's removeChild then finds the section inside the spacer and throws.
   useLayoutEffect(() => {
-    const band = root.current?.closest<HTMLElement>(".clients");
-    if (!band || n < 2 || reduceMotion()) return;
+    const quotes = root.current;
+    const band = quotes?.closest<HTMLElement>(".clients");
+    if (!quotes || !band || n < 2 || reduceMotion()) return;
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 901px)", () => {
+    mm.add({ wide: "(min-width: 901px)", upright: "(max-width: 900px) and (orientation: portrait)" }, ({ conditions }) => {
+      const wide = Boolean(conditions?.wide);
+      const spare = () => window.innerHeight - HEADER - quotes.offsetHeight;
+      if (!wide && spare() < 0) return;
+      // How far the band scrolls past the top before it pins: until the quotes are centred below the header, but never so
+      // far that the band's foot leaves the screen's. From layout sizes, as the quotes' reveal still moves them.
+      const past = () => {
+        if (wide) return 0;
+        const quotesTop = band.offsetHeight - parseFloat(getComputedStyle(band).paddingBottom) - quotes.offsetHeight;
+        return Math.max(0, Math.min(band.offsetHeight - window.innerHeight, quotesTop - HEADER - spare() / 2));
+      };
       pin.current = ScrollTrigger.create({
         trigger: band,
-        start: "top top",
+        start: () => `top+=${past()} top`,
         end: () => `+=${window.innerHeight * 0.6 * n}`,
         pin: true,
         refreshPriority: 1, // its spacer moves everything below, so it measures before the triggers there

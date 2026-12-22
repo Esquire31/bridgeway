@@ -1,9 +1,9 @@
 /* Clients (ClientsSection, QuoteTabs): the phases' pinned layout (phase-deck.css) on the home page's moss band (band.css),
    sized to about a screen. */
 .clients .deck-layout { align-items: center; }
-/* Wide screens: QuoteTabs pins the band at the top while the scroll steps through the quotes, so it fills the screen. */
-@media (min-width: 901px) {
-  .clients { min-height: 100svh; display: grid; align-content: center; }
+/* Where QuoteTabs pins the band while the scroll steps through the quotes, it fills the screen. */
+@media (min-width: 901px), (orientation: portrait) {
+  .clients { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
 }
 
 /* Tabs: numbered, with the standard, over a faint track. The paper underline fills to --fill: the selected tab's is full, and
@@ -96,4 +96,10 @@
 
 @media (max-width: 900px) {
   .quote__tags { justify-items: start; text-align: left; }
+}
+/* Phones: the tabs on one line and a tighter card, so tabs and quote fit the screen together while pinned. */
+@media (max-width: 560px) {
+  .quotes__tabs { gap: 4px 14px; margin-bottom: 14px; }
+  .quotes__tab { min-height: 44px; gap: 5px; font-size: 0.875rem; }
+  .quote { padding: 24px; }
 }
