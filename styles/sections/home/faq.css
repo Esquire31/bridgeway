@@ -19,7 +19,7 @@
 .faq { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 
 /* Avatars: round profile marks at the foot of each bubble, as in a chat. The visitor is a person glyph on sand, Bridgeway
-   is the header's arc-and-dot mark on ink. */
+   is the small logo (the b and its dot) on ink. */
 .faq__avatar {
   flex: none; display: grid; place-items: center;
   width: 40px; height: 40px; border-radius: 50%;
@@ -31,10 +31,8 @@
 .faq__q-wrap .faq__avatar { opacity: 0; scale: 0.7; transition: opacity 0.3s var(--ease), scale 0.4s var(--ease); }
 .faq__item:hover .faq__avatar { opacity: 0.45; scale: 0.9; }
 .is-open .faq__q-wrap .faq__avatar { opacity: 1; scale: 1; }
-.faq__avatar--you svg { fill: currentColor; }
+.faq__avatar svg { fill: currentColor; }
 .faq__avatar--us { background: var(--ink); color: var(--paper); }
-.faq__avatar--us path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
-.faq__avatar--us circle { fill: currentColor; } /* the accent dot disappears on ink in most palettes */
 
 /* The visitor's question: a sand bubble whose bottom-left corner turns square toward the avatar, as a message's tail. */
 .faq__q-wrap { margin: 0; font: inherit; display: flex; align-items: flex-end; gap: 10px; }
@@ -72,7 +70,7 @@
 
 /* The answer opens to its own height (grid rows 0fr to 1fr), then Bridgeway's reply rises in from its avatar: an ink bubble,
    right-aligned, its bottom-right corner square toward the mark. */
-.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease); }
 .is-open .faq__a { grid-template-rows: 1fr; }
 .faq__a-inner { overflow: hidden; min-height: 0; }
 .faq__reply-row {
@@ -86,11 +84,10 @@
   color: var(--paper);
   transform-origin: 100% 100%;
   opacity: 0; scale: 0.94; translate: 0 10px;
-  transition: opacity 0.3s var(--ease), scale 0.5s var(--ease), translate 0.5s var(--ease);
+  transition: opacity 0.2s var(--ease), scale 0.35s var(--ease), translate 0.35s var(--ease);
 }
-.faq__reply-row .faq__avatar { opacity: 0; scale: 0.6; transition: opacity 0.3s var(--ease), scale 0.45s var(--ease); }
-.is-open .faq__reply, .is-open .faq__reply-row .faq__avatar { opacity: 1; scale: 1; translate: 0 0; transition-delay: 0.12s; }
-.is-open .faq__reply-row .faq__avatar { transition-delay: 0.05s; }
+.faq__reply-row .faq__avatar { opacity: 0; scale: 0.6; transition: opacity 0.2s var(--ease), scale 0.35s var(--ease); }
+.is-open .faq__reply, .is-open .faq__reply-row .faq__avatar { opacity: 1; scale: 1; translate: 0 0; }
 .faq__from {
   display: block; margin-bottom: 6px;
   font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
@@ -113,8 +110,8 @@
   pointer-events: none;
 }
 .faq__typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--paper); }
-.faq.is-typing .faq__item:first-child .faq__reply { opacity: 0; scale: 0.94; translate: 0 10px; transition-delay: 0s; }
-.faq.is-typing .faq__item:first-child .faq__reply-row .faq__avatar { opacity: 0; scale: 0.6; transition-delay: 0s; }
+.faq.is-typing .faq__item:first-child .faq__reply { opacity: 0; scale: 0.94; translate: 0 10px; }
+.faq.is-typing .faq__item:first-child .faq__reply-row .faq__avatar { opacity: 0; scale: 0.6; }
 .faq.is-typing-dots .faq__item:first-child .faq__reply-row .faq__avatar { opacity: 1; scale: 1; }
 .faq.is-typing-dots .faq__typing { opacity: 1; scale: 1; }
 .faq.is-typing-dots .faq__typing i { animation: faq-typing 0.9s var(--ease) infinite; }

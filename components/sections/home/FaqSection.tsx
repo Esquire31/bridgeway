@@ -27,10 +27,10 @@ export function FaqSection({ items = FAQS }: { items?: { q: string; a: string }[
     });
   }, [open, closing]);
 
-  // The fold takes 0.6s (faq.css); a timer, not transitionend, so a fold the browser skips still ends.
+  // The fold takes 0.35s (faq.css); a timer, not transitionend, so a fold the browser skips still ends.
   useEffect(() => {
     if (closing < 0) return;
-    const t = setTimeout(() => setClosing(-1), 650);
+    const t = setTimeout(() => setClosing(-1), 400);
     return () => clearTimeout(t);
   }, [closing]);
 
@@ -99,7 +99,8 @@ export function FaqSection({ items = FAQS }: { items?: { q: string; a: string }[
                         <span className="faq__typing" aria-hidden="true"><i /><i /><i /></span>
                       )}
                       <span className="faq__avatar faq__avatar--us" aria-hidden="true">
-                        <svg viewBox="0 0 32 32"><path d="M3 25 Q16 -1 29 25" /><circle cx="16" cy="14" r="3.4" /></svg>
+                        {/* brand/bridgeway-logo/master/bridgeway-symbol-small.svg, the logo for small sizes */}
+                        <svg viewBox="28 28 200 200"><path d="M60 158 V58 A18 18 0 0 1 96 58 V158 Z M60 158 A58 58 0 1 1 176 158 A58 58 0 1 1 60 158 Z M96 158 A22 22 0 1 0 140 158 A22 22 0 1 0 96 158 Z" /><circle cx="174" cy="70" r="22" /></svg>
                       </span>
                     </div>
                   </div>
