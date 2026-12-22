@@ -1,15 +1,23 @@
 /* ---------- Buttons ---------- */
 
+/* On hover the button's second pair of colours sweeps in from the left. The fill and the label are two copies of one gradient,
+   half new colour and half old, sliding together: the label's is clipped to the text, so each letter changes exactly as the
+   edge passes it. The arrow sits at the far end, so it changes last on the way in and first on the way out (--turn). */
 .btn {
   --bg-btn: var(--blue);
   --fg-btn: var(--paper);
+  --bg-hover: var(--paper);
+  --fg-hover: var(--blue);
+  --edge-hover: var(--blue);
+  --turn: 0.1s;
+  --sweep: background-position 0.5s var(--ease-io), color 0.15s linear var(--turn), border-color 0.5s var(--ease-io);
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   padding: 16px 26px;
   border-radius: var(--pill);
-  background: var(--bg-btn);
+  background: linear-gradient(90deg, var(--bg-hover) 50%, var(--bg-btn) 50%) 100% 0 / 200% 100% no-repeat border-box;
   color: var(--fg-btn);
   font-weight: 600;
   font-size: 0.98rem;
@@ -17,24 +25,18 @@
   border: 1px solid transparent;
   overflow: hidden;
   isolation: isolate;
-  transition: color 0.4s var(--ease) 0.25s, border-color 0.5s var(--ease);
+  transition: var(--sweep);
   will-change: transform;
 }
-.btn::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: var(--paper);
-  transform: translateY(101%);
-  border-radius: inherit;
-  transition: transform 0.6s var(--ease);
-  z-index: -1;
+@supports (background-clip: text) {
+  .btn {
+    background-image: linear-gradient(90deg, var(--fg-hover) 50%, var(--fg-btn) 50%), linear-gradient(90deg, var(--bg-hover) 50%, var(--bg-btn) 50%);
+    background-clip: text, border-box;
+    -webkit-text-fill-color: transparent;
+  }
 }
-.btn:hover::before,
-.btn:focus-visible::before { transform: translateY(0); }
-.btn:not(.btn--ghost):not(.btn--light):hover,
-.btn:not(.btn--ghost):not(.btn--light):focus-visible { background: var(--paper); }
-.btn:not(.btn--ghost):not(.btn--light)::before { display: none; }
-.btn:is(:hover, :focus-visible) { color: var(--blue); border-color: var(--blue); }
+.btn:is(:hover, :focus-visible) { --turn: 0.3s; background-position: 0 0; color: var(--fg-hover); border-color: var(--edge-hover); }
+@media (forced-colors: active) { .btn { background: none; -webkit-text-fill-color: currentColor; } }
 .btn__arrow {
   display: inline-grid; place-items: center;
   width: 26px; height: 26px; border-radius: 50%;
@@ -42,36 +44,34 @@
   transition: transform 0.6s var(--ease);
   overflow: hidden;
 }
-.btn__arrow svg { width: 13px; height: 13px; color: var(--bg-btn); transition: transform 0.6s var(--ease), color 0.4s var(--ease) 0.25s; }
+.btn__arrow svg { width: 13px; height: 13px; color: var(--bg-btn); transition: color 0.15s linear var(--turn); }
 .btn:is(:hover, :focus-visible) .btn__arrow { transform: rotate(-45deg); }
-/* The dark button turns light on hover and its circle dark with the text, so the arrow turns light, in step with them. */
-.btn:not(.btn--ghost):not(.btn--light):is(:hover, :focus-visible) .btn__arrow svg { color: var(--paper); }
+.btn:is(:hover, :focus-visible) .btn__arrow svg { color: var(--bg-hover); }
 .btn--ghost {
   --bg-btn: transparent;
   --fg-btn: var(--blue);
+  --bg-hover: var(--blue);
+  --fg-hover: var(--paper);
   border-color: var(--line);
 }
-.btn--ghost::before { background: var(--blue); }
-.btn--ghost:is(:hover, :focus-visible) { color: var(--paper); border-color: var(--blue); }
 .btn--light {
   --bg-btn: var(--paper);
   --fg-btn: var(--ink);
+  --bg-hover: var(--ink);
+  --fg-hover: var(--paper);
+  --edge-hover: var(--paper);
 }
-.btn--light::before { background: var(--ink); }
-.btn--light:is(:hover, :focus-visible) { color: var(--paper); border-color: var(--paper); }
-.btn--light .btn__arrow { background: var(--ink); }
-.btn--light .btn__arrow svg { color: var(--paper); }
 
 /* "Start a conversation", wherever it appears (every button link to the contact page): springs up on hover, gives under a
    press and springs back. A transition, not keyframes, so leaving or pressing halfway carries on from where it is. */
 @media (prefers-reduced-motion: no-preference) {
   a.btn[href="/contact"] {
     --spring: linear(0, 0.292, 0.717, 1.109, 1.358, 1.429, 1.349, 1.186, 1.012, 0.883, 0.826, 0.837, 0.895, 0.969, 1.031, 1.067, 1.072, 1.054, 1.025, 0.996, 0.977, 0.97, 0.974, 0.985, 0.997, 1.007, 1.012, 1.012, 1);
-    transition: color 0.4s var(--ease) 0.25s, border-color 0.5s var(--ease), scale 0.9s var(--spring);
+    transition: var(--sweep), scale 0.9s var(--spring);
   }
   a.btn[href="/contact"]:focus-visible { scale: 1.06; }
   @media (hover: hover) { a.btn[href="/contact"]:hover { scale: 1.06; } }
-  a.btn[href="/contact"]:active { scale: 0.95; transition-duration: 0.4s, 0.5s, 0.12s; transition-timing-function: var(--ease); }
+  a.btn[href="/contact"]:active { scale: 0.95; transition: var(--sweep), scale 0.12s var(--ease); }
 }
 
 .link-u {
