@@ -15,7 +15,7 @@ import { StepsAside } from "./StepsAside";
 const SAVE_KEY = "bridgeway-enquiry";
 const NOT_SAVED = new Set(["name", "email", "message", "trap"]);
 
-type Failure = "invalid" | "unavailable";
+type Failure = "invalid" | "limited" | "unavailable";
 
 export function EnquiryForm() {
   const [step, setStep] = useState(0);
@@ -129,7 +129,7 @@ export function EnquiryForm() {
         }),
       });
       if (!res.ok) {
-        setStatus(res.status === 422 || res.status === 400 ? "invalid" : "unavailable");
+        setStatus(res.status === 422 || res.status === 400 ? "invalid" : res.status === 429 ? "limited" : "unavailable");
         return;
       }
       setSummary([
@@ -268,9 +268,11 @@ export function EnquiryForm() {
                 Some answers did not come through as expected. Go back through the steps, check each answer and send again.
               </p>
             )}
-            {status === "unavailable" && (
+            {(status === "unavailable" || status === "limited") && (
               <p className="error form-failure" role="alert">
-                The enquiry could not be sent just now. Your answers are still here: try again in a minute, or{" "}
+                {status === "limited" // Vercel's rate limit on /api/contact (README)
+                  ? "Several enquiries have just been sent from your connection. Your answers are still here: try again in ten minutes, or"
+                  : "The enquiry could not be sent just now. Your answers are still here: try again in a minute, or"}{" "}
                 <a href={mailto()}>email it to {CONTACT_EMAIL}</a> instead.
               </p>
             )}
