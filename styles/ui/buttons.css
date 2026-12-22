@@ -34,7 +34,7 @@
 .btn:not(.btn--ghost):not(.btn--light):hover,
 .btn:not(.btn--ghost):not(.btn--light):focus-visible { background: var(--paper); }
 .btn:not(.btn--ghost):not(.btn--light)::before { display: none; }
-.btn:hover { color: var(--blue); border-color: var(--blue); }
+.btn:is(:hover, :focus-visible) { color: var(--blue); border-color: var(--blue); }
 .btn__arrow {
   display: inline-grid; place-items: center;
   width: 26px; height: 26px; border-radius: 50%;
@@ -42,23 +42,37 @@
   transition: transform 0.6s var(--ease);
   overflow: hidden;
 }
-.btn__arrow svg { width: 13px; height: 13px; color: var(--bg-btn); transition: transform 0.6s var(--ease); }
-.btn:hover .btn__arrow { transform: rotate(-45deg); }
+.btn__arrow svg { width: 13px; height: 13px; color: var(--bg-btn); transition: transform 0.6s var(--ease), color 0.4s var(--ease) 0.25s; }
+.btn:is(:hover, :focus-visible) .btn__arrow { transform: rotate(-45deg); }
+/* The dark button turns light on hover and its circle dark with the text, so the arrow turns light, in step with them. */
+.btn:not(.btn--ghost):not(.btn--light):is(:hover, :focus-visible) .btn__arrow svg { color: var(--paper); }
 .btn--ghost {
   --bg-btn: transparent;
   --fg-btn: var(--blue);
   border-color: var(--line);
 }
 .btn--ghost::before { background: var(--blue); }
-.btn--ghost:hover { color: var(--paper); border-color: var(--blue); }
+.btn--ghost:is(:hover, :focus-visible) { color: var(--paper); border-color: var(--blue); }
 .btn--light {
   --bg-btn: var(--paper);
   --fg-btn: var(--ink);
 }
 .btn--light::before { background: var(--ink); }
-.btn--light:hover { color: var(--paper); border-color: var(--paper); }
+.btn--light:is(:hover, :focus-visible) { color: var(--paper); border-color: var(--paper); }
 .btn--light .btn__arrow { background: var(--ink); }
 .btn--light .btn__arrow svg { color: var(--paper); }
+
+/* "Start a conversation", wherever it appears (every button link to the contact page): springs up on hover, gives under a
+   press and springs back. A transition, not keyframes, so leaving or pressing halfway carries on from where it is. */
+@media (prefers-reduced-motion: no-preference) {
+  a.btn[href="/contact"] {
+    --spring: linear(0, 0.292, 0.717, 1.109, 1.358, 1.429, 1.349, 1.186, 1.012, 0.883, 0.826, 0.837, 0.895, 0.969, 1.031, 1.067, 1.072, 1.054, 1.025, 0.996, 0.977, 0.97, 0.974, 0.985, 0.997, 1.007, 1.012, 1.012, 1);
+    transition: color 0.4s var(--ease) 0.25s, border-color 0.5s var(--ease), scale 0.9s var(--spring);
+  }
+  a.btn[href="/contact"]:focus-visible { scale: 1.06; }
+  @media (hover: hover) { a.btn[href="/contact"]:hover { scale: 1.06; } }
+  a.btn[href="/contact"]:active { scale: 0.95; transition-duration: 0.4s, 0.5s, 0.12s; transition-timing-function: var(--ease); }
+}
 
 .link-u {
   position: relative;
