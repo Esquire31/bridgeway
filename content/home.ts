@@ -1,25 +1,20 @@
 import { REPLY } from "./enquiry";
 import { STANDARDS } from "./standards";
 
-/* Home page: the evidence section's sample record (one line of a gap register, illustrative, not a client's) and checklist. */
+/* Home page: the evidence section's sample record, one line of a gap register (illustrative, not a client's). Each row: the
+   label, its value, and the note that explains it. */
 export const EVIDENCE_RECORD = {
-  title: "Gap register · ISO/IEC 27001",
-  ref: "GR-014",
+  title: "A sample line from a gap register",
+  ref: "ISO/IEC 27001, GR-014",
   rows: [
-    ["Control", "A.5.18 Access rights"],
-    ["Gap", "Leavers' access is removed, but not recorded"],
-    ["Owner", "IT lead"],
-    ["Due", "Phase 03, week 9"],
-    ["Evidence", "Leaver checklist, signed and filed"],
-    ["Status", "Closed"],
+    ["Control", "A.5.18 Access rights", "The part of the standard this line answers to. Here, how access is granted, reviewed and removed."],
+    ["Gap", "Leavers' access is removed, but not recorded", "What is missing, in one sentence. The work is being done, but nothing proves it."],
+    ["Owner", "IT lead", "Each procedure has a role that runs it and answers for it."],
+    ["Due", "Phase 03, week 9", "You always know which phase you are in and what comes next."],
+    ["Evidence", "Leaver checklist, signed and filed", "Every checkpoint leaves a record that someone can find and check."],
+    ["Status", "Closed", "A line closes once its evidence is on file and can be checked."],
   ],
 };
-
-export const EVIDENCE_CHECKLIST = [
-  { title: "Named owners", text: "Each procedure has a role that runs it and answers for it." },
-  { title: "Dated records", text: "Every checkpoint leaves a record that someone can find and check." },
-  { title: "Visible progress", text: "You always know which phase you are in and what comes next." },
-];
 
 /* Home page FAQ. Every answer restates something the site already says (phases, services, standards, the enquiry reply time);
    nothing here is a new claim. Bridgeway prepares companies; accredited certification bodies certify them. Questions name ISO

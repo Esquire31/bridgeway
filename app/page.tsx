@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SectionRail } from "@/components/effects/SectionRail";
 import { ClientsSection, HAS_CLIENTS } from "@/components/sections/home/ClientsSection";
-import { EvidenceSplit } from "@/components/sections/home/EvidenceSplit";
+import { EvidenceSection } from "@/components/sections/home/EvidenceSection";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { FAQS } from "@/content/home";
 import { faqJsonLd } from "@/lib/jsonLd";
@@ -29,7 +29,7 @@ export default function HomePage() {
       <WhyStatement />
       <PhaseDeck />
       <StandardsStack />
-      <EvidenceSplit />
+      <EvidenceSection />
       <ClientsSection />
       <FaqSection />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />

@@ -1,0 +1,84 @@
+/* Evidence (home): the sample record, an ink panel with the phase cards' contour lines and the rows' display type. */
+.record {
+  --rule: color-mix(in srgb, var(--paper) 22%, var(--ink));
+  --cell: clamp(24px, 2.6vw, 40px);
+  container-type: inline-size;
+  margin: 0 var(--gutter);
+  overflow: hidden;
+  background: var(--ink) repeating-radial-gradient(circle at 85% 110%, transparent 0 22px, color-mix(in srgb, var(--paper) 12%, transparent) 22px 23px);
+  color: var(--paper);
+}
+.record__head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
+  padding: 20px var(--cell);
+  font-size: 0.875rem;
+  color: var(--taupe-hi);
+}
+/* Each cell draws its own 1px rule into the 1px gap; the panel clips the outer ones, so any column count works. */
+.record__cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; padding-top: 1px; }
+.record__cell {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding: var(--cell);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.record__cell:focus-visible { outline: 2px solid var(--paper); outline-offset: -6px; }
+.record__cell--moss { background: var(--moss); }
+.record__cell dt { margin-bottom: auto; padding-bottom: 16px; font-size: 0.875rem; line-height: 1.1; color: var(--taupe-hi); }
+.record__cell dd { margin: 0; }
+.record__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.7vw, 2.7rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.record__note { display: grid; line-height: 1.5; color: var(--taupe-hi); }
+.record__note span { padding-top: 14px; max-width: 40ch; text-wrap: balance; }
+
+/* With a mouse: the hovered cell's column and row take more of the panel, whose own size never changes. The value and the
+   note are set to the width they have in a narrow and in a wide cell, so no line breaks differently as the cells move. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) {
+  .record__cells {
+    --wide: 1.5fr;
+    min-height: 38rem; /* the tallest value still fits the smaller row */
+    grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    transition: grid-template-columns 0.6s var(--ease), grid-template-rows 0.6s var(--ease);
+  }
+  .record__cells:has(> :nth-child(3n + 1):is(:hover, :focus-visible)) { grid-template-columns: minmax(0, var(--wide)) minmax(0, 1fr) minmax(0, 1fr); }
+  .record__cells:has(> :nth-child(3n + 2):is(:hover, :focus-visible)) { grid-template-columns: minmax(0, 1fr) minmax(0, var(--wide)) minmax(0, 1fr); }
+  .record__cells:has(> :nth-child(3n):is(:hover, :focus-visible)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, var(--wide)); }
+  .record__cells:has(> :nth-child(-n + 3):is(:hover, :focus-visible)) { grid-template-rows: minmax(0, var(--wide)) minmax(0, 1fr); }
+  .record__cells:has(> :nth-child(n + 4):is(:hover, :focus-visible)) { grid-template-rows: minmax(0, 1fr) minmax(0, var(--wide)); }
+
+  .record__value {
+    width: calc(100cqi / 3.5 - 2 * var(--cell) - 2px);
+    transform-origin: 0 100%;
+    transition: scale 0.6s var(--ease);
+  }
+  .record__note { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.25s var(--ease); }
+  .record__note span { width: calc(100cqi * 1.5 / 3.5 - 2 * var(--cell) - 2px); min-height: 0; overflow: hidden; padding: 0; }
+  .record__note span::before { content: ""; display: block; height: 14px; } /* inside the fold, so a closed note has no height */
+  /* The plus says there is more; it turns to a cross as the note opens, as in the questions. */
+  .record__cell::after {
+    content: "";
+    position: absolute; top: var(--cell); right: var(--cell);
+    width: 14px; height: 14px;
+    background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+    transition: rotate 0.6s var(--ease);
+  }
+  /* One accent at a time: the oxblood moves to the open cell, and Status takes it back when none is open. */
+  .record__cell { transition: background-color 0.4s var(--ease); }
+  .record__cells:has(> :is(:hover, :focus-visible)) > .record__cell--moss:not(:hover, :focus-visible) { background-color: transparent; }
+  .record__cell:is(:hover, :focus-visible) { background-color: var(--moss); }
+  .record__cell:is(:hover, :focus-visible) .record__value { scale: 1.18; }
+  .record__cell:is(:hover, :focus-visible) .record__note { grid-template-rows: 1fr; opacity: 1; transition-duration: 0.6s, 0.4s; transition-delay: 0s, 0.1s; }
+  .record__cell:is(:hover, :focus-visible)::after { rotate: 135deg; }
+}
+
+@media (max-width: 900px) { .record__cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .record__cells { grid-template-columns: 1fr; }
+  .record__cell { padding-block: 20px; }
+  .record__cell dt { padding-bottom: 10px; }
+}

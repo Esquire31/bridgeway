@@ -6,8 +6,6 @@
 }
 
 @media (max-width: 900px) {
-  .split { grid-template-columns: 1fr; }
-  .split__media { aspect-ratio: 1 / 1; }
   .footer__top { grid-template-columns: 1fr; }
   .footer__links { justify-self: stretch; min-width: 0; }
   .cta-band { grid-template-columns: 1fr; }
