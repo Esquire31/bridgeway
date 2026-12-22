@@ -102,7 +102,7 @@ styles/                  The CSS, in folders that mirror components/
 
 ## Before launch
 
-- **Enquiries are not delivered yet.** `/api/contact` validates each enquiry and logs its shape, without personal fields, but does not email or store it. Wire up a mail provider or CRM in `app/api/contact/route.ts`.
+- **Turn on enquiry emails.** `/api/contact` emails each enquiry through [Resend](https://resend.com); nothing is stored. Set `RESEND_API_KEY` and `ENQUIRY_TO` (see `.env.example`) in the Vercel project's environment variables and redeploy; until then the form tells visitors it could not send. Before launch, verify the domain in Resend and set `ENQUIRY_FROM` to an address on it: the default test sender only reaches the Resend account's own address.
 - **Let search engines in:** remove the `robots: { index: false }` line from `app/layout.tsx`. Until then no page can appear in search results.
 - **Set the real domain** in `metadataBase` in `app/layout.tsx`. It is currently `https://bridgeway.example`.
 - **Replace the placeholder testimonials** in `content/testimonials.ts`. They are invented and show on every deployment; with the list empty, the Clients section hides itself.
