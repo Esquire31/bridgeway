@@ -3,7 +3,6 @@ export const VALUES = [
   { title: "The whole path, up front", text: "Before work starts you see all six phases, what your team provides at each one, and the checkpoint that closes it." },
   { title: "Records, not assurances", text: "Progress is shown in records you can open: a signed gap register, approved policies, closed findings." },
   { title: "Your deadline sets the plan", text: "We plan backwards from the date your customer, tender or regulator has set, and tell you early if it is at risk." },
-  { title: "Honest about our role", text: "We prepare you for certification. Accredited certification bodies issue certificates, and we never suggest otherwise." },
 ];
 
 export const OWNERSHIP = [

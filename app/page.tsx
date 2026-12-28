@@ -15,7 +15,7 @@ import { CtaBand } from "@/components/sections/shared/CtaBand";
 export const metadata: Metadata = {
   title: { absolute: "Bridgeway | ISO certification preparation" },
   description:
-    "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints. Bridgeway does not certify; accredited certification bodies issue certificates.",
+    "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints.",
 };
 
 // Section ids (top, why, phases, standards, evidence, clients, faq, contact-cta) are the SectionRail's stations.

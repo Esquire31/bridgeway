@@ -25,10 +25,6 @@ const STANDARD_LIST = STANDARDS.map((s, i) => `${i ? lowerFirst(s.fullName) : s.
 
 export const FAQS = [
   {
-    q: "Does Bridgeway issue the ISO certificate?",
-    a: "No. An accredited certification body audits you and issues the certificate. We prepare your management system and your evidence for that audit, then support your team through it and the questions that follow.",
-  },
-  {
     q: "Which ISO standards do you prepare companies for?",
     a: `${STANDARD_LIST.slice(0, -1).join(", ")} and ${STANDARD_LIST.at(-1)}. If you are not sure which one applies, tell us who is asking for it and we help you scope it.`,
   },

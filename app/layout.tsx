@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Bridgeway | ISO certification preparation", template: "%s | Bridgeway" },
   description:
-    "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints. Bridgeway does not certify; accredited certification bodies issue certificates.",
+    "Bridgeway prepares your company for ISO certification through a visible path: phases, named owners and checkpoints.",
   robots: { index: false }, // TEMP: keeps the unfinished site out of search results; remove at launch
 };
 

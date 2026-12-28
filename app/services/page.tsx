@@ -18,9 +18,6 @@ export default function ServicesPage() {
         <p className="lead" data-hero>
           Support runs from gap assessment to the certification body audit. Start where you are; the remaining services follow the same phases, owners and checkpoints.
         </p>
-        <p className="lead" data-hero>
-          Bridgeway prepares you for certification. Accredited certification bodies issue certificates.
-        </p>
       </PageHero>
 
       <ServiceList />

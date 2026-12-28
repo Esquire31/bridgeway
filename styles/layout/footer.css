@@ -99,15 +99,13 @@
   font-size: 0.9rem;
   color: color-mix(in srgb, var(--cream) 70%, transparent);
 }
-.footer__copy, .footer__disclaimer { margin: 0; }
-.footer__disclaimer { max-width: 56ch; }
+.footer__copy { margin: 0; }
 .footer__top-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); transition: color 0.4s var(--ease); }
 .footer__top-link:hover { color: var(--taupe); }
 .footer__base nav { display: flex; gap: 6px 22px; flex-wrap: wrap; }
 .footer__base nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer__base a { transition: color 0.4s var(--ease); }
 .footer__base a:hover { color: var(--paper); }
-.footer__disclaimer { max-width: 60ch; margin: 0; }
 .footer__orbit {
   position: absolute;
   right: -180px; top: -180px;

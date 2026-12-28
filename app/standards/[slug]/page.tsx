@@ -66,7 +66,7 @@ export default async function StandardPage({ params }: Props) {
       <EvidenceList code={s.shortCode} items={page.evidence} />
 
       <PhaseRoad
-        lead={`${s.shortCode} follows the same path as every standard we prepare for. Bridgeway prepares you; an accredited certification body audits you and issues the certificate.`}
+        lead={`${s.shortCode} follows the same path as every standard we prepare for.`}
       />
 
       <CommitSection id="gaps-title" word="Gaps" quiet lead={`Common gaps in ${s.shortCode} preparation, and what closes each one.`} items={page.gaps} />

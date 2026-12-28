@@ -30,9 +30,6 @@ export function StepsAside({ step, done }: { step: number; done: boolean }) {
         <br />
         {CONTACT_ADDRESS}
       </address>
-      <p className="contact-aside__note">
-        Bridgeway does not certify organisations. Accredited certification bodies issue certificates. We prepare you for their audit.
-      </p>
     </aside>
   );
 }

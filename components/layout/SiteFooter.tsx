@@ -39,10 +39,6 @@ export function SiteFooter() {
             <TransitionLink href="/terms">Terms</TransitionLink>
             <TransitionLink href="/cookies">Cookies</TransitionLink>
           </nav>
-          <p className="footer__disclaimer">
-            Bridgeway prepares organisations for ISO certification. It does not certify organisations; accredited certification
-            bodies issue certificates.
-          </p>
           <a className="footer__top-link" href="#">
             Back to top &uarr;
           </a>
